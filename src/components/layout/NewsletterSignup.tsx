@@ -1,3 +1,4 @@
+import { ArrowRight, CircleAlert, CircleCheck } from 'lucide-react'
 import { useId, useState, type FormEvent } from 'react'
 import { Link } from 'react-router'
 import { subscribe } from '../../lib/newsletter'
@@ -32,7 +33,11 @@ export function NewsletterSignup() {
         </label>
         <input id={`${id}-e`} type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-ivory placeholder:text-ivory/40 focus:outline-none" />
         <button type="submit" disabled={state.kind === 'busy'} className="px-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ivory disabled:opacity-50">
-          {state.kind === 'busy' ? 'Sending…' : 'Sign up'}
+          {state.kind === 'busy' ? 'Sending…' : (
+            <span className="flex items-center gap-1.5">
+              Sign up <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.8} aria-hidden />
+            </span>
+          )}
         </button>
       </div>
       <label className="mt-3 flex items-start gap-2 text-xs text-ivory/70">
@@ -45,7 +50,9 @@ export function NewsletterSignup() {
           .
         </span>
       </label>
-      <p role="status" className={`mt-3 min-h-[1.25rem] text-xs ${state.kind === 'error' ? 'text-[#f1b9a8]' : 'text-ivory/80'}`}>
+      <p role="status" className={`mt-3 flex min-h-[1.25rem] items-center gap-2 text-xs ${state.kind === 'error' ? 'text-[#f1b9a8]' : 'text-ivory/80'}`}>
+        {state.kind === 'done' && <CircleCheck className="h-4 w-4 shrink-0 text-beige" strokeWidth={1.6} aria-hidden />}
+        {state.kind === 'error' && <CircleAlert className="h-4 w-4 shrink-0" strokeWidth={1.6} aria-hidden />}
         {state.msg}
       </p>
     </form>

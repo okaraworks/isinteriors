@@ -4,6 +4,7 @@ import { ConsultationCTA } from '../components/sections/ConsultationCTA'
 import { Hero } from '../components/sections/Hero'
 import { InstagramGallery } from '../components/sections/InstagramGallery'
 import { Intro } from '../components/sections/Intro'
+import { PhotoMarquee } from '../components/sections/PhotoMarquee'
 import { Portfolio } from '../components/sections/Portfolio'
 import { StudioReels } from '../components/sections/StudioReels'
 import { ServicesIndex } from '../components/sections/ServicesIndex'
@@ -17,10 +18,11 @@ export default function Home() {
       <Seo path="/" jsonLd={studioJsonLd()} />
       <Hero />
       <Intro />
+      <PhotoMarquee />
       <ServicesIndex />
       <Collections />
       <Portfolio />
-      <StudioReels index="04" />
+      <StudioReels index="05" />
       <BeforeAfter />
       <Tools />
       <ConsultationCTA />

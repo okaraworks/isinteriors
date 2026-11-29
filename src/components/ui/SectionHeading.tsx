@@ -22,7 +22,7 @@ export function SectionHeading({ index, eyebrow, title, intro, align = 'split', 
           <span className="h-px w-10 bg-current opacity-60" aria-hidden />
           {eyebrow}
         </p>
-        <h2 id={id} className="mt-6 text-display-md">
+        <h2 id={id} className="mt-5 text-display-md sm:mt-6">
           {title}
         </h2>
       </Reveal>

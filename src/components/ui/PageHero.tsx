@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
-import { RevealLines, Reveal } from './Reveal'
+import { RevealLines } from './Reveal'
 
 interface Props {
   eyebrow: string
@@ -44,9 +44,8 @@ export function PageHero({ eyebrow, lines, accent, intro, crumbs, children }: Pr
           {accent && <RevealLines lines={[accent]} delay={lines.length * 0.12} className="italic text-taupe" />}
         </h1>
         {intro && (
-          <Reveal delay={0.3} className="mt-10 max-w-2xl text-[1.05rem] text-ink-soft">
-            {intro}
-          </Reveal>
+          // Shown straight away: it is usually the first screen's largest text.
+          <p className="mt-10 max-w-2xl text-[1.05rem] text-ink-soft">{intro}</p>
         )}
         {children}
       </div>

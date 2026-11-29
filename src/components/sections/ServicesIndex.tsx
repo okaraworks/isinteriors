@@ -19,7 +19,7 @@ export function ServicesIndex() {
   const sy = useSpring(y, { stiffness: 180, damping: 26 })
 
   return (
-    <section aria-labelledby="services-title" className="bg-beige/60 py-28 sm:py-36">
+    <section aria-labelledby="services-title" className="bg-beige/60 py-20 sm:py-36">
       <div className="container-editorial">
         <SectionHeading
           index="02"

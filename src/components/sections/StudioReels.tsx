@@ -79,7 +79,7 @@ function Reel({ v }: { v: StudioVideo }) {
 
 export function StudioReels({ index }: { index?: string }) {
   return (
-    <section aria-labelledby="reels-title" className="py-24 sm:py-32">
+    <section id="reels" aria-labelledby="reels-title" className="py-20 sm:py-32">
       <div className="container-editorial">
         <SectionHeading
           index={index}
@@ -93,7 +93,7 @@ export function StudioReels({ index }: { index?: string }) {
           intro={<p>Short walk-throughs of finished rooms by the studio.</p>}
         />
         <Reveal>
-          <div className="-mx-[var(--gutter,1rem)] mt-14 flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0" role="list" aria-label="Studio videos">
+          <div className="-mx-[var(--gutter,1rem)] mt-10 sm:mt-14 flex snap-x scroll-px-4 gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0" role="list" aria-label="Studio videos">
             {studioVideos.map((v) => (
               <div role="listitem" key={v.slug}>
                 <Reel v={v} />

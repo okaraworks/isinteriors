@@ -55,11 +55,13 @@ interface LogoProps {
   compact?: boolean
 }
 
-export function Logo({ className = '', compact = false, draw = false }: LogoProps & { draw?: boolean }) {
+export function Logo({ className = '', compact = false, draw = false, light = false }: LogoProps & { draw?: boolean; light?: boolean }) {
+  // On dark photography the navy strokes and wordmark switch to ivory; the gold dots stay.
+  const tone = light ? 'text-ivory' : 'text-[#172446]'
   return (
     <span className={`group inline-flex items-center gap-3 ${className}`}>
-      <Monogram className="h-12 w-10 shrink-0 text-[#172446]" draw={draw} delay={0.1} />
-      <span className={`flex flex-col leading-none text-[#172446] ${compact ? 'max-sm:sr-only' : ''}`}>
+      <Monogram className={`h-12 w-10 shrink-0 transition-colors duration-500 ${tone}`} draw={draw} delay={0.1} />
+      <span className={`flex flex-col leading-none transition-colors duration-500 ${tone} ${compact ? 'max-sm:sr-only' : ''}`}>
         <span className="text-[0.92rem] font-semibold tracking-[0.34em]">ISOE INTERIORS</span>
         <span className="mt-1.5 text-[0.52rem] font-semibold tracking-[0.36em] opacity-75">INTERIOR DESIGN STUDIO</span>
       </span>

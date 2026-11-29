@@ -14,7 +14,7 @@ import { ScrollManager } from './ScrollManager'
 import { WhatsAppWidget } from './WhatsAppWidget'
 
 function PageFallback() {
-  return <div className="min-h-[70vh]" aria-busy="true" />
+  return <div className="min-h-[100svh]" aria-busy="true" />
 }
 
 export function Layout() {
