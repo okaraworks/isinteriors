@@ -66,7 +66,10 @@ export function InstallPrompt() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 24, opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed bottom-4 left-4 right-20 z-30 border border-line bg-ivory p-4 shadow-[0_12px_40px_-12px_rgb(69_56_47/0.35)] print:hidden sm:bottom-6 sm:left-6 sm:right-auto sm:max-w-sm"
+          className={`fixed left-4 right-4 z-[35] border border-line bg-ivory p-4 shadow-[0_12px_40px_-12px_rgb(69_56_47/0.35)] print:hidden sm:left-6 sm:right-auto sm:max-w-sm lg:bottom-6 ${
+            // Sit above the phone/tablet quick-action bar (hidden on the booking page and on large screens).
+            pathname.startsWith('/book-a-site-visit') ? 'bottom-4' : 'bottom-[calc(5.75rem+env(safe-area-inset-bottom))]'
+          }`}
         >
           <div className="flex items-start gap-3">
             <img src="/icons/icon-192.png" alt="" width={44} height={44} className="size-11 shrink-0 rounded-[10px] border border-line" />
