@@ -12,6 +12,8 @@ import { MobileActionBar } from './MobileActionBar'
 import { PageviewTracker } from './PageviewTracker'
 import { ScrollManager } from './ScrollManager'
 import { WhatsAppWidget } from './WhatsAppWidget'
+import { InstallPrompt } from '../pwa/InstallPrompt'
+import { setManifestFor } from '../../lib/pwa'
 
 function PageFallback() {
   return <div className="min-h-[70vh]" aria-busy="true" />
@@ -26,6 +28,7 @@ export function Layout() {
     if (w.requestIdleCallback) w.requestIdleCallback(() => void loadContent(), { timeout: 2500 })
     else setTimeout(() => void loadContent(), 1200)
   }, [])
+  useEffect(() => setManifestFor(location.pathname), [location.pathname])
   // Capture the outlet so the exiting page keeps its own content during the transition.
   const outlet = useOutlet()
   return (
@@ -53,6 +56,7 @@ export function Layout() {
       <Footer />
       <MobileActionBar />
       <WhatsAppWidget />
+      <InstallPrompt />
       <ConsentBanner />
       <CustomCursor />
     </>

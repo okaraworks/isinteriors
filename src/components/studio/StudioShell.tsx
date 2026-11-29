@@ -5,6 +5,7 @@ import { useStudioAuth } from '../../hooks/useStudioAuth'
 import { firebaseEnabled } from '../../lib/firebase'
 import { copyText } from '../../lib/studioData'
 import { Seo } from '../ui/Seo'
+import { StudioInstallButton } from '../pwa/InstallPrompt'
 
 /** Studio navigation, grouped the way the studio thinks about its work. */
 export const STUDIO_NAV: { group: string; items: { to: string; label: string; hint: string }[] }[] = [
@@ -84,7 +85,10 @@ export function StudioShell({ title, intro, preview, children }: { title: string
       <Seo title={title} path="/studio" noindex />
       <div className="container-editorial">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
-          <p className="eyebrow">ISOE Studio</p>
+          <div className="flex items-center gap-4">
+            <p className="eyebrow">ISOE Studio</p>
+            {showApp && <StudioInstallButton />}
+          </div>
           {user && (
             <div className="flex items-center gap-3 text-sm">
               {user.photoURL && <img src={user.photoURL} alt="" width={28} height={28} referrerPolicy="no-referrer" className="size-7 rounded-full" />}
