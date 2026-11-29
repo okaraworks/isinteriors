@@ -9,7 +9,7 @@ export default function Privacy() {
       <PageHero eyebrow="Privacy notice" lines={['Your details,']} accent="handled with care." crumbs={[{ label: 'Home', to: '/' }, { label: 'Privacy' }]} />
       <section className="pb-28">
         <div className="container-editorial max-w-3xl space-y-6 text-ink-soft [&_h2]:mt-12 [&_h2]:text-3xl [&_h2]:text-espresso">
-          <p className="border border-dashed border-taupe px-4 py-3 text-xs uppercase tracking-[0.18em] text-taupe">Draft notice — review with a legal adviser and add studio contact details before launch.</p>
+          <p className="border border-dashed border-taupe px-4 py-3 text-xs uppercase tracking-[0.18em] text-taupe-ink">Draft notice — review with a legal adviser and add studio contact details before launch.</p>
           <h2>What we collect</h2>
           <p>When you book a site visit or request a consultation we collect your name, phone number, email, property location and type, preferred date, project description and any photos you choose to upload.</p>
           <h2>How we use it</h2>

@@ -58,7 +58,7 @@ export function EditorCard({ id, title, intro, children, onSave, canSave, dirty 
             type="button"
             onClick={() => void save()}
             disabled={!canSave || !dirty || state.kind === 'saving'}
-            className="bg-espresso px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ivory transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
+            className="bg-espresso px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ivory transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
           >
             Save
           </button>
@@ -74,4 +74,4 @@ export function EditorCard({ id, title, intro, children, onSave, canSave, dirty 
   )
 }
 
-export const smallBtn = 'border border-line px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.16em] hover:border-espresso disabled:opacity-35 disabled:hover:border-line'
+export const smallBtn = 'border border-line px-3 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] hover:border-espresso disabled:opacity-35 disabled:hover:border-line'

@@ -31,31 +31,34 @@ const schema = z.object({
     .min(7, { error: 'Please enter a phone number we can reach you on.' })
     .max(40)
     .regex(/^\+?[\d\s().-]{7,}$/, { error: 'Use digits, spaces and an optional leading +.' }),
-  email: z.string().trim().max(160).pipe(z.email({ error: 'Please enter a valid email address.' })),
+  // Optional: many clients prefer a call or WhatsApp. If given, it must be valid.
+  email: z
+    .string()
+    .trim()
+    .max(160)
+    .refine((v) => v === '' || z.email().safeParse(v).success, { error: 'Please check the email address, or leave it blank.' }),
   location: z.string().trim().min(2, { error: 'Tell us where the property is (area or city).' }).max(200),
   propertyType: z.enum(propertyTypes, { error: 'Please choose a property type.' }),
-  preferredDate: z
-    .string()
-    .min(1, { error: 'Choose a preferred date.' })
-    .refine((v) => v >= today(), { error: 'Please choose today or a future date.' }),
-  description: z.string().trim().min(20, { error: 'A sentence or two about the project helps us prepare (20+ characters).' }).max(4000),
+  preferredDate: z.string().refine((v) => v === '' || v >= today(), { error: 'Please choose today or a future date.' }),
+  description: z.string().trim().max(4000),
   consent: z.literal(true, { error: 'Please agree so we can contact you about your enquiry.' }),
   company: z.string().max(0).optional(), // honeypot
 })
 
 type FormValues = z.input<typeof schema>
 
-function Field({ label, error, children, hint, htmlFor, className = '' }: { label: string; error?: string; hint?: string; children: ReactNode; htmlFor: string; className?: string }) {
+function Field({ label, error, children, hint, htmlFor, optional, className = '' }: { label: string; error?: string; hint?: string; children: ReactNode; htmlFor: string; optional?: boolean; className?: string }) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="eyebrow block !text-espresso/70">
+      <label htmlFor={htmlFor} className="block text-sm font-medium text-espresso">
         {label}
+        {optional && <span className="ml-1.5 font-normal text-ink-soft">(optional)</span>}
       </label>
       {children}
-      {hint && !error && <p className="mt-2 text-xs text-ink-soft">{hint}</p>}
+      {hint && !error && <p id={`${htmlFor}-hint`} className="mt-2 text-[0.8rem] text-ink-soft">{hint}</p>}
       <AnimatePresence>
         {error && (
-          <motion.p id={`${htmlFor}-error`} role="alert" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-2 text-xs text-[#9a3b2e]">
+          <motion.p id={`${htmlFor}-error`} role="alert" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="mt-2 text-[0.8rem] text-[#9a3b2e]">
             {error}
           </motion.p>
         )}
@@ -206,7 +209,7 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
             : 'A member of the studio will contact you to arrange your consultation.'}
         </p>
         {result.mode === 'demo' && (
-          <p className="mt-6 inline-block border border-dashed border-taupe px-4 py-2 text-xs text-taupe">
+          <p className="mt-6 inline-block border border-dashed border-taupe px-4 py-2 text-xs text-taupe-ink">
             Preview mode: the form backend is not connected yet, so this request was not sent.
           </p>
         )}
@@ -232,7 +235,7 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
   return (
     <form onSubmit={handleSubmit(onSubmit, onInvalid)} onFocusCapture={trackFormStart} noValidate className="space-y-10">
       <fieldset>
-        <legend className="eyebrow mb-4">I would like to</legend>
+        <legend className="mb-3 text-sm font-medium text-espresso">I would like to</legend>
         <div className="grid grid-cols-2 border border-line" role="radiogroup">
           {(
             [
@@ -240,7 +243,7 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
               ['consultation', 'Request a consultation'],
             ] as const
           ).map(([v, label]) => (
-            <label key={v} className={`cursor-pointer px-4 py-4 text-center text-[0.7rem] font-semibold uppercase tracking-[0.18em] transition-colors ${type === v ? 'bg-espresso text-ivory' : 'hover:bg-beige/50'}`}>
+            <label key={v} className={`flex min-h-14 cursor-pointer items-center justify-center px-3 py-3 text-center text-[0.75rem] font-semibold uppercase tracking-[0.16em] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-4 has-[:focus-visible]:outline-ivory ${type === v ? 'bg-espresso text-ivory' : 'hover:bg-beige/50'}`}>
               <input type="radio" name="inquiry-type" value={v} checked={type === v} onChange={() => setType(v)} className="sr-only" />
               {label}
             </label>
@@ -257,15 +260,12 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
         </div>
       )}
 
-      <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
+      <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2">
         <Field label="Full name" htmlFor={id('name')} error={errors.name?.message}>
           <input id={id('name')} autoComplete="name" className="field-input" aria-invalid={!!errors.name} aria-describedby={describedBy('name')} {...register('name')} />
         </Field>
-        <Field label="Phone" htmlFor={id('phone')} error={errors.phone?.message}>
-          <input id={id('phone')} type="tel" autoComplete="tel" inputMode="tel" className="field-input" aria-invalid={!!errors.phone} aria-describedby={describedBy('phone')} {...register('phone')} />
-        </Field>
-        <Field label="Email" htmlFor={id('email')} error={errors.email?.message}>
-          <input id={id('email')} type="email" autoComplete="email" className="field-input" aria-invalid={!!errors.email} aria-describedby={describedBy('email')} {...register('email')} />
+        <Field label="Phone" htmlFor={id('phone')} error={errors.phone?.message} hint="We will call or WhatsApp you on this number to confirm.">
+          <input id={id('phone')} type="tel" autoComplete="tel" inputMode="tel" className="field-input" aria-invalid={!!errors.phone} aria-describedby={describedBy('phone') ?? `${id('phone')}-hint`} placeholder="e.g. 0712 345 678" {...register('phone')} />
         </Field>
         <Field label="Property location" htmlFor={id('location')} error={errors.location?.message} hint="Area and city is enough for now.">
           <input id={id('location')} autoComplete="address-level2" className="field-input" aria-invalid={!!errors.location} aria-describedby={describedBy('location')} {...register('location')} />
@@ -280,17 +280,20 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
             ))}
           </select>
         </Field>
-        <Field label={type === 'site-visit' ? 'Preferred visit date' : 'Preferred consultation date'} htmlFor={id('preferredDate')} error={errors.preferredDate?.message}>
+        <Field label={type === 'site-visit' ? 'Preferred visit date' : 'Preferred consultation date'} htmlFor={id('preferredDate')} error={errors.preferredDate?.message} optional hint="Leave blank if you are flexible.">
           <input id={id('preferredDate')} type="date" min={today()} className="field-input" aria-invalid={!!errors.preferredDate} aria-describedby={describedBy('preferredDate')} {...register('preferredDate')} />
         </Field>
-        <Field label="Project description" htmlFor={id('description')} error={errors.description?.message} className="sm:col-span-2" hint="Rooms involved, timing, what you would like to change.">
-          <textarea id={id('description')} rows={5} className="field-input resize-y" aria-invalid={!!errors.description} aria-describedby={describedBy('description')} {...register('description')} />
+        <Field label="Email" htmlFor={id('email')} error={errors.email?.message} optional>
+          <input id={id('email')} type="email" autoComplete="email" className="field-input" aria-invalid={!!errors.email} aria-describedby={describedBy('email')} {...register('email')} />
+        </Field>
+        <Field label="Project description" htmlFor={id('description')} error={errors.description?.message} className="sm:col-span-2" optional hint="Rooms involved, timing, what you would like to change.">
+          <textarea id={id('description')} rows={4} className="field-input resize-y" aria-invalid={!!errors.description} aria-describedby={describedBy('description')} {...register('description')} />
         </Field>
       </div>
 
       <div>
-        <p className="eyebrow !text-espresso/70" id={id('photos-label')}>
-          Photos of the space <span className="normal-case tracking-normal text-ink-soft">(optional)</span>
+        <p className="text-sm font-medium text-espresso" id={id('photos-label')}>
+          Photos of the space <span className="ml-1 font-normal text-ink-soft">(optional)</span>
         </p>
         <div
           className="mt-4 border border-dashed border-espresso/30 p-6 text-center transition-colors hover:border-espresso"
@@ -301,7 +304,7 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
           }}
         >
           <input ref={fileInput} id={id('photos')} type="file" accept={ACCEPTED.join(',')} multiple className="sr-only" aria-labelledby={id('photos-label')} aria-describedby={id('photos-hint')} onChange={(e) => addFiles(e.target.files)} />
-          <label htmlFor={id('photos')} className="inline-flex cursor-pointer items-center gap-3 border border-espresso px-5 py-3 text-[0.7rem] font-semibold uppercase tracking-[0.18em] hover:bg-espresso hover:text-ivory">
+          <label htmlFor={id('photos')} className="inline-flex cursor-pointer items-center gap-3 border border-espresso px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.18em] hover:bg-espresso hover:text-ivory">
             Add photos
           </label>
           <p id={id('photos-hint')} className="mt-3 text-xs text-ink-soft">
@@ -318,7 +321,7 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
             {photos.map(({ file: f, url }) => (
               <li key={f.name + f.size} className="group relative aspect-square overflow-hidden bg-beige">
                 <img src={url} alt={`Selected photo ${f.name}`} className="h-full w-full object-cover" />
-                <button type="button" onClick={() => removePhoto(f)} className="absolute right-1 top-1 flex h-6 w-6 items-center justify-center rounded-full bg-espresso/80 text-xs text-ivory" aria-label={`Remove ${f.name}`}>
+                <button type="button" onClick={() => removePhoto(f)} className="absolute right-1 top-1 flex h-8 w-8 items-center justify-center rounded-full bg-espresso/80 text-xs text-ivory" aria-label={`Remove ${f.name}`}>
                   ×
                 </button>
               </li>
@@ -336,8 +339,8 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
       </div>
 
       <div>
-        <label className="flex items-start gap-3 text-sm text-ink-soft">
-          <input type="checkbox" className="mt-1 h-4 w-4 accent-espresso" aria-invalid={!!errors.consent} aria-describedby={describedBy('consent')} {...register('consent')} />
+        <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-soft">
+          <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-espresso" aria-invalid={!!errors.consent} aria-describedby={describedBy('consent')} {...register('consent')} />
           <span>
             I agree that ISOE Interiors may store these details and contact me about this enquiry. See our{' '}
             <ButtonLink to="/privacy" variant="text" arrow={false} className="!inline !p-0 !text-sm !normal-case !tracking-normal">

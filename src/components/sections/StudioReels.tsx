@@ -13,6 +13,16 @@ function Reel({ v }: { v: StudioVideo }) {
   const ref = useRef<HTMLVideoElement>(null)
   const reduce = useReducedMotion()
   const [playing, setPlaying] = useState(false)
+  // Posters are fetched only as the strip nears the screen, saving mobile data on first load.
+  const [near, setNear] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || near) return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: '800px 800px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [near])
 
   useEffect(() => {
     const el = ref.current
@@ -42,7 +52,7 @@ function Reel({ v }: { v: StudioVideo }) {
           ref={ref}
           className="absolute inset-0 h-full w-full object-cover"
           src={`/videos/${v.slug}.mp4`}
-          poster={`/videos/${v.slug}.webp`}
+          poster={near ? `/videos/${v.slug}.webp` : undefined}
           muted
           loop
           playsInline

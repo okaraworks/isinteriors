@@ -61,7 +61,7 @@ export function Header() {
                   <NavLink
                     to={item.to}
                     className={({ isActive }) =>
-                      `link-underline text-[0.72rem] font-semibold uppercase tracking-[0.22em] ${isActive && !item.to.includes('#') ? 'bg-[length:100%_1px]' : ''}`
+                      `link-underline text-[0.75rem] font-semibold uppercase tracking-[0.22em] ${isActive && !item.to.includes('#') ? 'bg-[length:100%_1px]' : ''}`
                     }
                   >
                     {item.label}
@@ -116,7 +116,7 @@ export function Header() {
                   >
                     <Link to={item.to} className="flex items-baseline justify-between py-4 font-display text-4xl">
                       {item.label}
-                      <span className="font-sans text-xs tracking-[0.2em] text-taupe">0{i + 1}</span>
+                      <span className="font-sans text-xs tracking-[0.2em] text-taupe-ink">0{i + 1}</span>
                     </Link>
                   </motion.li>
                 ))}

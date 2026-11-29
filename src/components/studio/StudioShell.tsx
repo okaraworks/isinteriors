@@ -24,7 +24,7 @@ export function StudioShell({ title, preview, children }: { title: string; previ
   }
 
   const tab = ({ isActive }: { isActive: boolean }) =>
-    `-mb-px pb-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] ${isActive ? 'border-b border-espresso text-espresso' : 'text-ink-soft hover:text-espresso'}`
+    `-mb-px pb-3 text-[0.75rem] font-semibold uppercase tracking-[0.22em] ${isActive ? 'border-b border-espresso text-espresso' : 'text-ink-soft hover:text-espresso'}`
 
   return (
     <section className="min-h-[80vh] pt-32 pb-24">

@@ -95,17 +95,17 @@ function Checklist({ items }: { items: ChecklistItem[] }) {
                 .filter((i) => i.group === g)
                 .map((i) => (
                   <li key={i.id} className="flex items-start gap-3 py-3 text-sm">
-                    <span aria-hidden className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[0.65rem] ${i.done ? 'bg-espresso text-ivory' : 'border border-taupe text-transparent'}`}>
+                    <span aria-hidden className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[0.75rem] ${i.done ? 'bg-espresso text-ivory' : 'border border-taupe text-transparent'}`}>
                       ✓
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="font-medium">{i.label}</span>
                       <span className="sr-only">{i.done ? ' (done)' : ' (to do)'}</span>
-                      {i.optional && <span className="ml-2 text-[0.6rem] uppercase tracking-[0.18em] text-ink-soft">Optional</span>}
+                      {i.optional && <span className="ml-2 text-[0.75rem] uppercase tracking-[0.18em] text-ink-soft">Optional</span>}
                       {!i.done && <span className="mt-0.5 block text-xs text-ink-soft">{i.how}</span>}
                     </span>
                     {!i.done && (
-                      <a href={i.href} {...(i.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="link-underline shrink-0 text-[0.65rem] font-semibold uppercase tracking-[0.18em]">
+                      <a href={i.href} {...(i.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="link-underline shrink-0 text-[0.75rem] font-semibold uppercase tracking-[0.18em]">
                         {i.href.startsWith('#') ? 'Edit' : 'Open ↗'}
                       </a>
                     )}

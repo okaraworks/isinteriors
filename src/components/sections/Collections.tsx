@@ -20,9 +20,9 @@ export function ConceptCard({ slug, index, priority = false, className = '' }: {
       </div>
       <div className="mt-5 flex items-baseline justify-between gap-4 border-b border-line pb-4">
         <h3 className="text-3xl leading-none sm:text-[2.1rem]">{c.name}</h3>
-        <span className="font-display text-taupe">{c.number}</span>
+        <span className="font-display text-taupe-ink">{c.number}</span>
       </div>
-      <p className="mt-3 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-ink-soft">{c.style}</p>
+      <p className="mt-3 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-ink-soft">{c.style}</p>
     </Link>
   )
 }

@@ -40,7 +40,7 @@ export function StyleFinder() {
   return (
     <div className="grid gap-10 lg:grid-cols-12" aria-live="polite">
       <div className="lg:col-span-5">
-        <div className="flex items-center justify-between text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-ink-soft">
+        <div className="flex items-center justify-between text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-ink-soft">
           <span>{done ? 'Your result' : `Question ${step + 1} of ${quiz.length}`}</span>
           {step > 0 && !done && (
             <button type="button" className="link-underline" onClick={() => setStep(step - 1)}>
@@ -84,7 +84,7 @@ export function StyleFinder() {
                       <span className="block font-medium">{o.label}</span>
                       {o.hint && <span className="block text-sm text-ink-soft">{o.hint}</span>}
                     </span>
-                    <span aria-hidden className="text-taupe transition-transform group-hover:translate-x-1">
+                    <span aria-hidden className="text-taupe-ink transition-transform group-hover:translate-x-1">
                       →
                     </span>
                   </button>
@@ -95,7 +95,7 @@ export function StyleFinder() {
             <motion.div key="result" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-10">
               <p className="eyebrow">Your closest match</p>
               <h3 className="mt-4 text-display-sm">{top.c.name}</h3>
-              <p className="mt-2 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-taupe">{top.c.style}</p>
+              <p className="mt-2 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-taupe-ink">{top.c.style}</p>
               <p className="mt-5 text-ink-soft">{top.c.summary}</p>
               <div className="mt-6 flex gap-1" aria-label="Palette">
                 {top.c.palette.map((s) => (
@@ -151,7 +151,7 @@ export function StyleFinder() {
           {done && (
             <div className="absolute bottom-0 left-0 bg-ivory px-5 py-4">
               <p className="font-display text-4xl leading-none">{top.pct}%</p>
-              <p className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">Match</p>
+              <p className="mt-1 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">Match</p>
             </div>
           )}
         </div>

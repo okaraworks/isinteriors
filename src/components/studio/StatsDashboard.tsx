@@ -114,14 +114,14 @@ export function StatsDashboard({ data, range, onRange, loading, sample }: { data
   return (
     <div className={`space-y-6 transition-opacity ${loading ? 'opacity-50' : ''}`} aria-busy={loading}>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex border border-line text-[0.68rem] font-semibold uppercase tracking-[0.18em]" role="group" aria-label="Date range">
+        <div className="flex border border-line text-[0.75rem] font-semibold uppercase tracking-[0.18em]" role="group" aria-label="Date range">
           {RANGES.map((r) => (
             <button key={r} type="button" aria-pressed={range === r} onClick={() => onRange(r)} className={`px-4 py-2 ${range === r ? 'bg-espresso text-ivory' : 'hover:bg-beige/60'}`}>
               {r} days
             </button>
           ))}
         </div>
-        {sample && <span className="border border-dashed border-taupe px-3 py-1.5 text-xs uppercase tracking-[0.18em] text-taupe">Sample data</span>}
+        {sample && <span className="border border-dashed border-taupe px-3 py-1.5 text-xs uppercase tracking-[0.18em] text-taupe-ink">Sample data</span>}
       </div>
 
       <div className="grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-5">

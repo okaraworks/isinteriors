@@ -4,12 +4,15 @@
 @theme {
   --color-ivory: #f8f6f1;
   --color-beige: #e9dfd1;
-  --color-taupe: #a78b70;
+  /* Taupe is tuned for legibility: #94775b passes WCAG AA for large text on ivory,
+     taupe-ink (#7a5e45) passes AA for small text. Dark sections lighten both below. */
+  --color-taupe: #94775b;
+  --color-taupe-ink: #7a5e45;
   --color-espresso: #45382f;
   --color-bronze: #8a6a4a;
   --color-white: #ffffff;
   --color-line: rgb(69 56 47 / 0.14);
-  --color-ink-soft: rgb(69 56 47 / 0.72);
+  --color-ink-soft: rgb(69 56 47 / 0.8);
 
   --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
   --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -85,11 +88,17 @@
   }
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
     text-transform: uppercase;
-    color: var(--color-taupe);
+    color: var(--color-taupe-ink);
+  }
+  /* On dark grounds taupe text is lifted so it stays readable (AA). */
+  .bg-espresso {
+    --color-taupe: #c2a88c;
+    --color-taupe-ink: #c2a88c;
   }
   .rule {
     height: 1px;
@@ -108,26 +117,35 @@
   }
   .field-input {
     width: 100%;
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid rgb(69 56 47 / 0.28);
-    padding: 0.7rem 0;
-    border-radius: 0;
-    transition: border-color 0.3s;
+    min-height: 3rem;
+    margin-top: 0.5rem;
+    background: var(--color-white);
+    border: 1px solid rgb(69 56 47 / 0.22);
+    padding: 0.75rem 0.9rem;
+    border-radius: 2px;
+    font-size: 1rem; /* 16px stops iOS zooming into fields */
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  select.field-input {
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2345382f' stroke-width='1.4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
   }
   .field-input::placeholder {
     color: rgb(69 56 47 / 0.4);
   }
   .field-input:focus {
     outline: none;
-    border-bottom-color: var(--color-espresso);
+    border-color: var(--color-espresso);
+    box-shadow: 0 0 0 3px rgb(69 56 47 / 0.12);
   }
   .field-input[aria-invalid='true'] {
-    border-bottom-color: #9a3b2e;
+    border-color: #9a3b2e;
   }
   .placeholder-text {
     border-bottom: 1px dashed currentColor;
-    opacity: 0.7;
+    opacity: 0.85;
   }
 }
 

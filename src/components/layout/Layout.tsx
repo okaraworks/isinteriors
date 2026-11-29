@@ -7,6 +7,7 @@ import { CustomCursor } from './CustomCursor'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { IntroLoader } from './IntroLoader'
+import { MobileActionBar } from './MobileActionBar'
 import { PageviewTracker } from './PageviewTracker'
 import { ScrollManager } from './ScrollManager'
 import { WhatsAppWidget } from './WhatsAppWidget'
@@ -48,6 +49,7 @@ export function Layout() {
         </motion.main>
       </AnimatePresence>
       <Footer />
+      <MobileActionBar />
       <WhatsAppWidget />
       <ConsentBanner />
       <CustomCursor />

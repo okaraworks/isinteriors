@@ -21,7 +21,7 @@ export async function notifyStudio(p: NotifyPayload): Promise<'emailjs' | 'forms
     const res = await fetch(`https://formspree.io/f/${encodeURIComponent(formspreeId)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ ...p, _subject: p.subject, _replyto: p.email }),
+      body: JSON.stringify({ ...p, _subject: p.subject, ...(p.email ? { _replyto: p.email } : {}) }),
     })
     if (!res.ok) throw new Error(`Formspree ${res.status}`)
     return 'formspree'
