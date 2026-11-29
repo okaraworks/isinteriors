@@ -63,8 +63,8 @@ export default function Projects() {
                   <Reveal className="lg:col-span-12">
                     <ul className="flex snap-x gap-4 overflow-x-auto pb-2" aria-label={`${p.title} gallery`}>
                       {p.gallery.map((m, k) => (
-                        <li key={m.url} className="relative aspect-[4/3] w-[min(80vw,26rem)] shrink-0 snap-start overflow-hidden bg-beige">
-                          <MediaView media={m} alt={`${p.title}, image ${k + 1}`} sizes="26rem" controls={m.type === 'video'} />
+                        <li key={m.url} className="relative aspect-[4/5] w-[min(70vw,20rem)] shrink-0 snap-start overflow-hidden bg-beige">
+                          <MediaView media={m} alt={`${p.title}, image ${k + 1}`} sizes="20rem" controls={m.type === 'video'} />
                         </li>
                       ))}
                     </ul>

@@ -19,7 +19,7 @@ export const defaultContent: Content = {
     currency: { ...site.currency },
     currencyConfirmed: false,
   },
-  projects: projects.map((p) => ({ ...p, rooms: [...p.rooms], sample: true })),
+  projects: projects.map((p) => ({ ...p, rooms: [...p.rooms] })),
   testimonials: [...testimonials],
   budget: {
     projectTypes: budget.projectTypes.map((r) => ({ ...r })),

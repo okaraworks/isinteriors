@@ -6,16 +6,11 @@ export interface Media {
   url: string
   type: 'image' | 'video'
   alt?: string
+  /** Pre-sized versions for files hosted on the site, e.g. "/a-640.webp 640w, /a-1080.webp 1080w". */
+  srcSet?: string
 }
 
-export interface ProjectContent extends Project {
-  /** Main image/video. Replaces the illustrated scene when set. */
-  cover?: Media
-  /** Extra photos/videos shown on the Projects page. */
-  gallery?: Media[]
-  /** True for the built-in illustrative samples. */
-  sample?: boolean
-}
+export type ProjectContent = Project
 
 export interface SiteContent {
   phone: string | null
