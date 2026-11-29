@@ -2,7 +2,7 @@ import { concepts } from '../data/concepts'
 import { seeded } from './color'
 
 export interface StatEvent {
-  type: 'pageview' | 'form_start' | 'form_submit'
+  type: 'pageview' | 'form_start' | 'form_submit' | 'like'
   path: string
   design: string | null
   inquiryType: string | null

@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import { Link } from 'react-router'
 import { concepts } from '../../data/concepts'
+import { hasTaste, rankConcepts, resetTaste, useTaste } from '../../lib/taste'
+import { SaveButton } from '../ui/TasteButtons'
 import { Artwork } from '../ui/Artwork'
 import { ButtonLink } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
@@ -12,6 +14,7 @@ export function ConceptCard({ slug, index, priority = false, className = '' }: {
     <Link to={`/designs/${c.slug}`} className={`group block ${className}`} data-cursor="View">
       <div className="relative">
         <Artwork conceptSlug={c.slug} alt={`${c.name}: ${c.style} interior`} priority={priority} seedOffset={index} className="aspect-[4/5]" />
+        <SaveButton slug={c.slug} name={c.name} className="absolute right-3 top-3 z-10" />
         <div className="absolute inset-x-0 bottom-0 flex translate-y-2 gap-1 p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
           {c.palette.map((s) => (
             <span key={s.hex} className="h-5 flex-1 border border-white/40" style={{ background: s.hex }} title={s.name} />
@@ -30,6 +33,9 @@ export function ConceptCard({ slug, index, priority = false, className = '' }: {
 /** Horizontally scrolling rail of the pre-designed collections. */
 export function Collections() {
   const rail = useRef<HTMLDivElement>(null)
+  const taste = useTaste()
+  const personal = hasTaste(taste)
+  const ordered = personal ? rankConcepts(taste) : concepts
   const scroll = (dir: number) => {
     const el = rail.current
     if (!el) return
@@ -66,6 +72,14 @@ export function Collections() {
           }
         />
       </div>
+      {personal && (
+        <p className="container-editorial mt-10 text-xs uppercase tracking-[0.18em] text-ink-soft" role="status">
+          Ordered by what you&rsquo;ve saved.{' '}
+          <button type="button" className="link-underline" onClick={resetTaste}>
+            Reset
+          </button>
+        </p>
+      )}
       <Reveal>
         <div
           ref={rail}
@@ -75,7 +89,7 @@ export function Collections() {
           tabIndex={0}
           data-lenis-prevent-wheel=""
         >
-          {concepts.map((c, i) => (
+          {ordered.map((c, i) => (
             <ConceptCard key={c.slug} slug={c.slug} index={i} className="w-[78vw] shrink-0 snap-start sm:w-[44vw] lg:w-[29vw] 2xl:w-[24vw]" />
           ))}
         </div>

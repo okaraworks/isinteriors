@@ -16,6 +16,7 @@ export const defaultContent: Content = {
     pinterest: site.social.pinterest,
     linkedin: site.social.linkedin,
     location: site.location,
+    serviceAreas: [],
     currency: { ...site.currency },
     currencyConfirmed: false,
   },
@@ -29,5 +30,6 @@ export const defaultContent: Content = {
     rangeSpread: budget.rangeSpread,
     ratesConfirmed: false,
   },
+  marketing: { announcement: { active: false, text: '', linkLabel: '', href: '' }, homeTitle: null, homeDescription: null, profileIntro: null, profileHighlights: [] },
   source: 'files',
 }

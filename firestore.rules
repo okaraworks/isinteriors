@@ -23,7 +23,7 @@ service cloud.firestore {
     function validInquiry(d) {
       return d.keys().hasOnly(['type', 'name', 'phone', 'email', 'location', 'propertyType',
                                'preferredDate', 'description', 'design', 'moodboard', 'estimate',
-                               'photoCount', 'photoStorage', 'photoUrls', 'status', 'createdAt'])
+                               'photoCount', 'photoStorage', 'photoUrls', 'pin', 'source', 'likes', 'status', 'createdAt'])
         && d.keys().hasAll(['type', 'name', 'phone', 'email', 'location', 'propertyType',
                             'preferredDate', 'description', 'photoCount', 'status', 'createdAt'])
         && d.type in ['site-visit', 'consultation']
@@ -37,6 +37,10 @@ service cloud.firestore {
         && (!('design' in d) || str(d.design, 0, 80))
         && (!('estimate' in d) || str(d.estimate, 0, 300))
         && (!('moodboard' in d) || (d.moodboard is list && d.moodboard.size() <= 12))
+        && (!('pin' in d) || (d.pin.keys().hasOnly(['lat', 'lng']) && d.pin.lat is number && d.pin.lng is number
+                              && d.pin.lat >= -90 && d.pin.lat <= 90 && d.pin.lng >= -180 && d.pin.lng <= 180))
+        && (!('source' in d) || str(d.source, 1, 80))
+        && (!('likes' in d) || (d.likes is list && d.likes.size() <= 12))
         && d.photoCount is int && d.photoCount >= 0 && d.photoCount <= 6
         && (!('photoStorage' in d) || d.photoStorage in ['firestore', 'storage', 'cloudinary'])
         && (!('photoUrls' in d) || (d.photoUrls is list && d.photoUrls.size() <= 6))
@@ -77,8 +81,16 @@ service cloud.firestore {
     // Anonymous, consent-gated site statistics (see src/lib/stats.ts).
     // Create-only for visitors with a strict schema; readable by admins.
     match /events/{eventId} {
-      allow create: if request.resource.data.keys().hasOnly(['type', 'path', 'design', 'inquiryType', 'device', 'referrer', 'newVisitor', 'day', 'createdAt'])
-        && request.resource.data.type in ['pageview', 'form_start', 'form_submit']
+      function optStr(v, max) { return v == null || str(v, 1, max); }
+      allow create: if request.resource.data.keys().hasOnly(['type', 'path', 'design', 'inquiryType', 'device', 'referrer', 'newVisitor', 'day', 'createdAt',
+                                                              'browser', 'os', 'screen', 'country', 'region', 'city'])
+        && optStr(request.resource.data.get('browser', null), 30)
+        && optStr(request.resource.data.get('os', null), 30)
+        && (request.resource.data.get('screen', null) == null || request.resource.data.screen.matches('^[0-9]{1,5}x[0-9]{1,5}$'))
+        && optStr(request.resource.data.get('country', null), 80)
+        && optStr(request.resource.data.get('region', null), 80)
+        && optStr(request.resource.data.get('city', null), 80)
+        && request.resource.data.type in ['pageview', 'form_start', 'form_submit', 'like']
         && str(request.resource.data.path, 1, 120)
         && (request.resource.data.design == null || str(request.resource.data.design, 1, 60))
         && (request.resource.data.inquiryType == null || request.resource.data.inquiryType in ['site-visit', 'consultation'])
@@ -94,23 +106,66 @@ service cloud.firestore {
     // Each document has a fixed set of fields; Firestore's 1 MB document limit caps size.
     function contentShape(id, d) {
       return (id == 'site' && d.keys().hasOnly(['phone', 'email', 'whatsapp', 'address', 'hours', 'instagram', 'pinterest', 'linkedin',
-                                                 'location', 'currency', 'currencyConfirmed', 'updatedAt', 'updatedBy'])
+                                                 'location', 'serviceAreas', 'currency', 'currencyConfirmed', 'updatedAt', 'updatedBy'])
+                && (!('serviceAreas' in d) || (d.serviceAreas is list && d.serviceAreas.size() <= 30))
                 && (!('address' in d) || (d.address is list && d.address.size() <= 6))
                 && (!('currencyConfirmed' in d) || d.currencyConfirmed is bool))
         || (id == 'projects' && d.keys().hasOnly(['items', 'updatedAt', 'updatedBy']) && d.items is list && d.items.size() <= 60)
         || (id == 'testimonials' && d.keys().hasOnly(['items', 'updatedAt', 'updatedBy']) && d.items is list && d.items.size() <= 40)
         || (id == 'budget' && d.keys().hasOnly(['projectTypes', 'scopes', 'finishes', 'designFeeShare', 'rangeSpread', 'ratesConfirmed', 'updatedAt', 'updatedBy'])
-                && d.projectTypes is list && d.scopes is list && d.finishes is list && d.rangeSpread is number);
+                && d.projectTypes is list && d.scopes is list && d.finishes is list && d.rangeSpread is number)
+        || (id == 'marketing' && d.keys().hasOnly(['announcement', 'homeTitle', 'homeDescription', 'profileIntro', 'profileHighlights', 'updatedAt', 'updatedBy'])
+                && (!('announcement' in d) || (d.announcement.keys().hasOnly(['active', 'text', 'linkLabel', 'href'])
+                                                && d.announcement.active is bool && str(d.announcement.text, 0, 160)
+                                                && str(d.announcement.linkLabel, 0, 40) && str(d.announcement.href, 0, 300)))
+                && (!('homeTitle' in d) || d.homeTitle == null || str(d.homeTitle, 0, 70))
+                && (!('homeDescription' in d) || d.homeDescription == null || str(d.homeDescription, 0, 170))
+                && (!('profileHighlights' in d) || (d.profileHighlights is list && d.profileHighlights.size() <= 12)));
     }
 
     match /content/{docId} {
       allow read: if true; // only the four documents below can ever be written
       allow create, update: if isAdmin()
-        && docId in ['site', 'projects', 'testimonials', 'budget']
+        && docId in ['site', 'projects', 'testimonials', 'budget', 'marketing']
         && request.resource.data.updatedBy == request.auth.uid
         && request.resource.data.updatedAt == request.time
         && contentShape(docId, request.resource.data);
       allow delete: if isAdmin();
+    }
+
+    // Newsletter sign-ups: anyone may subscribe (with consent), only admins can read or remove.
+    // The document ID is the SHA-256 of the email, so a repeat sign-up is refused instead of duplicated.
+    match /subscribers/{id} {
+      allow create: if id.matches('^[a-f0-9]{64}$')
+        && request.resource.data.keys().hasOnly(['email', 'name', 'consent', 'source', 'createdAt'])
+        && str(request.resource.data.email, 5, 160) && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
+        && (!('name' in request.resource.data) || str(request.resource.data.name, 0, 80))
+        && request.resource.data.consent == true
+        && (!('source' in request.resource.data) || request.resource.data.source == null || str(request.resource.data.source, 1, 80))
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+
+    // Studio-only working data: suppliers, campaigns, marketing playbook progress. Never public.
+    match /suppliers/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['name', 'category', 'contactPerson', 'phone', 'whatsapp', 'email', 'website', 'location',
+                                                 'priceNotes', 'leadTime', 'rating', 'preferred', 'notes', 'createdAt', 'updatedAt'])
+        && str(request.resource.data.name, 1, 120)
+        && request.resource.data.rating is int && request.resource.data.rating >= 0 && request.resource.data.rating <= 5
+        && (!('notes' in request.resource.data) || str(request.resource.data.notes, 0, 4000));
+    }
+    match /campaigns/{id} {
+      allow read, delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['name', 'offer', 'start', 'end', 'region', 'slug', 'whatsapp', 'social', 'emailSubject', 'emailBody',
+                                                 'status', 'createdAt', 'updatedAt'])
+        && str(request.resource.data.name, 1, 120)
+        && request.resource.data.status in ['draft', 'live', 'done'];
+    }
+    match /studio/{docId} {
+      allow read, write: if isAdmin() && docId in ['marketing'];
     }
 
     // Admin allow-list: readable only by the admin themself, never writable from the client.

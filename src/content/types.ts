@@ -12,6 +12,13 @@ export interface Media {
 
 export type ProjectContent = Project
 
+export interface ServiceArea {
+  name: string
+  lat: number
+  lng: number
+  radiusKm: number
+}
+
 export interface SiteContent {
   phone: string | null
   email: string | null
@@ -22,6 +29,8 @@ export interface SiteContent {
   pinterest: string | null
   linkedin: string | null
   location: { lat: number; lng: number } | null
+  /** Areas the studio covers, drawn as circles on the map. */
+  serviceAreas: ServiceArea[]
   currency: { code: string; locale: string }
   /** True once the studio has confirmed the currency (defaults are a guess). */
   currencyConfirmed: boolean
@@ -45,13 +54,25 @@ export interface BudgetContent {
   ratesConfirmed: boolean
 }
 
+export interface MarketingContent {
+  /** Slim bar at the top of every page (offers, news). */
+  announcement: { active: boolean; text: string; linkLabel: string; href: string }
+  /** Overrides for the home page's search-result title and description. */
+  homeTitle: string | null
+  homeDescription: string | null
+  /** Company profile page (/company-profile). */
+  profileIntro: string | null
+  profileHighlights: string[]
+}
+
 export interface Content {
   site: SiteContent
   projects: ProjectContent[]
   testimonials: Testimonial[]
   budget: BudgetContent
+  marketing: MarketingContent
   /** Where the values came from: built-in files only, or the studio's saved edits. */
   source: 'files' | 'studio'
 }
 
-export type ContentDoc = 'site' | 'projects' | 'testimonials' | 'budget'
+export type ContentDoc = 'site' | 'projects' | 'testimonials' | 'budget' | 'marketing'

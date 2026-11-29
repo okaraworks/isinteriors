@@ -179,3 +179,17 @@ html.has-custom-cursor select {
 .osm-warm.leaflet-container { background: var(--color-beige, #E9DFD1); font-family: inherit; }
 .osm-warm .leaflet-control-attribution { background: rgb(248 246 241 / 0.85); color: #45382F; font-size: 10px; }
 .osm-warm .leaflet-bar a { color: #45382F; border-radius: 0; }
+
+/* Company profile: clean A4 printing (Save as PDF) */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body:has(.profile-doc) header,
+  body:has(.profile-doc) footer,
+  body:has(.profile-doc) [aria-label='Announcement'],
+  body:has(.profile-doc) .print\:hidden,
+  body:has(.profile-doc) [data-whatsapp],
+  body:has(.profile-doc) [role='dialog'] { display: none !important; }
+  .profile-doc { background: #fff; }
+  .profile-page { break-after: page; break-inside: avoid; }
+  .profile-page:last-child { break-after: auto; }
+}

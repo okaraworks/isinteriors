@@ -1,3 +1,6 @@
+import { tasteSummary, useTaste } from '../../lib/taste'
+import { LocationPicker } from './LocationPicker'
+import type { LatLng } from '../../lib/geo'
 import { useContent } from '../../content/store'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -76,6 +79,11 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
   const id = (n: string) => `${uid}-${n}`
   const [type, setType] = useState<InquiryType>(initialType)
   const [photos, setPhotos] = useState<{ file: File; url: string }[]>([])
+  const [pin, setPin] = useState<LatLng | null>(null)
+  const taste = useTaste()
+  const tasteInfo = tasteSummary(taste)
+  const savedNames = taste.saved.map((s) => conceptBySlug(s)?.name).filter((n): n is string => !!n)
+  const [includeTaste, setIncludeTaste] = useState(true)
   const [photoError, setPhotoError] = useState<string | null>(null)
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [progress, setProgress] = useState('')
@@ -171,6 +179,8 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
           moodboard,
           estimate,
           photos: photos.map((p) => p.file),
+          pin,
+          likes: includeTaste ? savedNames : [],
         },
         setProgress,
       )
@@ -178,6 +188,7 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
       if (r.mode !== 'demo') trackFormSubmit(type)
       setStatus('sent')
       reset()
+      setPin(null)
       photos.forEach((p) => URL.revokeObjectURL(p.url))
       setPhotos([])
     } catch (e) {
@@ -257,6 +268,26 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
         </div>
       )}
 
+      {(savedNames.length > 0 || tasteInfo) && (
+        <div className="space-y-2 border-l-2 border-[#A0522D]/60 bg-beige/40 px-5 py-4 text-sm">
+          <p className="eyebrow">Your taste, from browsing</p>
+          {savedNames.length > 0 && <p>Saved designs: {savedNames.join(', ')}</p>}
+          {tasteInfo && (
+            <p className="text-ink-soft">
+              Leaning towards {tasteInfo.styles.join(' and ').toLowerCase()}
+              {tasteInfo.colours.length ? `, ${tasteInfo.colours.slice(0, 3).join(', ').toLowerCase()} tones` : ''}
+              {tasteInfo.materials.length ? `, ${tasteInfo.materials.slice(0, 2).join(' and ').toLowerCase()}` : ''}.
+            </p>
+          )}
+          {savedNames.length > 0 && (
+            <label className="flex items-center gap-2 pt-1">
+              <input type="checkbox" checked={includeTaste} onChange={(e) => setIncludeTaste(e.target.checked)} className="h-4 w-4 accent-[#45382F]" />
+              Include my saved designs with this request
+            </label>
+          )}
+        </div>
+      )}
+
       <div className="grid gap-x-8 gap-y-9 sm:grid-cols-2">
         <Field label="Full name" htmlFor={id('name')} error={errors.name?.message}>
           <input id={id('name')} autoComplete="name" className="field-input" aria-invalid={!!errors.name} aria-describedby={describedBy('name')} {...register('name')} />
@@ -270,6 +301,9 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
         <Field label="Property location" htmlFor={id('location')} error={errors.location?.message} hint="Area and city is enough for now.">
           <input id={id('location')} autoComplete="address-level2" className="field-input" aria-invalid={!!errors.location} aria-describedby={describedBy('location')} {...register('location')} />
         </Field>
+        <div className="sm:col-span-2">
+          <LocationPicker value={pin} onChange={setPin} />
+        </div>
         <Field label="Property type" htmlFor={id('propertyType')} error={errors.propertyType?.message}>
           <select id={id('propertyType')} defaultValue="" className="field-input appearance-none" aria-invalid={!!errors.propertyType} aria-describedby={describedBy('propertyType')} {...register('propertyType')}>
             <option value="" disabled>

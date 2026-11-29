@@ -15,6 +15,9 @@ interface Inquiry {
   design?: string
   moodboard?: string[]
   estimate?: string
+  pin?: { lat: number; lng: number }
+  source?: string
+  likes?: string[]
   photoCount: number
   photoStorage?: string
   photoUrls?: string[]
@@ -126,6 +129,8 @@ function InquiryList() {
                             ['Design', i.design],
                             ['Moodboard', i.moodboard?.join(', ')],
                             ['Estimate', i.estimate],
+                            ['Saved designs', i.likes?.join(', ')],
+                            ['Came from', i.source],
                           ] as const
                         )
                           .filter(([, v]) => v)
@@ -135,6 +140,19 @@ function InquiryList() {
                               <dd>{v}</dd>
                             </div>
                           ))}
+                        {i.pin && (
+                          <div className="contents">
+                            <dt className="text-ink-soft">Map pin</dt>
+                            <dd>
+                              <a className="link-underline" target="_blank" rel="noopener noreferrer" href={`https://www.openstreetmap.org/?mlat=${i.pin.lat}&mlon=${i.pin.lng}#map=17/${i.pin.lat}/${i.pin.lng}`}>
+                                Open on map ↗
+                              </a>{' '}
+                              <a className="link-underline ml-3" target="_blank" rel="noopener noreferrer" href={`https://www.google.com/maps/dir/?api=1&destination=${i.pin.lat},${i.pin.lng}`}>
+                                Directions ↗
+                              </a>
+                            </dd>
+                          </div>
+                        )}
                         <dt className="text-ink-soft">Description</dt>
                         <dd className="whitespace-pre-wrap">{i.description}</dd>
                         <dt className="text-ink-soft">Status</dt>

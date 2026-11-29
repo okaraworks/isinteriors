@@ -80,7 +80,7 @@ function DailyChart({ days }: { days: StatsSummary['days'] }) {
   )
 }
 
-function RankList({ title, items, empty = 'No data yet', total }: { title: string; items: Ranked[]; empty?: string; total?: number }) {
+export function RankList({ title, items, empty = 'No data yet', total }: { title: string; items: Ranked[]; empty?: string; total?: number }) {
   const max = Math.max(1, ...items.map((i) => i.value))
   const sum = total ?? items.reduce((s, i) => s + i.value, 0)
   return (
