@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { site } from '../../config/site'
+import { useContent } from '../../content/store'
 import { BRAND_GOLD, BRAND_NAVY } from '../brand/Logo'
-
-const loc = site.location
-
-/** Link that opens the studio in OpenStreetMap (works without loading any map tiles). */
-export const osmLink = loc ? `https://www.openstreetmap.org/?mlat=${loc.lat}&mlon=${loc.lng}#map=17/${loc.lat}/${loc.lng}` : null
-export const osmDirections = loc ? `https://www.openstreetmap.org/directions?to=${loc.lat}%2C${loc.lng}` : null
+import { osmDirectionsFor, osmLinkFor } from './osm'
 
 /**
  * Studio location on OpenStreetMap (free, no API key), drawn with Leaflet.
@@ -17,14 +13,19 @@ export const osmDirections = loc ? `https://www.openstreetmap.org/directions?to=
 export function StudioMap({ className = '' }: { className?: string }) {
   const [show, setShow] = useState(false)
   const el = useRef<HTMLDivElement>(null)
+  const loc = useContent().site.location
+  const lat = loc?.lat
+  const lng = loc?.lng
+  const osmLink = osmLinkFor(loc)
+  const osmDirections = osmDirectionsFor(loc)
 
   useEffect(() => {
-    if (!show || !loc || !el.current) return
+    if (!show || lat === undefined || lng === undefined || !el.current) return
     let map: import('leaflet').Map | undefined
     let cancelled = false
     void Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]).then(([L]) => {
       if (cancelled || !el.current) return
-      map = L.map(el.current, { center: [loc.lat, loc.lng], zoom: 16, scrollWheelZoom: false, attributionControl: true })
+      map = L.map(el.current, { center: [lat, lng], zoom: 16, scrollWheelZoom: false, attributionControl: true })
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
@@ -35,13 +36,13 @@ export function StudioMap({ className = '' }: { className?: string }) {
         iconAnchor: [18, 46],
         html: `<svg width="36" height="46" viewBox="0 0 36 46" aria-hidden="true"><path d="M18 45C18 45 3 28 3 17a15 15 0 0 1 30 0c0 11-15 28-15 28Z" fill="${BRAND_NAVY}" stroke="#F8F6F1" stroke-width="2"/><circle cx="18" cy="17" r="5" fill="${BRAND_GOLD}"/></svg>`,
       })
-      L.marker([loc.lat, loc.lng], { icon, title: site.name, alt: `${site.name} studio` }).addTo(map)
+      L.marker([lat, lng], { icon, title: site.name, alt: `${site.name} studio` }).addTo(map)
     })
     return () => {
       cancelled = true
       map?.remove()
     }
-  }, [show])
+  }, [show, lat, lng])
 
   if (!loc) {
     return (

@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { projects, type Project } from '../../data/projects'
+import { useContent } from '../../content/store'
+import type { ProjectContent } from '../../content/types'
+import { MediaView } from '../ui/MediaView'
 import { Artwork } from '../ui/Artwork'
 import { ButtonLink } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
@@ -10,7 +12,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 const filters = ['All', 'Residential', 'Commercial', 'Hospitality'] as const
 
 /** Project tile that cross-fades through the project's rooms on hover. */
-export function ProjectTile({ p, aspect, priority = false }: { p: Project; aspect: string; priority?: boolean }) {
+export function ProjectTile({ p, aspect, priority = false }: { p: ProjectContent; aspect: string; priority?: boolean }) {
   const [frame, setFrame] = useState(0)
   return (
     <Link
@@ -23,17 +25,24 @@ export function ProjectTile({ p, aspect, priority = false }: { p: Project; aspec
       onBlur={() => setFrame(0)}
     >
       <div className={`relative ${aspect}`}>
-        {p.rooms.slice(0, 2).map((room, i) => (
+        {p.cover ? (
+          <div className="absolute inset-0 overflow-hidden bg-beige">
+            <MediaView media={p.cover} alt={p.title} priority={priority} className="transition-transform duration-[1600ms] ease-[var(--ease-editorial)] group-hover:scale-[1.045]" />
+          </div>
+        ) : (p.rooms.length ? p.rooms : ['living' as const]).slice(0, 2).map((room, i) => (
           <div key={room} className={`absolute inset-0 transition-opacity duration-[900ms] ease-[var(--ease-editorial)] ${frame === i ? 'opacity-100' : 'opacity-0'}`}>
             <Artwork conceptSlug={p.conceptSlug} room={room} alt={`${p.title}, ${room} view`} priority={priority} className="h-full w-full" />
           </div>
         ))}
-        <span className="absolute left-4 top-4 bg-ivory/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.2em]">{p.category}</span>
+        <span className="absolute left-4 top-4 bg-ivory/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.2em]">
+          {p.category}
+          {p.sample ? ' · Sample' : ''}
+        </span>
       </div>
       <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <h3 className="text-3xl leading-tight">{p.title}</h3>
         <span className="text-xs uppercase tracking-[0.2em] text-ink-soft">
-          {p.type} · {p.area}
+          {[p.type, p.area].filter(Boolean).join(' · ')}
         </span>
       </div>
       <p className="mt-2 max-w-md text-sm text-ink-soft">{p.brief}</p>
@@ -43,6 +52,7 @@ export function ProjectTile({ p, aspect, priority = false }: { p: Project; aspec
 
 export function Portfolio() {
   const [filter, setFilter] = useState<(typeof filters)[number]>('All')
+  const { projects } = useContent()
   const list = projects.filter((p) => filter === 'All' || p.category === filter).slice(0, 4)
   const aspects = ['aspect-[4/5]', 'aspect-[5/4]', 'aspect-[5/4]', 'aspect-[4/5]']
 
@@ -58,7 +68,13 @@ export function Portfolio() {
               Selected <em className="text-taupe">projects</em>
             </>
           }
-          intro={<p>Illustrative case studies showing how the studio approaches homes, workplaces and hospitality. Studio photography to follow.</p>}
+          intro={
+            <p>
+              {projects.some((p) => p.sample)
+                ? 'Recent work from the studio, alongside illustrative case studies (marked Sample) while more photography is added.'
+                : 'Recent homes, workplaces and hospitality spaces from the studio.'}
+            </p>
+          }
         />
 
         <div role="tablist" aria-label="Filter projects" className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-b border-line">

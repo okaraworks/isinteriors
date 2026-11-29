@@ -1,4 +1,5 @@
-import { PLACEHOLDER, site } from '../../config/site'
+import { useContent } from '../../content/store'
+import { PLACEHOLDER } from '../../config/site'
 import type { RoomKind } from '../art/RoomScene'
 import { Artwork } from '../ui/Artwork'
 import { Reveal } from '../ui/Reveal'
@@ -13,7 +14,7 @@ const posts: { slug: string; room: RoomKind; alt: string }[] = [
 ]
 
 export function InstagramGallery() {
-  const handle = site.social.instagram
+  const handle = useContent().site.instagram
   const href = handle ? `https://instagram.com/${handle}` : undefined
   return (
     <section aria-labelledby="ig-title" className="pb-28 sm:pb-36">

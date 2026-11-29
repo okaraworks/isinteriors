@@ -5,6 +5,7 @@ import { Hero } from '../components/sections/Hero'
 import { InstagramGallery } from '../components/sections/InstagramGallery'
 import { Intro } from '../components/sections/Intro'
 import { Portfolio } from '../components/sections/Portfolio'
+import { StudioReels } from '../components/sections/StudioReels'
 import { ServicesIndex } from '../components/sections/ServicesIndex'
 import { Testimonials } from '../components/sections/Testimonials'
 import { Tools } from '../components/sections/Tools'
@@ -19,6 +20,7 @@ export default function Home() {
       <ServicesIndex />
       <Collections />
       <Portfolio />
+      <StudioReels index="04" />
       <BeforeAfter />
       <Tools />
       <ConsultationCTA />

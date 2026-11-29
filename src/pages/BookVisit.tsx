@@ -1,3 +1,4 @@
+import { useContent } from '../content/store'
 import { useSearchParams } from 'react-router'
 import { SchedulingEmbed } from '../components/forms/SchedulingEmbed'
 import { SiteVisitForm } from '../components/forms/SiteVisitForm'
@@ -5,7 +6,7 @@ import { StudioMap } from '../components/map/StudioMap'
 import { Artwork } from '../components/ui/Artwork'
 import { PageHero } from '../components/ui/PageHero'
 import { Seo } from '../components/ui/Seo'
-import { PLACEHOLDER, site } from '../config/site'
+import { PLACEHOLDER } from '../config/site'
 import { processSteps } from '../data/services'
 
 export default function BookVisit() {
@@ -14,7 +15,7 @@ export default function BookVisit() {
   const design = params.get('design') ?? undefined
   const moodboard = (params.get('moodboard') ?? '').split(',').filter(Boolean).slice(0, 12)
   const estimate = params.get('estimate')?.slice(0, 300) ?? undefined
-  const c = site.contact
+  const c = useContent().site
 
   return (
     <>
@@ -58,7 +59,7 @@ export default function BookVisit() {
                 <p>{c.email ? <a href={`mailto:${c.email}`} className="link-underline">{c.email}</a> : <span className="placeholder-text text-ink-soft">{PLACEHOLDER.email}</span>}</p>
               </div>
               <h2 className="mt-10 eyebrow">Find the studio</h2>
-              <p className="mt-3 text-sm">{c.address?.length ? c.address.join(', ') : <span className="placeholder-text text-ink-soft">{PLACEHOLDER.address[0]}</span>}</p>
+              <p className="mt-3 text-sm">{c.address.length ? c.address.join(', ') : <span className="placeholder-text text-ink-soft">{PLACEHOLDER.address[0]}</span>}</p>
               <StudioMap className="mt-5" />
             </div>
           </aside>
