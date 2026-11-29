@@ -1,4 +1,6 @@
 import { useReducedMotion } from 'framer-motion'
+import { Pause, Play } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { useStudioPhotos } from '../../lib/studioPhotos'
 import { useNearViewport } from '../../lib/useNearViewport'
@@ -12,13 +14,14 @@ export function PhotoMarquee() {
   const photos = useStudioPhotos()
   const reduce = useReducedMotion()
   const [box, near] = useNearViewport<HTMLElement>('300px')
+  const [paused, setPaused] = useState(false)
   if (photos.length < 3) return null
   const loop = reduce ? photos : [...photos, ...photos]
 
   return (
-    <section ref={box} aria-label="Recent rooms by the studio" className="overflow-hidden py-4 sm:py-6">
+    <section ref={box} aria-label="Recent rooms by the studio" className="relative overflow-hidden py-4 sm:py-6">
       <div className={reduce ? 'no-scrollbar overflow-x-auto' : ''}>
-        <ul className={`flex w-max gap-3 sm:gap-4 ${reduce ? 'px-4' : 'marquee'}`}>
+        <ul className={`flex w-max gap-3 sm:gap-4 ${reduce ? 'px-4' : 'marquee'}`} style={paused ? { animationPlayState: 'paused' } : undefined}>
           {loop.map((p, i) => (
             <li key={`${p.src}-${i}`} aria-hidden={i >= photos.length || undefined} className="w-[42vw] max-w-[15rem] shrink-0 sm:w-[18rem] sm:max-w-none">
               <Link
@@ -44,6 +47,17 @@ export function PhotoMarquee() {
           ))}
         </ul>
       </div>
+      {!reduce && (
+        <button
+          type="button"
+          onClick={() => setPaused((v) => !v)}
+          aria-pressed={paused}
+          aria-label={paused ? 'Play the photo ribbon' : 'Pause the photo ribbon'}
+          className="absolute right-3 top-6 flex h-10 w-10 items-center justify-center rounded-full bg-ivory/90 text-espresso shadow-sm backdrop-blur hover:bg-ivory sm:right-5 sm:top-9"
+        >
+          {paused ? <Play className="h-4 w-4" strokeWidth={1.6} aria-hidden /> : <Pause className="h-4 w-4" strokeWidth={1.6} aria-hidden />}
+        </button>
+      )}
     </section>
   )
 }
