@@ -29,7 +29,7 @@ export function ConsultationCTA() {
           <ol className="mt-12 grid gap-px bg-ivory/15 sm:grid-cols-2">
             {processSteps.map((s, i) => (
               <Reveal as="li" key={s.n} delay={i * 0.06} className="bg-espresso p-6 sm:p-7">
-                <span className="font-display text-taupe">{s.n}</span>
+                <span className="font-display text-taupe-ink">{s.n}</span>
                 <h3 className="mt-3 text-2xl">{s.title}</h3>
                 <p className="mt-2 text-sm text-ivory/70">{s.text}</p>
               </Reveal>

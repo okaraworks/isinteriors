@@ -21,7 +21,7 @@ export function WhatsAppIcon({ className = '' }: { className?: string }) {
   )
 }
 
-/** Floating WhatsApp contact with pre-written messages. */
+/** Floating WhatsApp contact with pre-written messages (large screens; phones use the bottom action bar). */
 export function WhatsAppWidget() {
   const [open, setOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
@@ -43,7 +43,7 @@ export function WhatsAppWidget() {
   }, [open])
 
   return (
-    <div ref={panel} data-whatsapp="" className="fixed bottom-4 right-4 z-40 print:hidden sm:bottom-6 sm:right-6">
+    <div ref={panel} data-whatsapp="" className="fixed bottom-6 right-6 z-40 hidden print:hidden lg:block">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -77,7 +77,7 @@ export function WhatsAppWidget() {
                 )
               })}
             </ul>
-            {!configured && <p className="mt-4 text-xs text-taupe placeholder-text inline-block">{PLACEHOLDER.whatsapp}</p>}
+            {!configured && <p className="mt-4 text-xs text-taupe-ink placeholder-text inline-block">{PLACEHOLDER.whatsapp}</p>}
           </motion.div>
         )}
       </AnimatePresence>

@@ -63,7 +63,7 @@ export function CustomCursor() {
         transition={{ type: 'tween', duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <span className="absolute inset-0 rounded-full border border-inherit" style={{ borderColor: 'inherit' }} />
-        {mode === 'label' && <span className="text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-ivory">{label}</span>}
+        {mode === 'label' && <span className="text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-ivory">{label}</span>}
       </motion.div>
     </>
   )

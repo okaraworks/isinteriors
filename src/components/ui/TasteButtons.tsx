@@ -42,7 +42,7 @@ export function TastePair({ slug, name }: { slug: string; name: string }) {
   const t = useTaste()
   const passed = t.passed.includes(slug)
   const saved = t.saved.includes(slug)
-  const btn = 'inline-flex items-center gap-2 border px-4 py-2.5 text-[0.65rem] font-semibold uppercase tracking-[0.16em] transition-colors'
+  const btn = 'inline-flex items-center gap-2 border px-4 py-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] transition-colors'
   return (
     <div className="flex flex-wrap items-center gap-3" role="group" aria-label={`Your reaction to ${name}`}>
       <button type="button" aria-pressed={saved} onClick={() => toggleSave(slug)} className={`${btn} ${saved ? 'border-[#A0522D] bg-[#A0522D] text-ivory' : 'border-line hover:border-espresso'}`}>

@@ -60,7 +60,7 @@ export function Hero() {
                 <Artwork conceptSlug="quiet-ivory" alt="Tonal living room with an arched window, linen sofa and travertine table" priority zoom={false} className="h-full w-full" />
               </motion.div>
             </motion.div>
-            <p className="mt-3 flex justify-between text-[0.68rem] uppercase tracking-[0.2em] text-ink-soft">
+            <p className="mt-3 flex justify-between text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">
               <span>Quiet Ivory — Living</span>
               <span>Collection 01</span>
             </p>
@@ -76,11 +76,11 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-2 gap-6 border-t border-line py-6 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-ink-soft sm:grid-cols-4 lg:mt-20">
+        <div className="mt-12 grid grid-cols-3 gap-4 border-t border-line py-6 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ink-soft sm:mt-16 sm:grid-cols-4 sm:gap-6 lg:mt-20">
           <span>Residential</span>
           <span>Commercial</span>
           <span>Hospitality</span>
-          <a href="#studio" className="flex items-center gap-3 justify-self-start sm:justify-self-end">
+          <a href="#studio" className="hidden items-center gap-3 justify-self-end sm:flex">
             Scroll
             <motion.span
               aria-hidden

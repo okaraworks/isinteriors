@@ -34,7 +34,7 @@ export function ProjectTile({ p, aspect, priority = false }: { p: ProjectContent
             <Artwork conceptSlug={p.conceptSlug} room={room} alt={`${p.title}, ${room} view`} priority={priority} className="h-full w-full" />
           </div>
         ))}
-        <span className="absolute left-4 top-4 bg-ivory/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.2em]">
+        <span className="absolute left-4 top-4 bg-ivory/90 px-3 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.2em]">
           {p.category}
           {p.sample ? ' · Sample' : ''}
         </span>
@@ -84,7 +84,7 @@ export function Portfolio() {
               role="tab"
               aria-selected={filter === f}
               onClick={() => setFilter(f)}
-              className={`relative -mb-px pb-4 text-[0.72rem] font-semibold uppercase tracking-[0.22em] transition-colors ${filter === f ? 'text-espresso' : 'text-ink-soft hover:text-espresso'}`}
+              className={`relative -mb-px pb-4 text-[0.75rem] font-semibold uppercase tracking-[0.22em] transition-colors ${filter === f ? 'text-espresso' : 'text-ink-soft hover:text-espresso'}`}
             >
               {f}
               {filter === f && <motion.span layoutId="portfolio-tab" className="absolute inset-x-0 bottom-0 h-px bg-espresso" />}

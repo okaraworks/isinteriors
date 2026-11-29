@@ -28,9 +28,9 @@ export function MoodTile({ item, className = '', label = true }: { item: MoodIte
   if (item.kind === 'colour')
     return (
       <div className={`flex items-end p-3 ${className}`} style={{ background: item.hex }}>
-        {label && <span className={`text-[0.62rem] font-semibold uppercase tracking-[0.18em] ${isDark(item.hex) ? 'text-ivory' : 'text-espresso'}`}>
+        {label && <span className={`text-[0.75rem] font-semibold uppercase tracking-[0.18em] ${isDark(item.hex) ? 'text-ivory' : 'text-espresso'}`}>
           {item.label}
-          <span className="ml-2 opacity-60">{item.hex}</span>
+          <span className="ml-2 opacity-80">{item.hex}</span>
         </span>}
       </div>
     )
@@ -73,14 +73,15 @@ export function MoodboardBuilder() {
               role="tab"
               aria-selected={group === i}
               onClick={() => setGroup(i)}
-              className={`relative -mb-px pb-3 text-[0.7rem] font-semibold uppercase tracking-[0.22em] ${group === i ? 'text-espresso' : 'text-ink-soft'}`}
+              className={`relative -mb-px pb-3 text-[0.75rem] font-semibold uppercase tracking-[0.22em] ${group === i ? 'text-espresso' : 'text-ink-soft'}`}
             >
               {g.group}
               {group === i && <motion.span layoutId="mood-tab" className="absolute inset-x-0 bottom-0 h-px bg-espresso" />}
             </button>
           ))}
         </div>
-        <ul className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4" role="tabpanel" aria-label={moodLibrary[group].group}>
+        <div role="tabpanel" aria-label={moodLibrary[group].group}>
+        <ul className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4">
           {moodLibrary[group].items.map((item) => {
             const on = ids.includes(item.id)
             return (
@@ -94,16 +95,17 @@ export function MoodboardBuilder() {
                 >
                   <span className={`relative block aspect-square overflow-hidden ${on ? 'outline outline-1 outline-offset-2 outline-espresso' : 'outline-none'}`}>
                     <MoodTile item={item} label={false} className="absolute inset-0 h-full w-full" />
-                    <span className={`absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full text-[0.65rem] transition ${on ? 'bg-espresso text-ivory' : 'bg-ivory/80 text-espresso opacity-0 group-hover:opacity-100'}`}>
+                    <span className={`absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full text-[0.75rem] transition ${on ? 'bg-espresso text-ivory' : 'bg-ivory/80 text-espresso opacity-0 group-hover:opacity-100'}`}>
                       {on ? '✓' : '+'}
                     </span>
                   </span>
-                  <span className="mt-1.5 block truncate text-[0.7rem] text-ink-soft">{item.label}</span>
+                  <span className="mt-1.5 block truncate text-[0.75rem] text-ink-soft">{item.label}</span>
                 </button>
               </li>
             )
           })}
         </ul>
+        </div>
         <p className="mt-5 text-xs text-ink-soft">
           {ids.length} of {MAX} selected. Your board is saved on this device.
         </p>
@@ -116,7 +118,7 @@ export function MoodboardBuilder() {
               <span className="sr-only">Moodboard name</span>
               <input value={name} maxLength={40} onChange={(e) => setName(e.target.value)} className="w-full bg-transparent font-display text-2xl outline-none sm:text-3xl" />
             </label>
-            <button type="button" onClick={() => setIds([])} className="link-underline text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-ink-soft" disabled={!ids.length}>
+            <button type="button" onClick={() => setIds([])} className="link-underline text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-ink-soft" disabled={!ids.length}>
               Clear
             </button>
           </div>

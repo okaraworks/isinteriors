@@ -17,7 +17,7 @@ export function PageHero({ eyebrow, lines, accent, intro, crumbs, children }: Pr
       <div className="container-editorial">
         {crumbs && (
           <nav aria-label="Breadcrumb" className="mb-10">
-            <ol className="flex flex-wrap items-center gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">
+            <ol className="flex flex-wrap items-center gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">
               {crumbs.map((c, i) => (
                 <li key={c.label} className="flex items-center gap-2">
                   {i > 0 && <span aria-hidden>/</span>}

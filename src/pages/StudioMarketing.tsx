@@ -198,7 +198,7 @@ function Playbook({ live }: { live: boolean }) {
                   <div>
                     <p className={`font-medium ${p.done[i.id] ? 'text-ink-soft line-through' : ''}`}>
                       {i.title}
-                      {i.cadence && <span className="ml-2 text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-taupe">{i.cadence}</span>}
+                      {i.cadence && <span className="ml-2 text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-taupe">{i.cadence}</span>}
                     </p>
                     <p className="mt-1 text-sm text-ink-soft">{i.detail}</p>
                     {i.link && (
@@ -487,7 +487,7 @@ function CampaignForm({ value: c, onChange, onSave, onCancel }: { value: Campaig
         </Field>
       </div>
       <div className="mt-6 flex gap-3">
-        <button type="button" onClick={onSave} className="bg-espresso px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ivory">
+        <button type="button" onClick={onSave} className="bg-espresso px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ivory">
           Save campaign
         </button>
         <button type="button" className={smallBtn} onClick={onCancel}>

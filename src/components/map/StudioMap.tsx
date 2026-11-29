@@ -37,7 +37,7 @@ export function StudioMap({ className = '' }: { className?: string }) {
               <path d="M18 45C18 45 3 28 3 17a15 15 0 0 1 30 0c0 11-15 28-15 28Z" fill={BRAND_NAVY} />
               <circle cx="18" cy="17" r="5" fill={BRAND_GOLD} />
             </svg>
-            <span className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-espresso">Show map</span>
+            <span className="text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-espresso">Show map</span>
             <span className="max-w-[16rem] text-xs text-ink-soft">Loads OpenStreetMap</span>
           </button>
         )}

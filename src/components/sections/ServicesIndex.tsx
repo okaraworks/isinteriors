@@ -54,7 +54,7 @@ export function ServicesIndex() {
                   onFocus={() => setActive(i)}
                   className="group grid grid-cols-[2.5rem_1fr_auto] items-center gap-4 py-6 sm:grid-cols-[5rem_1fr_1fr_auto] sm:py-8"
                 >
-                  <span className="font-display text-lg text-taupe">{s.number}</span>
+                  <span className="font-display text-lg text-taupe-ink">{s.number}</span>
                   <span className="font-display text-[clamp(1.7rem,3.6vw,3.6rem)] leading-none transition-transform duration-700 ease-[var(--ease-editorial)] group-hover:translate-x-3">
                     {s.title}
                   </span>

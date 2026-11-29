@@ -24,7 +24,7 @@ export default function CompanyProfile() {
       <div className="container-editorial max-w-5xl print:max-w-none print:px-0">
         <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
           <p className="eyebrow">Company profile</p>
-          <button type="button" onClick={() => window.print()} className="bg-espresso px-6 py-3.5 text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-ivory">
+          <button type="button" onClick={() => window.print()} className="bg-espresso px-6 py-3.5 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ivory">
             Download PDF / Print
           </button>
         </div>
@@ -35,7 +35,7 @@ export default function CompanyProfile() {
             <Monogram className="h-16 w-12 text-espresso" title="ISOE Interiors" />
             <div>
               <p className="font-display text-3xl tracking-[0.18em]">ISOE INTERIORS</p>
-              <p className="text-[0.62rem] uppercase tracking-[0.34em] text-ink-soft">Interior design studio</p>
+              <p className="text-[0.75rem] uppercase tracking-[0.34em] text-ink-soft">Interior design studio</p>
             </div>
           </div>
           <div className="my-12">
@@ -105,7 +105,7 @@ export default function CompanyProfile() {
                 </div>
                 <figcaption className="mt-3">
                   <span className="font-display text-xl">{p.title}</span>
-                  {p.sample && <span className="ml-2 text-[0.6rem] uppercase tracking-[0.18em] text-ink-soft">Sample</span>}
+                  {p.sample && <span className="ml-2 text-[0.75rem] uppercase tracking-[0.18em] text-ink-soft">Sample</span>}
                   <span className="block text-sm text-ink-soft">{[p.category, p.type, p.area].filter(Boolean).join(' · ')}</span>
                 </figcaption>
               </figure>

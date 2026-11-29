@@ -121,7 +121,7 @@ export function StudioShell({ title, intro, preview, children }: { title: string
                   <span className="eyebrow">Password</span>
                   <input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className="field-input" />
                 </label>
-                <button type="submit" className="w-full bg-espresso px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ivory">
+                <button type="submit" className="w-full bg-espresso px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ivory">
                   Sign in
                 </button>
               </form>
@@ -137,7 +137,7 @@ export function StudioShell({ title, intro, preview, children }: { title: string
             </p>
             <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
               <code className="bg-beige/60 px-3 py-2 text-xs">{user.uid}</code>
-              <button type="button" className="border border-line px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.16em]" onClick={() => void copyText(user.uid).then(setCopied)}>
+              <button type="button" className="border border-line px-3 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em]" onClick={() => void copyText(user.uid).then(setCopied)}>
                 {copied ? 'Copied' : 'Copy ID'}
               </button>
             </div>
@@ -153,7 +153,7 @@ export function StudioShell({ title, intro, preview, children }: { title: string
               <div className="flex gap-1 pb-3 lg:sticky lg:top-28 lg:block lg:space-y-6 lg:pb-0">
                 {STUDIO_NAV.map((g) => (
                   <div key={g.group || 'home'} className="flex gap-1 lg:block lg:space-y-1">
-                    {g.group && <p className="hidden px-3 pb-1 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-taupe lg:block">{g.group}</p>}
+                    {g.group && <p className="hidden px-3 pb-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-taupe lg:block">{g.group}</p>}
                     {g.items.map((i) => (
                       <NavLink key={i.to} to={i.to} end title={i.hint} className={link}>
                         {i.label}
