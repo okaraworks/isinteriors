@@ -1,5 +1,6 @@
 import { ProjectTile } from '../components/sections/Portfolio'
 import { BeforeAfter } from '../components/sections/BeforeAfter'
+import { StudioReels } from '../components/sections/StudioReels'
 import { PageHero } from '../components/ui/PageHero'
 import { Reveal } from '../components/ui/Reveal'
 import { Seo } from '../components/ui/Seo'
@@ -75,6 +76,7 @@ export default function Projects() {
           })}
         </div>
       </section>
+      <StudioReels />
       <BeforeAfter />
     </>
   )
