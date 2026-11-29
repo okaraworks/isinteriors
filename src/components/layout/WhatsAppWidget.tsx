@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { PLACEHOLDER } from '../../config/site'
+import { useContent } from '../../content/store'
 import { whatsappLink, whatsappMessages } from '../../lib/whatsapp'
 
 const options = [
@@ -24,7 +25,8 @@ export function WhatsAppIcon({ className = '' }: { className?: string }) {
 export function WhatsAppWidget() {
   const [open, setOpen] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
-  const configured = whatsappLink('') !== null
+  const wa = useContent().site.whatsapp
+  const configured = whatsappLink('', wa) !== null
 
   useEffect(() => {
     if (!open) return
@@ -59,7 +61,7 @@ export function WhatsAppWidget() {
             <p className="mt-2 text-sm text-ink-soft">Choose a message to start the conversation.</p>
             <ul className="mt-5 divide-y divide-line border-y border-line">
               {options.map((o) => {
-                const href = whatsappLink(o.message)
+                const href = whatsappLink(o.message, wa)
                 return (
                   <li key={o.label}>
                     {href ? (

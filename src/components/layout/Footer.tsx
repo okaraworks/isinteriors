@@ -1,4 +1,5 @@
-import { osmLink } from '../map/StudioMap'
+import { osmLinkFor } from '../map/osm'
+import { useContent } from '../../content/store'
 import { Link } from 'react-router'
 import { PLACEHOLDER, site } from '../../config/site'
 import { services } from '../../data/services'
@@ -18,7 +19,8 @@ function Value({ value, placeholder, href }: { value: string | null; placeholder
 }
 
 export function Footer() {
-  const c = site.contact
+  const c = useContent().site
+  const osmLink = osmLinkFor(c.location)
   return (
     <footer className="bg-espresso text-ivory" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
@@ -77,7 +79,7 @@ export function Footer() {
             <p className="eyebrow text-beige/80">Studio</p>
             <ul className="mt-5 space-y-2.5 text-sm text-ivory/80">
               <li>
-                <Value value={c.address?.length ? c.address.join(', ') : null} placeholder={PLACEHOLDER.address[0]} />
+                <Value value={c.address.length ? c.address.join(', ') : null} placeholder={PLACEHOLDER.address[0]} />
                 {osmLink && (
                   <a href={osmLink} target="_blank" rel="noopener noreferrer" className="link-underline ml-2 text-xs uppercase tracking-[0.18em]">
                     Map ↗
@@ -94,8 +96,8 @@ export function Footer() {
                 <Value value={c.hours} placeholder={PLACEHOLDER.hours} />
               </li>
               <li className="pt-3">
-                {site.social.instagram ? (
-                  <a href={`https://instagram.com/${site.social.instagram}`} target="_blank" rel="noopener noreferrer" className="link-underline">
+                {c.instagram ? (
+                  <a href={`https://instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer" className="link-underline">
                     Instagram ↗
                   </a>
                 ) : (

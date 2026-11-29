@@ -1,3 +1,4 @@
+import { useContent } from '../../content/store'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
@@ -191,7 +192,8 @@ export function SiteVisitForm({ initialType = 'site-visit', design, moodboard = 
     if (first) setFocus(first)
   }
 
-  const wa = whatsappLink(whatsappMessages.siteVisit)
+  const waNumber = useContent().site.whatsapp
+  const wa = whatsappLink(whatsappMessages.siteVisit, waNumber)
 
   if (status === 'sent' && result) {
     return (

@@ -1,9 +1,15 @@
 import { useId, useMemo, useState } from 'react'
-import { site } from '../../config/site'
-import { designFeeShare, finishes, projectTypes, rangeSpread, scopes, SQFT_PER_SQM } from '../../data/budget'
+import { useContent } from '../../content/store'
+import { SQFT_PER_SQM } from '../../data/budget'
 import { ButtonLink } from '../ui/Button'
 
-const fmt = new Intl.NumberFormat(site.currency.locale, { style: 'currency', currency: site.currency.code, maximumFractionDigits: 0 })
+function currencyFormat(code: string, locale: string) {
+  try {
+    return new Intl.NumberFormat(locale, { style: 'currency', currency: code, maximumFractionDigits: 0 })
+  } catch {
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+  }
+}
 const round = (n: number) => Math.round(n / 1000) * 1000
 
 function Choice<T extends string>({ legend, value, onChange, options }: { legend: string; value: T; onChange: (v: T) => void; options: readonly { id: T; label: string; note?: string }[] }) {
@@ -25,18 +31,21 @@ function Choice<T extends string>({ legend, value, onChange, options }: { legend
 }
 
 export function BudgetEstimator() {
-  const [type, setType] = useState<(typeof projectTypes)[number]['id']>('residential')
-  const [scope, setScope] = useState<(typeof scopes)[number]['id']>('refresh')
-  const [finish, setFinish] = useState<(typeof finishes)[number]['id']>('premium')
+  const { budget, site } = useContent()
+  const { projectTypes, scopes, finishes, designFeeShare, rangeSpread } = budget
+  const fmt = useMemo(() => currencyFormat(site.currency.code, site.currency.locale), [site.currency.code, site.currency.locale])
+  const [type, setType] = useState<string>('residential')
+  const [scope, setScope] = useState<string>('refresh')
+  const [finish, setFinish] = useState<string>('premium')
   const [unit, setUnit] = useState<'sqm' | 'sqft'>('sqm')
   const [area, setArea] = useState(120)
   const areaId = useId()
 
   const sqm = unit === 'sqm' ? area : area / SQFT_PER_SQM
   const est = useMemo(() => {
-    const t = projectTypes.find((x) => x.id === type)!
-    const s = scopes.find((x) => x.id === scope)!
-    const f = finishes.find((x) => x.id === finish)!
+    const t = projectTypes.find((x) => x.id === type) ?? projectTypes[0]
+    const s = scopes.find((x) => x.id === scope) ?? scopes[0]
+    const f = finishes.find((x) => x.id === finish) ?? finishes[0]
     const mid = sqm * s.rate * t.factor * f.factor
     const low = mid * (1 - rangeSpread)
     const high = mid * (1 + rangeSpread)
@@ -46,7 +55,7 @@ export function BudgetEstimator() {
       feeLow: round(low * designFeeShare.low),
       feeHigh: round(high * designFeeShare.high),
     }
-  }, [type, scope, finish, sqm])
+  }, [type, scope, finish, sqm, projectTypes, scopes, finishes, designFeeShare, rangeSpread])
 
   const maxArea = unit === 'sqm' ? 1500 : 16000
   const minArea = unit === 'sqm' ? 10 : 100

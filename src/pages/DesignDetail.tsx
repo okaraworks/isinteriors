@@ -1,3 +1,4 @@
+import { useContent } from '../content/store'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { Link, useParams } from 'react-router'
@@ -30,13 +31,14 @@ export default function DesignDetail() {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start end', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-8%', '8%'])
 
+  const waNumber = useContent().site.whatsapp
   if (!c) return <NotFound />
 
   const idx = concepts.indexOf(c)
   const prev = concepts[(idx - 1 + concepts.length) % concepts.length]
   const next = concepts[(idx + 1) % concepts.length]
   const requestHref = `/book-a-site-visit?type=consultation&design=${c.slug}`
-  const wa = whatsappLink(whatsappMessages.design(c.name))
+  const wa = whatsappLink(whatsappMessages.design(c.name), waNumber)
 
   return (
     <article>

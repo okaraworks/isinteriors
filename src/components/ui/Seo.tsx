@@ -1,3 +1,4 @@
+import { getContent } from '../../content/store'
 import { site } from '../../config/site'
 
 interface SeoProps {
@@ -30,7 +31,7 @@ export function Seo({ title, description = site.description, path = '/', jsonLd,
 
 /** Organisation schema. Contact fields are added only when they are configured. */
 export function studioJsonLd() {
-  const c = site.contact
+  const c = getContent().site
   return {
     '@context': 'https://schema.org',
     '@type': 'InteriorDesigner',
@@ -39,7 +40,7 @@ export function studioJsonLd() {
     url: site.url,
     ...(c.phone ? { telephone: c.phone } : {}),
     ...(c.email ? { email: c.email } : {}),
-    ...(c.address ? { address: c.address.join(', ') } : {}),
+    ...(c.address.length ? { address: c.address.join(', ') } : {}),
     knowsAbout: ['Residential interior design', 'Commercial interior design', 'Hospitality interior design', 'Kitchen design', 'Renovation', 'Space planning'],
   }
 }

@@ -49,6 +49,9 @@ export function StudioShell({ title, preview, children }: { title: string; previ
           <NavLink to="/studio/inquiries" className={tab}>
             Inquiries
           </NavLink>
+          <NavLink to="/studio/content" className={tab}>
+            Content
+          </NavLink>
         </nav>
 
         {!firebaseEnabled && (

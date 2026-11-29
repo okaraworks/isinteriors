@@ -114,7 +114,7 @@ Everything below is optional and free. Each one stays switched off until its val
 | **Cal.com** *or* **Calendly** | Clients pick a consultation slot on the booking page | cal.com / calendly.com → create a 30‑min "Consultation" event | `VITE_CAL_LINK` (e.g. `isoe-interiors/consultation`) *or* `VITE_CALENDLY_URL` | Cal.com: unlimited; Calendly: 1 event type |
 | **EmailJS** *or* **Formspree** | Emails the studio every new inquiry (no Blaze plan needed) | emailjs.com: add an Email Service + Template · formspree.io: create a form | `VITE_EMAILJS_PUBLIC_KEY`, `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID` *or* `VITE_FORMSPREE_FORM_ID` | EmailJS 200/month; Formspree 50/month |
 | **WhatsApp click‑to‑chat** | Floating WhatsApp button + links | none | `VITE_WHATSAPP_NUMBER` (digits only, with country code) | free |
-| **Cloudinary** | Stores full‑size inquiry photos; serves project photos responsive (`<Artwork cloudinaryId="…"/>`) | cloudinary.com → Settings → Upload → Upload preset, **Signing mode: Unsigned**, folder `inquiries`, allowed formats jpg/png/webp, max size 15 MB | `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET` | 25 credits/month (~25 GB) |
+| **Cloudinary** | Stores full‑size inquiry photos; serves project photos responsive (`<Artwork cloudinaryId="…"/>`) | cloudinary.com → Settings → Upload → Upload preset, **Signing mode: Unsigned**, allowed formats jpg/png/webp/mp4/mov/webm, max size 100 MB (videos) | `VITE_CLOUDINARY_CLOUD_NAME`, `VITE_CLOUDINARY_UPLOAD_PRESET` | 25 credits/month (~25 GB) |
 | **Microsoft Clarity** | Heatmaps and session recordings; loads only after the visitor accepts analytics | clarity.microsoft.com → New project | `VITE_CLARITY_PROJECT_ID` | free, unlimited |
 | **Google Search Console** | Search rankings, indexing; submit `/sitemap.xml` | search.google.com/search-console → URL prefix → HTML tag | `VITE_GOOGLE_SITE_VERIFICATION` (only the `content` value) | free |
 | **Bing Webmaster Tools** | Same for Bing (can import from Search Console) | bing.com/webmasters → HTML Meta Tag | `VITE_BING_SITE_VERIFICATION` | free |
@@ -142,3 +142,12 @@ The booking page shows the studio on an OpenStreetMap map (Leaflet, no API key),
 2. GitHub repo → Settings → Secrets and variables → Actions → **New repository secret**: name `FIREBASE_SERVICE_ACCOUNT`, paste the whole JSON. Then delete the downloaded file.
 3. Optional: in the **Variables** tab add any `VITE_*` values from `.env.example` (phone, address, map pin, booking link, EmailJS, Cloudinary, Clarity…). The Firebase web config is already filled in.
 4. Make sure the Hosting site `isoeinteriors` exists (Hosting → Add another site).
+
+## Editing content from the studio admin
+
+Sign in at `/studio/content` (same staff login as the inbox). It has:
+
+- **Site setup to-do list** showing what is still missing: contact details, map pin, currency, real projects, photos/video, testimonials, budget rates, and the build-time service keys.
+- **Editors** for studio details, projects (with Cloudinary photo/video upload or pasted Cloudinary links), testimonials (permission tick required) and budget estimator rates.
+
+Edits are saved to the Firestore `content` collection (`site`, `projects`, `testimonials`, `budget`): anyone can read them, only admins can write them (see `firestore.rules`). They go live on the next page load, with no rebuild. The values in `src/config/site.ts` and `src/data/*` remain the fallback until something is saved. Service keys (`VITE_*`) are build-time: add them as GitHub repository variables and re-run the deploy.

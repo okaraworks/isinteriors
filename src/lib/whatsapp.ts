@@ -1,8 +1,8 @@
-import { site } from '../config/site'
+import { getContent } from '../content/store'
 
 /** Returns a wa.me deep link, or null when no studio number is configured. */
-export function whatsappLink(message: string): string | null {
-  const n = site.contact.whatsapp?.replace(/\D/g, '')
+export function whatsappLink(message: string, number: string | null = getContent().site.whatsapp): string | null {
+  const n = number?.replace(/\D/g, '')
   if (!n) return null
   return `https://wa.me/${n}?text=${encodeURIComponent(message)}`
 }

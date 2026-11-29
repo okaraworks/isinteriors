@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import { Link } from 'react-router'
-import { projects, type Project } from '../../data/projects'
+import { useContent } from '../../content/store'
+import type { ProjectContent } from '../../content/types'
+import { MediaView } from '../ui/MediaView'
 import { Artwork } from '../ui/Artwork'
 import { ButtonLink } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
@@ -10,7 +12,7 @@ import { SectionHeading } from '../ui/SectionHeading'
 const filters = ['All', 'Residential', 'Commercial', 'Hospitality'] as const
 
 /** Project tile that cross-fades through the project's rooms on hover. */
-export function ProjectTile({ p, aspect, priority = false }: { p: Project; aspect: string; priority?: boolean }) {
+export function ProjectTile({ p, aspect, priority = false }: { p: ProjectContent; aspect: string; priority?: boolean }) {
   const [frame, setFrame] = useState(0)
   return (
     <Link
@@ -23,7 +25,11 @@ export function ProjectTile({ p, aspect, priority = false }: { p: Project; aspec
       onBlur={() => setFrame(0)}
     >
       <div className={`relative ${aspect}`}>
-        {p.rooms.slice(0, 2).map((room, i) => (
+        {p.cover ? (
+          <div className="absolute inset-0 overflow-hidden bg-beige">
+            <MediaView media={p.cover} alt={p.title} priority={priority} className="transition-transform duration-[1600ms] ease-[var(--ease-editorial)] group-hover:scale-[1.045]" />
+          </div>
+        ) : (p.rooms.length ? p.rooms : ['living' as const]).slice(0, 2).map((room, i) => (
           <div key={room} className={`absolute inset-0 transition-opacity duration-[900ms] ease-[var(--ease-editorial)] ${frame === i ? 'opacity-100' : 'opacity-0'}`}>
             <Artwork conceptSlug={p.conceptSlug} room={room} alt={`${p.title}, ${room} view`} priority={priority} className="h-full w-full" />
           </div>
@@ -43,6 +49,7 @@ export function ProjectTile({ p, aspect, priority = false }: { p: Project; aspec
 
 export function Portfolio() {
   const [filter, setFilter] = useState<(typeof filters)[number]>('All')
+  const { projects } = useContent()
   const list = projects.filter((p) => filter === 'All' || p.category === filter).slice(0, 4)
   const aspects = ['aspect-[4/5]', 'aspect-[5/4]', 'aspect-[5/4]', 'aspect-[4/5]']
 

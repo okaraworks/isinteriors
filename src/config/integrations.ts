@@ -25,4 +25,12 @@ export const integrations = {
 
   /** Microsoft Clarity project ID — loads only after analytics consent. */
   clarityId: v(env.VITE_CLARITY_PROJECT_ID),
+
+  googleVerification: v(env.VITE_GOOGLE_SITE_VERIFICATION),
+  bingVerification: v(env.VITE_BING_SITE_VERIFICATION),
+  appCheckKey: v(env.VITE_FIREBASE_APPCHECK_SITE_KEY),
 }
+
+/** Where build-time keys are added (GitHub repository variables used by the deploy workflow). */
+export const REPO_VARIABLES_URL = 'https://github.com/okaraworks/isinteriors/settings/variables/actions'
+export const REPO_ACTIONS_URL = 'https://github.com/okaraworks/isinteriors/actions/workflows/firebase-deploy.yml'

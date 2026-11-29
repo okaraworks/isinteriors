@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Suspense } from 'react'
+import { Suspense, useEffect } from 'react'
+import { loadContent } from '../../content/store'
 import { useLocation, useOutlet } from 'react-router'
 import { ConsentBanner } from './ConsentBanner'
 import { CustomCursor } from './CustomCursor'
@@ -16,6 +17,12 @@ function PageFallback() {
 
 export function Layout() {
   const location = useLocation()
+  // Load the studio's saved content (contact details, projects, …) once the page is idle.
+  useEffect(() => {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }
+    if (w.requestIdleCallback) w.requestIdleCallback(() => void loadContent(), { timeout: 2500 })
+    else setTimeout(() => void loadContent(), 1200)
+  }, [])
   // Capture the outlet so the exiting page keeps its own content during the transition.
   const outlet = useOutlet()
   return (

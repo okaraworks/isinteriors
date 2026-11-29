@@ -13,6 +13,7 @@ const Projects = lazy(() => import('./pages/Projects'))
 const BookVisit = lazy(() => import('./pages/BookVisit'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const StudioInquiries = lazy(() => import('./pages/StudioInquiries'))
+const StudioContent = lazy(() => import('./pages/StudioContent'))
 const StudioStats = lazy(() => import('./pages/StudioStats'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
@@ -34,6 +35,7 @@ export default function App() {
               <Route path="privacy" element={<Privacy />} />
               <Route path="studio" element={<StudioStats />} />
               <Route path="studio/inquiries" element={<StudioInquiries />} />
+              <Route path="studio/content" element={<StudioContent />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

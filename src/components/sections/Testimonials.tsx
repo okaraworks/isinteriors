@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
-import { testimonials } from '../../data/testimonials'
+import { useContent } from '../../content/store'
 import { Reveal } from '../ui/Reveal'
 
 /**
@@ -8,9 +8,10 @@ import { Reveal } from '../ui/Reveal'
  * is empty a clearly marked placeholder is shown instead — nothing is invented.
  */
 export function Testimonials() {
+  const { testimonials } = useContent()
   const [i, setI] = useState(0)
   const has = testimonials.length > 0
-  const t = testimonials[i]
+  const t = testimonials[Math.min(i, testimonials.length - 1)]
 
   return (
     <section aria-labelledby="testimonials-title" className="py-28 sm:py-40">
