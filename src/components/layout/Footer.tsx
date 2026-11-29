@@ -1,3 +1,4 @@
+import { NewsletterSignup } from './NewsletterSignup'
 import { osmLinkFor } from '../map/osm'
 import { useContent } from '../../content/store'
 import { Link } from 'react-router'
@@ -50,6 +51,9 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Monogram className="h-20 w-16 text-ivory" title="ISOE Interiors I/I monogram" />
             <p className="mt-6 max-w-xs text-sm text-ivory/70">{site.description}</p>
+            <div className="mt-10">
+              <NewsletterSignup />
+            </div>
           </div>
           <nav aria-label="Services" className="lg:col-span-3">
             <p className="eyebrow text-beige/80">Services</p>
@@ -129,6 +133,11 @@ export function Footer() {
             <li>
               <Link to="/designs" className="link-underline">
                 Explore our designs
+              </Link>
+            </li>
+            <li>
+              <Link to="/company-profile" className="link-underline">
+                Company profile
               </Link>
             </li>
             <li>

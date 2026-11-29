@@ -43,7 +43,7 @@ export function WhatsAppWidget() {
   }, [open])
 
   return (
-    <div ref={panel} className="fixed bottom-4 right-4 z-40 sm:bottom-6 sm:right-6">
+    <div ref={panel} data-whatsapp="" className="fixed bottom-4 right-4 z-40 print:hidden sm:bottom-6 sm:right-6">
       <AnimatePresence>
         {open && (
           <motion.div

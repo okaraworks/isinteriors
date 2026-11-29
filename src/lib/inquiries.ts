@@ -1,3 +1,4 @@
+import { getSource } from './attribution'
 import { firebaseEnabled, getDb, getFirebaseApp, photoUploadMode, trackEvent } from './firebase'
 import { compressImage } from './imageCompress'
 import { cloudinaryUploadsEnabled, uploadToCloudinary } from './cloudinary'
@@ -17,6 +18,10 @@ export interface InquiryInput {
   design?: string
   moodboard?: string[]
   estimate?: string
+  /** Optional map pin the client chose (or their device location, with permission). */
+  pin?: { lat: number; lng: number } | null
+  /** Designs the client saved while browsing (only if they chose to include them). */
+  likes?: string[]
   photos: File[]
 }
 
@@ -59,6 +64,10 @@ export function sanitizeInquiry(input: InquiryInput) {
     design: clean(input.design, 80),
     moodboard: (input.moodboard ?? []).slice(0, 12).map((m) => clean(m, 40)),
     estimate: clean(input.estimate, 300),
+    // ~11 m precision is plenty to find a property and avoids storing exact device coordinates.
+    pin: input.pin && Math.abs(input.pin.lat) <= 90 && Math.abs(input.pin.lng) <= 180 ? { lat: Math.round(input.pin.lat * 1e4) / 1e4, lng: Math.round(input.pin.lng * 1e4) / 1e4 } : null,
+    source: getSource(),
+    likes: (input.likes ?? []).slice(0, 12).map((s) => clean(s, 60)).filter(Boolean),
   }
 }
 
@@ -100,8 +109,12 @@ export async function submitInquiry(input: InquiryInput, onProgress?: (msg: stri
     const docRef = doc(collection(db, 'inquiries'))
     id = docRef.id
     onProgress?.('Sending your details…')
+    const { pin, source, likes, ...rest } = data
     await setDoc(docRef, {
-      ...data,
+      ...rest,
+      ...(pin ? { pin } : {}),
+      ...(source ? { source } : {}),
+      ...(likes.length ? { likes } : {}),
       photoCount: input.photos.length,
       photoStorage: useCloudinary ? 'cloudinary' : photoUploadMode,
       ...(useCloudinary ? { photoUrls } : {}),
@@ -152,6 +165,9 @@ export async function submitInquiry(input: InquiryInput, onProgress?: (msg: stri
         moodboard: data.moodboard.join(', ') || '—',
         estimate: data.estimate || '—',
         photos: photoUrls.length ? photoUrls.join('\n') : input.photos.length ? `${input.photos.length} photo(s) — see the studio inbox` : 'None',
+        map_pin: data.pin ? `https://www.openstreetmap.org/?mlat=${data.pin.lat}&mlon=${data.pin.lng}#map=17/${data.pin.lat}/${data.pin.lng}` : '—',
+        source: data.source || '—',
+        liked_designs: data.likes.join(', ') || '—',
         reference: id,
       })
     } catch (e) {

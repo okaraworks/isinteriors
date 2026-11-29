@@ -1,4 +1,4 @@
-import { getContent } from '../../content/store'
+import { getContent, useContent } from '../../content/store'
 import { site } from '../../config/site'
 
 interface SeoProps {
@@ -10,8 +10,11 @@ interface SeoProps {
 }
 
 /** React 19 hoists <title>, <meta> and <link> into <head> automatically. */
-export function Seo({ title, description = site.description, path = '/', jsonLd, noindex }: SeoProps) {
-  const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — Interior Architecture & Design Studio`
+export function Seo({ title, description: descProp, path = '/', jsonLd, noindex }: SeoProps) {
+  const m = useContent().marketing
+  const isHome = path === '/' && !title
+  const description = descProp ?? ((isHome ? m.homeDescription : null) || site.description)
+  const fullTitle = title ? `${title} — ${site.name}` : (isHome && m.homeTitle) || `${site.name} — Interior Architecture & Design Studio`
   const url = `${site.url}${path}`
   return (
     <>

@@ -1,6 +1,8 @@
 import { useContent } from '../content/store'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
+import { noteDwell } from '../lib/taste'
+import { TastePair } from '../components/ui/TasteButtons'
 import { Link, useParams } from 'react-router'
 import { MaterialSwatch } from '../components/art/MaterialSwatch'
 import { Artwork } from '../components/ui/Artwork'
@@ -32,6 +34,12 @@ export default function DesignDetail() {
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : ['-8%', '8%'])
 
   const waNumber = useContent().site.whatsapp
+  // Spending 8+ seconds on a design is a gentle "interested" signal for the taste profile.
+  useEffect(() => {
+    if (!c) return
+    const t = setTimeout(() => noteDwell(c.slug), 8000)
+    return () => clearTimeout(t)
+  }, [c])
   if (!c) return <NotFound />
 
   const idx = concepts.indexOf(c)
@@ -84,6 +92,7 @@ export default function DesignDetail() {
             <Reveal delay={0.25} className="space-y-6 lg:col-span-4">
               <p className="font-display text-2xl leading-snug text-espresso/85 italic">{c.tagline}</p>
               <ButtonLink to={requestHref}>Request This Design</ButtonLink>
+              <TastePair slug={c.slug} name={c.name} />
             </Reveal>
           </div>
         </div>

@@ -69,7 +69,7 @@ function LiveStats() {
 
 export default function StudioStats() {
   return (
-    <StudioShell title="Studio dashboard" preview={<SamplePreview />}>
+    <StudioShell title="Site stats" intro="Visits, popular designs and inquiries over time. Only visitors who accepted the cookie notice are counted." preview={<SamplePreview />}>
       {() => <LiveStats />}
     </StudioShell>
   )

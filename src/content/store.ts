@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { firebaseEnabled, getDb } from '../lib/firebase'
 import { defaultContent } from './defaults'
-import type { BudgetContent, Content, ContentDoc, ProjectContent, SiteContent } from './types'
+import type { BudgetContent, Content, ContentDoc, MarketingContent, ProjectContent, SiteContent } from './types'
 import type { Testimonial } from '../data/testimonials'
 
 /**
@@ -36,6 +36,11 @@ export function mergeContent(base: Content, docs: Partial<Record<ContentDoc, Rec
     pinterest: nonEmpty(s.pinterest) ?? base.site.pinterest,
     linkedin: nonEmpty(s.linkedin) ?? base.site.linkedin,
     location: validLoc ?? base.site.location,
+    serviceAreas: Array.isArray(s.serviceAreas)
+      ? (s.serviceAreas as Record<string, unknown>[])
+          .filter((a) => a && nonEmpty(a.name) && typeof a.lat === 'number' && typeof a.lng === 'number' && typeof a.radiusKm === 'number' && Math.abs(a.lat) <= 90 && Math.abs(a.lng) <= 180 && a.radiusKm > 0)
+          .map((a) => ({ name: (a.name as string).trim(), lat: a.lat as number, lng: a.lng as number, radiusKm: a.radiusKm as number }))
+      : base.site.serviceAreas,
     currency: cur && nonEmpty(cur.code) && nonEmpty(cur.locale) ? { code: (cur.code as string).toUpperCase(), locale: cur.locale as string } : base.site.currency,
     currencyConfirmed: s.currencyConfirmed === true || base.site.currencyConfirmed,
   }
@@ -60,8 +65,21 @@ export function mergeContent(base: Content, docs: Partial<Record<ContentDoc, Rec
       }
     : base.budget
 
+  const m = docs.marketing as Partial<MarketingContent> | undefined
+  const a = m?.announcement
+  const href = a && isStr(a.href) && (/^\/(?!\/)/.test(a.href) || /^https:\/\//.test(a.href)) ? a.href : ''
+  const marketing: MarketingContent = m
+    ? {
+        announcement: { active: a?.active === true && !!nonEmpty(a?.text), text: nonEmpty(a?.text) ?? '', linkLabel: nonEmpty(a?.linkLabel) ?? '', href },
+        homeTitle: nonEmpty(m.homeTitle),
+        homeDescription: nonEmpty(m.homeDescription),
+        profileIntro: nonEmpty(m.profileIntro),
+        profileHighlights: Array.isArray(m.profileHighlights) ? m.profileHighlights.map(nonEmpty).filter((x): x is string => !!x) : [],
+      }
+    : base.marketing
+
   const fromStudio = Object.keys(docs).length > 0
-  return { site, projects, testimonials, budget, source: fromStudio ? 'studio' : base.source }
+  return { site, projects, testimonials, budget, marketing, source: fromStudio ? 'studio' : base.source }
 }
 
 function readCache(): Content | null {
@@ -90,7 +108,7 @@ export function loadContent(force = false): Promise<void> {
       const snap = await getDocs(collection(db, 'content'))
       const docs: Partial<Record<ContentDoc, Record<string, unknown>>> = {}
       snap.forEach((d) => {
-        if (['site', 'projects', 'testimonials', 'budget'].includes(d.id)) {
+        if (['site', 'projects', 'testimonials', 'budget', 'marketing'].includes(d.id)) {
           const { updatedAt: _u, updatedBy: _b, ...data } = d.data()
           docs[d.id as ContentDoc] = data
         }

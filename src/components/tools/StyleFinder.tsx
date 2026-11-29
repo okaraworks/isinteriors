@@ -1,3 +1,4 @@
+import { noteQuiz } from '../../lib/taste'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
@@ -28,6 +29,12 @@ export function StyleFinder() {
     const next = [...answers.slice(0, step), optIndex]
     setAnswers(next)
     setStep(step + 1)
+    // Feed the finished quiz into the visitor's taste profile.
+    if (step + 1 >= quiz.length) {
+      const totals: Record<string, number> = {}
+      next.forEach((a, qi) => Object.entries(quiz[qi]?.options[a]?.scores ?? {}).forEach(([slug, s]) => (totals[slug] = (totals[slug] ?? 0) + s)))
+      noteQuiz(Object.entries(totals).sort((a, b) => b[1] - a[1]).map(([slug]) => slug))
+    }
   }
   const restart = () => {
     setAnswers([])

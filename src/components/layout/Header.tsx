@@ -1,3 +1,4 @@
+import { AnnouncementBar } from './AnnouncementBar'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
@@ -49,6 +50,7 @@ export function Header() {
         animate={{ y: hidden ? '-100%' : '0%' }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       >
+        <AnnouncementBar />
         <div className="container-editorial flex h-20 items-center justify-between gap-6">
           <Link to="/" aria-label="ISOE Interiors — home" className="relative z-10 text-espresso">
             <Logo draw />

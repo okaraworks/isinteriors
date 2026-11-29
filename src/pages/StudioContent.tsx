@@ -1,7 +1,7 @@
 import type { User } from 'firebase/auth'
 import { useEffect, useMemo, useState } from 'react'
-import { REPO_ACTIONS_URL } from '../config/integrations'
-import { setupChecklist, type ChecklistItem } from '../content/checklist'
+import { setupChecklist } from '../content/checklist'
+import { SetupChecklist } from '../components/studio/SetupChecklist'
 import { defaultContent } from '../content/defaults'
 import { loadContent, saveContent, useContent } from '../content/store'
 import type { BudgetContent, ProjectContent, SiteContent } from '../content/types'
@@ -11,6 +11,7 @@ import { firebaseEnabled } from '../lib/firebase'
 import { StudioShell } from '../components/studio/StudioShell'
 import { EditorCard, Field, NumberInput, smallBtn, TextInput } from '../components/studio/content/fields'
 import { MediaAdder, MediaThumb } from '../components/studio/content/MediaPicker'
+import { ServiceAreasEditor } from '../components/studio/content/ServiceAreasEditor'
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const move = <T,>(list: T[], i: number, d: number) => {
@@ -28,7 +29,7 @@ const move = <T,>(list: T[], i: number, d: number) => {
  */
 export default function StudioContent() {
   return (
-    <StudioShell title="Content" preview={<ContentAdmin user={null} />}>
+    <StudioShell title="Website content" intro="Everything here goes live on the site as soon as you press Save. No rebuild needed." preview={<ContentAdmin user={null} />}>
       {(user) => <ContentAdmin user={user} />}
     </StudioShell>
   )
@@ -45,77 +46,28 @@ function ContentAdmin({ user }: { user: User | null }) {
   const canSave = !!user && firebaseEnabled
   return (
     <div className="space-y-10">
-      <Checklist items={setupChecklist(content)} />
+      <nav aria-label="Content sections" className="flex flex-wrap gap-2">
+        {[
+          ['#setup', 'To-do'],
+          ['#details', 'Contact details'],
+          ['#areas', 'Service areas'],
+          ['#projects', 'Projects'],
+          ['#testimonials', 'Reviews'],
+          ['#budget', 'Prices'],
+        ].map(([h, l]) => (
+          <a key={h} href={h} className="border border-line bg-white px-3 py-1.5 text-xs hover:border-espresso">
+            {l}
+          </a>
+        ))}
+      </nav>
+      <SetupChecklist items={setupChecklist(content)} />
       {!canSave && <p className="border border-dashed border-taupe px-5 py-4 text-sm text-ink-soft">Preview only: editors are shown so you can see them, but saving needs the live site and a studio sign-in.</p>}
       <DetailsEditor key={`d-${content.source}`} initial={content.site} canSave={canSave} uid={user?.uid} />
+      <ServiceAreasEditor key={`a-${content.source}-${content.site.serviceAreas.length}`} site={content.site} canSave={canSave} uid={user?.uid} />
       <ProjectsEditor key={`p-${content.source}`} initial={content.projects} canSave={canSave} uid={user?.uid} />
       <TestimonialsEditor key={`t-${content.source}`} initial={content.testimonials} canSave={canSave} uid={user?.uid} />
       <BudgetEditor key={`b-${content.source}`} initial={content.budget} canSave={canSave} uid={user?.uid} />
     </div>
-  )
-}
-
-/* ─── Setup to-do list ─────────────────────────────────────────────── */
-
-function Checklist({ items }: { items: ChecklistItem[] }) {
-  const required = items.filter((i) => !i.optional)
-  const doneCount = required.filter((i) => i.done).length
-  const groups = ['Studio details', 'Portfolio', 'Pricing', 'Service keys'] as const
-  return (
-    <section id="setup" aria-labelledby="setup-t" className="border border-line bg-white p-5 sm:p-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="eyebrow">To do</p>
-          <h2 id="setup-t" className="mt-2 font-display text-3xl leading-tight">
-            Site setup
-          </h2>
-        </div>
-        <p className="text-sm tabular-nums text-ink-soft">
-          {doneCount} of {required.length} essentials done
-        </p>
-      </div>
-      <div className="mt-4 h-1.5 bg-beige/70" aria-hidden>
-        <div className="h-full bg-taupe transition-[width] duration-700" style={{ width: `${(doneCount / Math.max(1, required.length)) * 100}%` }} />
-      </div>
-      <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        {groups.map((g) => (
-          <div key={g}>
-            <h3 className="eyebrow !text-espresso">{g}</h3>
-            {g === 'Service keys' && (
-              <p className="mt-2 text-xs text-ink-soft">
-                These are build-time settings, so they can&rsquo;t be edited here. Add each as a GitHub repository variable, then{' '}
-                <a href={REPO_ACTIONS_URL} target="_blank" rel="noopener noreferrer" className="link-underline">
-                  re-run the deploy ↗
-                </a>
-                .
-              </p>
-            )}
-            <ul className="mt-3 divide-y divide-line border-y border-line">
-              {items
-                .filter((i) => i.group === g)
-                .map((i) => (
-                  <li key={i.id} className="flex items-start gap-3 py-3 text-sm">
-                    <span aria-hidden className={`mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full text-[0.65rem] ${i.done ? 'bg-espresso text-ivory' : 'border border-taupe text-transparent'}`}>
-                      ✓
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="font-medium">{i.label}</span>
-                      <span className="sr-only">{i.done ? ' (done)' : ' (to do)'}</span>
-                      {i.optional && <span className="ml-2 text-[0.6rem] uppercase tracking-[0.18em] text-ink-soft">Optional</span>}
-                      {!i.done && <span className="mt-0.5 block text-xs text-ink-soft">{i.how}</span>}
-                    </span>
-                    {!i.done && (
-                      <a href={i.href} {...(i.href.startsWith('#') ? {} : { target: '_blank', rel: 'noopener noreferrer' })} className="link-underline shrink-0 text-[0.65rem] font-semibold uppercase tracking-[0.18em]">
-                        {i.href.startsWith('#') ? 'Edit' : 'Open ↗'}
-                      </a>
-                    )}
-                  </li>
-                ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </section>
   )
 }
 
