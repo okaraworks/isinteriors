@@ -39,7 +39,7 @@ export function BeforeAfter() {
               type="button"
               aria-pressed={i === idx}
               onClick={() => setI(idx)}
-              className={`border px-5 py-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] transition-colors ${
+              className={`border px-5 py-2.5 text-[0.75rem] font-semibold uppercase tracking-[0.2em] transition-colors ${
                 i === idx ? 'border-ivory bg-ivory text-espresso' : 'border-ivory/30 text-ivory/80 hover:border-ivory'
               }`}
             >
@@ -55,8 +55,8 @@ export function BeforeAfter() {
               <Artwork key={`b-${i}`} conceptSlug={t.conceptSlug} room={t.room} state="before" alt={`Before: ${t.label} unfinished`} zoom={false} className="absolute inset-0" />
             </div>
 
-            <span className="pointer-events-none absolute left-4 top-4 bg-espresso/80 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-ivory">Before</span>
-            <span className="pointer-events-none absolute right-4 top-4 bg-ivory/90 px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.22em] text-espresso">After</span>
+            <span className="pointer-events-none absolute left-4 top-4 bg-espresso/80 px-3 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-ivory">Before</span>
+            <span className="pointer-events-none absolute right-4 top-4 bg-ivory/90 px-3 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-espresso">After</span>
 
             <div className="pointer-events-none absolute inset-y-0 w-px bg-ivory" style={{ left: `${pos}%` }}>
               <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-ivory bg-espresso/40 text-sm text-ivory backdrop-blur-sm">

@@ -274,7 +274,7 @@ function SupplierForm({ value: v, onChange, onSave, onCancel, isNew }: { value: 
         </div>
       </div>
       <div className="mt-6 flex gap-3">
-        <button type="button" onClick={onSave} className="bg-espresso px-5 py-3 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-ivory">
+        <button type="button" onClick={onSave} className="bg-espresso px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ivory">
           Save supplier
         </button>
         <button type="button" className={smallBtn} onClick={onCancel}>

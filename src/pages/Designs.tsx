@@ -29,7 +29,8 @@ export default function Designs() {
         intro="Each collection is a complete design direction: palette, materials, key pieces and the thinking behind them. Choose a starting point and we tailor it to your rooms, light and budget."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Designs' }]}
       />
-      <section className="pb-28 sm:pb-36" aria-label="Design collections">
+      <section className="pb-28 sm:pb-36" aria-labelledby="collections-list-title">
+        <h2 id="collections-list-title" className="sr-only">Design collections</h2>
         <div className="container-editorial">
           <div role="group" aria-label="Filter by space" className="mb-14 flex flex-wrap gap-2">
             {spaces.map((s) => (
@@ -38,7 +39,7 @@ export default function Designs() {
                 type="button"
                 aria-pressed={space === s}
                 onClick={() => setSpace(s)}
-                className={`border px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.18em] transition-colors ${space === s ? 'border-espresso bg-espresso text-ivory' : 'border-line hover:border-espresso'}`}
+                className={`border px-4 py-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em] transition-colors ${space === s ? 'border-espresso bg-espresso text-ivory' : 'border-line hover:border-espresso'}`}
               >
                 {s}
               </button>

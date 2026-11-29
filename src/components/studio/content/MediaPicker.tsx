@@ -70,7 +70,7 @@ export function MediaThumb({ media, onRemove, onMove, label }: { media: Media; o
     <figure className="w-40 shrink-0">
       <div className="relative aspect-[4/3] overflow-hidden bg-beige">
         <MediaView media={media} alt={label} sizes="160px" />
-        {media.type === 'video' && <span className="absolute left-1.5 top-1.5 bg-ivory/90 px-1.5 py-0.5 text-[0.55rem] font-semibold uppercase tracking-[0.15em]">Video</span>}
+        {media.type === 'video' && <span className="absolute left-1.5 top-1.5 bg-ivory/90 px-1.5 py-0.5 text-[0.75rem] font-semibold uppercase tracking-[0.15em]">Video</span>}
       </div>
       <figcaption className="mt-2 flex gap-1.5">
         {onMove && (

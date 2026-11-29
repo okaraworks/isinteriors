@@ -33,7 +33,7 @@ export default function Services() {
                   <Artwork conceptSlug={s.conceptSlug} room={s.room} alt={`${s.title}: ${c.name} scheme`} className="aspect-[5/4]" />
                 </Reveal>
                 <Reveal delay={0.1} className={`lg:col-span-5 ${flip ? 'lg:order-1' : 'lg:col-start-8'}`}>
-                  <p className="font-display text-xl text-taupe">{s.number}</p>
+                  <p className="font-display text-xl text-taupe-ink">{s.number}</p>
                   <h2 id={`${s.slug}-title`} className="mt-3 text-display-md">
                     {s.title}
                   </h2>

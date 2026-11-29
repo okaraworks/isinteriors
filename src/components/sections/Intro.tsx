@@ -40,7 +40,7 @@ export function Intro() {
             <ol className="divide-y divide-line border-y border-line">
               {principles.map((p, i) => (
                 <Reveal as="li" key={p.n} delay={i * 0.08} className="grid grid-cols-[3.5rem_1fr] gap-4 py-8">
-                  <span className="font-display text-2xl text-taupe">{p.n}</span>
+                  <span className="font-display text-2xl text-taupe-ink">{p.n}</span>
                   <div>
                     <h3 className="text-3xl">{p.title}</h3>
                     <p className="mt-3 max-w-md text-ink-soft">{p.text}</p>

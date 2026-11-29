@@ -111,7 +111,7 @@ function InquiryList() {
                   >
                     <span>
                       <span className="font-display text-2xl">{i.name}</span>
-                      <span className="ml-3 text-xs uppercase tracking-[0.18em] text-taupe">{i.type === 'site-visit' ? 'Site visit' : 'Consultation'}</span>
+                      <span className="ml-3 text-xs uppercase tracking-[0.18em] text-taupe-ink">{i.type === 'site-visit' ? 'Site visit' : 'Consultation'}</span>
                     </span>
                     <span className="text-sm text-ink-soft">{i.createdAt?.toDate().toLocaleString()}</span>
                     <span className={`justify-self-start px-3 py-1 text-xs uppercase tracking-[0.15em] ${i.status === 'new' ? 'bg-espresso text-ivory' : 'bg-beige'}`}>{i.status}</span>
@@ -125,7 +125,7 @@ function InquiryList() {
                             ['Email', i.email],
                             ['Location', i.location],
                             ['Property', i.propertyType],
-                            ['Preferred date', i.preferredDate],
+                            ['Preferred date', i.preferredDate || 'Flexible'],
                             ['Design', i.design],
                             ['Moodboard', i.moodboard?.join(', ')],
                             ['Estimate', i.estimate],
@@ -154,7 +154,7 @@ function InquiryList() {
                           </div>
                         )}
                         <dt className="text-ink-soft">Description</dt>
-                        <dd className="whitespace-pre-wrap">{i.description}</dd>
+                        <dd className="whitespace-pre-wrap">{i.description || <span className="text-ink-soft">Not given</span>}</dd>
                         <dt className="text-ink-soft">Status</dt>
                         <dd>
                           <select value={i.status} onChange={(e) => void setStatus(i.id, e.target.value)} className="border border-line bg-transparent px-2 py-1">

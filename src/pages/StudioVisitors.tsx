@@ -179,7 +179,7 @@ function Visitors({ events, range = 30, onRange, loading, sampleData }: { events
       <section className="border border-line bg-white p-5 sm:p-6">
         <div className="flex items-center justify-between gap-4">
           <h3 className="eyebrow !text-espresso">Recent visits</h3>
-          <button type="button" onClick={exportCsv} disabled={!data.recent.length} className="border border-line px-3 py-1.5 text-[0.62rem] font-semibold uppercase tracking-[0.16em] disabled:opacity-35">
+          <button type="button" onClick={exportCsv} disabled={!data.recent.length} className="border border-line px-3 py-1.5 text-[0.75rem] font-semibold uppercase tracking-[0.16em] disabled:opacity-35">
             Export CSV
           </button>
         </div>

@@ -4,7 +4,7 @@ import type { ComponentProps, ReactNode } from 'react'
 type Variant = 'solid' | 'outline' | 'light' | 'text'
 
 const base =
-  'group relative inline-flex items-center justify-center gap-3 whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-500 ease-[var(--ease-editorial)] disabled:pointer-events-none disabled:opacity-50'
+  'group relative inline-flex items-center justify-center gap-3 whitespace-nowrap text-[0.75rem] font-semibold uppercase tracking-[0.2em] transition-colors duration-500 ease-[var(--ease-editorial)] disabled:pointer-events-none disabled:opacity-50'
 
 const variants: Record<Variant, string> = {
   solid: 'bg-espresso text-ivory px-7 py-4 hover:bg-bronze',

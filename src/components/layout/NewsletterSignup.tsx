@@ -31,7 +31,7 @@ export function NewsletterSignup() {
           Email address
         </label>
         <input id={`${id}-e`} type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" className="min-w-0 flex-1 bg-transparent py-3 text-sm text-ivory placeholder:text-ivory/40 focus:outline-none" />
-        <button type="submit" disabled={state.kind === 'busy'} className="px-2 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-ivory disabled:opacity-50">
+        <button type="submit" disabled={state.kind === 'busy'} className="px-2 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ivory disabled:opacity-50">
           {state.kind === 'busy' ? 'Sending…' : 'Sign up'}
         </button>
       </div>

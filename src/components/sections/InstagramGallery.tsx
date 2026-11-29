@@ -1,5 +1,4 @@
 import { useContent } from '../../content/store'
-import { PLACEHOLDER } from '../../config/site'
 import type { RoomKind } from '../art/RoomScene'
 import { Artwork } from '../ui/Artwork'
 import { Reveal } from '../ui/Reveal'
@@ -15,7 +14,9 @@ const posts: { slug: string; room: RoomKind; alt: string }[] = [
 
 export function InstagramGallery() {
   const handle = useContent().site.instagram
-  const href = handle ? `https://instagram.com/${handle}` : undefined
+  // Without a real handle this would only be a placeholder, so visitors don't see it.
+  if (!handle) return null
+  const href = `https://instagram.com/${handle}`
   return (
     <section aria-labelledby="ig-title" className="pb-28 sm:pb-36">
       <div className="container-editorial">
@@ -23,33 +24,21 @@ export function InstagramGallery() {
           <div>
             <p className="eyebrow">Instagram</p>
             <h2 id="ig-title" className="mt-4 text-display-sm">
-              {handle ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
-                  @{handle}
-                </a>
-              ) : (
-                <span>
-                  @<span className="placeholder-text">{PLACEHOLDER.instagram}</span>
-                </span>
-              )}
+              <a href={href} target="_blank" rel="noopener noreferrer" className="link-underline">
+                @{handle}
+              </a>
             </h2>
           </div>
           <p className="max-w-sm text-sm text-ink-soft">
-            Works in progress, material studies and finished rooms. {handle ? '' : 'Connect the studio account to show live posts.'}
+            Works in progress, material studies and finished rooms.
           </p>
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
           {posts.map((p, i) => (
             <Reveal as="li" key={i} delay={i * 0.05}>
-              {href ? (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="group block" data-cursor="Open">
-                  <Artwork conceptSlug={p.slug} room={p.room} alt={p.alt} className="aspect-square" seedOffset={i} />
-                </a>
-              ) : (
-                <div className="group">
-                  <Artwork conceptSlug={p.slug} room={p.room} alt={p.alt} className="aspect-square" seedOffset={i} />
-                </div>
-              )}
+              <a href={href} target="_blank" rel="noopener noreferrer" className="group block" data-cursor="Open">
+                <Artwork conceptSlug={p.slug} room={p.room} alt={p.alt} className="aspect-square" seedOffset={i} />
+              </a>
             </Reveal>
           ))}
         </ul>

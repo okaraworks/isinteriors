@@ -60,7 +60,7 @@ export default function DesignDetail() {
       <header className="pt-32 sm:pt-40">
         <div className="container-editorial">
           <nav aria-label="Breadcrumb" className="mb-10">
-            <ol className="flex flex-wrap gap-2 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">
+            <ol className="flex flex-wrap gap-2 text-[0.75rem] font-semibold uppercase tracking-[0.2em] text-ink-soft">
               <li>
                 <Link to="/" className="link-underline">
                   Home
@@ -150,7 +150,7 @@ export default function DesignDetail() {
               <Reveal as="li" key={s.hex} delay={i * 0.06}>
                 <div className={`flex aspect-[3/4] flex-col justify-end p-4 sm:aspect-[2/3] ${isDark(s.hex) ? 'text-ivory' : 'text-espresso'}`} style={{ background: s.hex }}>
                   <p className="font-display text-xl leading-tight">{s.name}</p>
-                  <p className="mt-1 font-mono text-[0.7rem] uppercase tracking-wider opacity-75">{s.hex}</p>
+                  <p className="mt-1 font-mono text-[0.75rem] uppercase tracking-wider opacity-75">{s.hex}</p>
                 </div>
               </Reveal>
             ))}
@@ -172,7 +172,7 @@ export default function DesignDetail() {
               <Reveal as="li" key={m.name} delay={i * 0.06}>
                 <MaterialSwatch texture={m.texture} color={m.color} seed={c.seed + i} className="aspect-square w-full" title={`${m.name} sample`} />
                 <h3 className="mt-5 text-2xl leading-tight">{m.name}</h3>
-                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-taupe">{m.finish}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.18em] text-taupe-ink">{m.finish}</p>
                 <p className="mt-2 text-sm text-ink-soft">{m.use}</p>
               </Reveal>
             ))}
@@ -189,11 +189,11 @@ export default function DesignDetail() {
           <div className="grid gap-6 md:grid-cols-12">
             <Reveal className="group md:col-span-7">
               <Artwork conceptSlug={c.slug} room={c.rooms[1]} alt={`${c.name} ${roomNames[c.rooms[1]].toLowerCase()}`} seedOffset={1} className="aspect-[5/4]" />
-              <p className="mt-3 text-[0.68rem] uppercase tracking-[0.2em] text-ink-soft">{roomNames[c.rooms[1]]}</p>
+              <p className="mt-3 text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">{roomNames[c.rooms[1]]}</p>
             </Reveal>
             <Reveal delay={0.1} className="group md:col-span-5 md:mt-32">
               <Artwork conceptSlug={c.slug} room={c.rooms[2]} alt={`${c.name} ${roomNames[c.rooms[2]].toLowerCase()}`} seedOffset={2} className="aspect-[4/5]" />
-              <p className="mt-3 text-[0.68rem] uppercase tracking-[0.2em] text-ink-soft">{roomNames[c.rooms[2]]}</p>
+              <p className="mt-3 text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">{roomNames[c.rooms[2]]}</p>
             </Reveal>
             <Reveal className="md:col-span-5 md:col-start-2 md:-mt-10 lg:-mt-24">
               <div className="border-t border-line pt-8">
@@ -201,7 +201,7 @@ export default function DesignDetail() {
                 <ol className="mt-6 space-y-4">
                   {c.keyPieces.map((k, i) => (
                     <li key={k} className="flex gap-5 border-b border-line pb-4 font-display text-2xl">
-                      <span className="font-sans text-xs text-taupe">0{i + 1}</span>
+                      <span className="font-sans text-xs text-taupe-ink">0{i + 1}</span>
                       {k}
                     </li>
                   ))}
@@ -210,7 +210,7 @@ export default function DesignDetail() {
             </Reveal>
             <Reveal delay={0.1} className="group md:col-span-5 md:col-start-8">
               <Artwork conceptSlug={c.slug} room={c.rooms[3]} alt={`${c.name} ${roomNames[c.rooms[3]].toLowerCase()}`} seedOffset={3} className="aspect-square" />
-              <p className="mt-3 text-[0.68rem] uppercase tracking-[0.2em] text-ink-soft">{roomNames[c.rooms[3]]}</p>
+              <p className="mt-3 text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">{roomNames[c.rooms[3]]}</p>
             </Reveal>
           </div>
           <p className="mt-10 text-xs text-ink-soft">Illustrative visualisations. Studio photography to follow.</p>

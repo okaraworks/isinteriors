@@ -75,7 +75,7 @@ export function BudgetEstimator() {
         <fieldset>
           <div className="mb-4 flex items-center justify-between">
             <legend className="eyebrow">Floor area</legend>
-            <div className="flex border border-line text-[0.65rem] font-semibold uppercase tracking-[0.15em]" role="group" aria-label="Units">
+            <div className="flex border border-line text-[0.75rem] font-semibold uppercase tracking-[0.15em]" role="group" aria-label="Units">
               {(['sqm', 'sqft'] as const).map((u) => (
                 <button key={u} type="button" aria-pressed={unit === u} onClick={() => switchUnit(u)} className={`px-3 py-1.5 ${unit === u ? 'bg-espresso text-ivory' : ''}`}>
                   {u === 'sqm' ? 'm²' : 'sq ft'}
@@ -115,12 +115,12 @@ export function BudgetEstimator() {
         <Choice legend="Finish level" value={finish} onChange={setFinish} options={finishes} />
       </form>
 
-      <aside className="lg:col-span-5" aria-live="polite" aria-label="Estimate">
+      <div className="lg:col-span-5" role="region" aria-live="polite" aria-label="Estimate">
         <div className="sticky top-28 bg-espresso p-8 text-ivory sm:p-10">
           <p className="eyebrow text-beige">Indicative investment</p>
           <p className="mt-6 font-display text-[clamp(2.2rem,4vw,3.6rem)] leading-none">
             {fmt.format(est.low)}
-            <span className="block text-taupe">– {fmt.format(est.high)}</span>
+            <span className="block text-taupe-ink">– {fmt.format(est.high)}</span>
           </p>
           <dl className="mt-8 space-y-3 border-t border-ivory/15 pt-6 text-sm">
             <div className="flex justify-between gap-4">
@@ -148,7 +148,7 @@ export function BudgetEstimator() {
             Start Your Project
           </ButtonLink>
         </div>
-      </aside>
+      </div>
     </div>
   )
 }
