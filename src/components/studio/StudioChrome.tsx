@@ -2,6 +2,7 @@ import type { User } from 'firebase/auth'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   Bell,
+  BriefcaseBusiness,
   ChartColumn,
   ChevronRight,
   Ellipsis,
@@ -42,6 +43,7 @@ const ICONS: Record<string, LucideIcon> = {
   '/studio/inquiries': Inbox,
   '/studio/mood-images': Sparkles,
   '/studio/suppliers': Truck,
+  '/studio/projects': BriefcaseBusiness,
   '/studio/stats': ChartColumn,
   '/studio/visitors': Globe,
 }
@@ -49,7 +51,8 @@ export const navIcon = (to: string) => ICONS[to] ?? LayoutGrid
 
 /** The "+" menu: the things the studio adds most often, one tap away. */
 export const QUICK_ADD: { to: string; label: string; hint: string; icon: LucideIcon }[] = [
-  { to: '/studio/content#projects', label: 'Add a project', hint: 'Photos of finished work', icon: ImagePlus },
+  { to: '/studio/projects?new=1', label: 'Start a client project', hint: 'Tasks, orders and payments for a new job', icon: BriefcaseBusiness },
+  { to: '/studio/content#projects', label: 'Add portfolio work', hint: 'Photos of finished work for the website', icon: ImagePlus },
   { to: '/studio/content#testimonials', label: 'Add a review', hint: 'Words from a happy client', icon: Quote },
   { to: '/studio/marketing#campaigns', label: 'Start a campaign', hint: 'An offer with ready-to-send text', icon: Megaphone },
   { to: '/studio/marketing#levers', label: 'Site banner', hint: 'News or an offer on every page', icon: Flag },
@@ -115,7 +118,7 @@ export function StudioSidebar({ nav, user, inbox, onSignOut }: { nav: NavGroup[]
                 <NavLink
                   key={i.to}
                   to={i.to}
-                  end
+                  end={i.to !== '/studio/projects'}
                   title={`${i.label}: ${i.hint}`}
                   className={({ isActive }) =>
                     `group relative flex items-center justify-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors xl:justify-start ${isActive ? 'bg-espresso text-ivory shadow-sm' : 'text-ink-soft hover:bg-beige/60 hover:text-espresso'}`
@@ -281,16 +284,16 @@ export function StudioBottomBar({ nav, user, inbox, onSignOut }: { nav: NavGroup
   const tabs = [
     { to: '/studio', label: 'Home', icon: House },
     { to: '/studio/inquiries', label: 'Inquiries', icon: Inbox },
-    { to: '/studio/stats', label: 'Stats', icon: ChartColumn },
+    { to: '/studio/projects', label: 'Projects', icon: BriefcaseBusiness },
   ]
-  const inTabs = tabs.some((t) => t.to === pathname)
+  const inTabs = tabs.some((t) => t.to === pathname || (t.to === '/studio/projects' && pathname.startsWith('/studio/projects/')))
   const tab = (active: boolean) => `relative flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[0.7rem] font-medium transition-colors ${active ? 'bg-beige/80 text-espresso' : 'text-ink-soft'}`
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-end gap-3 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <nav aria-label="Studio" className="flex flex-1 items-center gap-1 rounded-full border border-line bg-white/95 p-1.5 shadow-[0_10px_30px_-10px_rgb(69_56_47/0.35)] backdrop-blur">
           {tabs.map((t) => (
-            <NavLink key={t.to} to={t.to} end className={({ isActive }) => tab(isActive)}>
+            <NavLink key={t.to} to={t.to} end={t.to !== '/studio/projects'} className={({ isActive }) => tab(isActive)}>
               <t.icon className="size-5" strokeWidth={1.75} aria-hidden />
               {t.label}
               {t.to === '/studio/inquiries' && <Badge n={inbox} className="absolute right-[18%] top-0.5" />}
@@ -320,7 +323,7 @@ export function StudioBottomBar({ nav, user, inbox, onSignOut }: { nav: NavGroup
                   const Icon = navIcon(i.to)
                   return (
                     <li key={i.to}>
-                      <NavLink to={i.to} end className={({ isActive }) => `flex items-center gap-3 rounded-xl px-2 py-2 ${isActive ? 'bg-ivory' : ''}`}>
+                      <NavLink to={i.to} end={i.to !== '/studio/projects'} className={({ isActive }) => `flex items-center gap-3 rounded-xl px-2 py-2 ${isActive ? 'bg-ivory' : ''}`}>
                         <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-beige/70 text-espresso">
                           <Icon className="size-5" strokeWidth={1.75} aria-hidden />
                         </span>

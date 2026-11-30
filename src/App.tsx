@@ -32,6 +32,9 @@ const CompanyProfile = page(() => import('./pages/CompanyProfile'))
 const StudioOverview = page(() => import('./pages/StudioOverview'))
 const StudioStats = page(() => import('./pages/StudioStats'))
 const StudioMoodImages = page(() => import('./pages/StudioMoodImages'))
+const StudioProjects = page(() => import('./pages/StudioProjects'))
+const StudioProject = page(() => import('./pages/StudioProject'))
+const ClientProgress = page(() => import('./pages/ClientProgress'))
 const NotFound = page(() => import('./pages/NotFound'))
 
 const Router = import.meta.env.VITE_ROUTER === 'hash' ? HashRouter : BrowserRouter
@@ -58,6 +61,9 @@ export default function App() {
               <Route path="studio/suppliers" element={<StudioSuppliers />} />
               <Route path="studio/visitors" element={<StudioVisitors />} />
               <Route path="studio/mood-images" element={<StudioMoodImages />} />
+              <Route path="studio/projects" element={<StudioProjects />} />
+              <Route path="studio/projects/:id" element={<StudioProject />} />
+              <Route path="progress/:token" element={<ClientProgress />} />
               <Route path="company-profile" element={<CompanyProfile />} />
               <Route path="*" element={<NotFound />} />
             </Route>

@@ -23,6 +23,7 @@ export const STUDIO_NAV: { group: string; items: { to: string; label: string; hi
     group: 'Clients',
     items: [
       { to: '/studio/inquiries', label: 'Inquiries', hint: 'Site visit and consultation requests' },
+      { to: '/studio/projects', label: 'Projects', hint: 'Client jobs: stages, tasks, orders, money, photos' },
       { to: '/studio/mood-images', label: 'AI mood images', hint: 'Rooms visitors imagined on the mood board' },
       { to: '/studio/suppliers', label: 'Suppliers', hint: 'Your private supplier directory' },
     ],

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { AreaChart, Bar, Columns, Ring, Sparkline } from '../components/studio/charts'
 import { StudioShell } from '../components/studio/StudioShell'
+import { ProjectsCard } from '../components/studio/projects/ProjectsCard'
 import { setupChecklist } from '../content/checklist'
 import { loadContent, useContent } from '../content/store'
 import { playbook } from '../data/marketingPlaybook'
@@ -209,6 +210,7 @@ function Overview({ data }: { data: Numbers | null }) {
 
       {/* Right rail: activity + milestones */}
       <div className="min-w-0 space-y-5 xl:space-y-6">
+        <ProjectsCard />
         <section aria-labelledby="act-t" className={`${card} p-5 sm:p-6`}>
           <div className="flex items-end justify-between gap-3">
             <div>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { StudioShell } from '../components/studio/StudioShell'
 import { getDb } from '../lib/firebase'
 
@@ -175,6 +176,12 @@ function InquiryList() {
                               <option key={s}>{s}</option>
                             ))}
                           </select>
+                        </dd>
+                        <dt className="text-ink-soft">Won the job?</dt>
+                        <dd>
+                          <Link to={`/studio/projects?from=${encodeURIComponent(i.id)}`} className="inline-flex items-center gap-1.5 rounded-full bg-espresso px-4 py-2 text-xs font-semibold text-ivory">
+                            Start a project from this inquiry →
+                          </Link>
                         </dd>
                       </dl>
                       <div className="grid grid-cols-3 gap-2">
