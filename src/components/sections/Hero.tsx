@@ -52,7 +52,7 @@ export function Hero() {
     if (!next) return
     const load = () => {
       const img = new Image()
-      img.sizes = '100vw'
+      img.sizes = window.innerWidth >= 1024 ? '56vw' : '100vw'
       if (next.srcSet) img.srcset = next.srcSet
       img.src = next.src
     }
@@ -81,6 +81,9 @@ export function Hero() {
     >
       {/* Background slides */}
       <div className="absolute inset-0 -z-10" aria-hidden>
+        {/* Phones: the photo fills the screen. Laptops and desktops: it sits as a tall
+            panel on the right, so the portrait photos stay sharp and the text has room. */}
+        <div className="absolute inset-0 overflow-hidden lg:left-[44%]">
         <AnimatePresence initial={false}>
           {s && (
             <motion.div
@@ -94,7 +97,7 @@ export function Hero() {
               <motion.img
                 src={s.src}
                 srcSet={s.srcSet}
-                sizes="100vw"
+                sizes="(min-width: 1024px) 56vw, 100vw"
                 alt=""
                 fetchPriority={i === 0 ? 'high' : 'auto'}
                 decoding="async"
@@ -106,14 +109,16 @@ export function Hero() {
             </motion.div>
           )}
         </AnimatePresence>
+        {/* Large screens: melt the photo's left edge into the espresso panel. */}
+        <div className="absolute inset-y-0 left-0 hidden w-[45%] bg-[linear-gradient(90deg,rgb(69_56_47)_0%,rgb(69_56_47/0.7)_30%,transparent_100%)] lg:block" />
+        </div>
         {/* Legibility: a warm espresso wash, deeper at the top (header) and bottom (text). */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(38_30_24/0.62)_0%,rgb(38_30_24/0.12)_28%,rgb(38_30_24/0.2)_50%,rgb(38_30_24/0.88)_100%)]" />
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgb(38_30_24/0.55)_0%,transparent_60%)] lg:block" />
       </div>
 
       <div className="container-editorial pb-24 pt-32 lg:pb-10">
         <div className="grid items-end gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-6">
             <motion.p
               className="eyebrow flex items-center gap-4 !text-beige"
               initial={reduce ? false : { opacity: 0 }}
@@ -123,7 +128,7 @@ export function Hero() {
               <span className="h-px w-10 bg-current" aria-hidden />
               Interior architecture &amp; design studio
             </motion.p>
-            <h1 id="hero-title" className="mt-6 text-[clamp(3rem,8.4vw,8.5rem)] leading-[0.9] [text-shadow:0_2px_30px_rgb(38_30_24/0.35)]">
+            <h1 id="hero-title" className="mt-6 text-[clamp(3rem,8.4vw,8.5rem)] lg:text-[clamp(3.5rem,5.3vw,7rem)] leading-[0.9] [text-shadow:0_2px_30px_rgb(38_30_24/0.35)]">
               <RevealLines lines={['Spaces composed']} delay={0.15} />
               <RevealLines lines={['with quiet intent.']} delay={0.3} className="italic text-beige" />
             </h1>
@@ -151,7 +156,7 @@ export function Hero() {
 
         {/* Caption + controls */}
         {n > 0 && (
-          <div className="mt-12 flex flex-col gap-5 border-t border-ivory/25 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-5 border-t border-ivory/25 pt-5 sm:flex-row lg:pr-16 sm:items-center sm:justify-between">
             <div aria-live={playing ? 'off' : 'polite'} className="min-h-10 text-sm">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p key={s.src} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.4 }}>

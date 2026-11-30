@@ -55,7 +55,7 @@ export function ConsultationCTA() {
               )
             })}
           </ol>
-          <Reveal className="mt-12 flex flex-col gap-3 sm:flex-row">
+          <Reveal className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <ButtonLink to="/book-a-site-visit" className="!bg-ivory !text-espresso hover:!bg-beige">
               Book a Site Visit
             </ButtonLink>

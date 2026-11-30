@@ -37,7 +37,7 @@ export function Footer() {
               <em className="text-taupe">worth coming home to.</em>
             </p>
           </div>
-          <div className="flex flex-col items-start justify-end gap-3 sm:flex-row sm:items-end lg:col-span-5 lg:justify-end">
+          <div className="flex min-w-0 flex-col items-start justify-end gap-3 sm:flex-row sm:flex-wrap sm:items-end lg:col-span-5 lg:justify-end">
             <ButtonLink to="/book-a-site-visit" variant="light">
               Book a Site Visit
             </ButtonLink>
