@@ -4,14 +4,14 @@ import { setupChecklist } from '../content/checklist'
 import { SetupChecklist } from '../components/studio/SetupChecklist'
 import { defaultContent } from '../content/defaults'
 import { loadContent, saveContent, useContent } from '../content/store'
-import type { BudgetContent, ProjectContent, SiteContent } from '../content/types'
+import type { BudgetContent, DesignContent, ProjectContent, SiteContent } from '../content/types'
 import type { Testimonial } from '../data/testimonials'
-import { concepts } from '../data/concepts'
 import { firebaseEnabled } from '../lib/firebase'
 import { StudioShell } from '../components/studio/StudioShell'
 import { EditorCard, Field, NumberInput, smallBtn, TextInput } from '../components/studio/content/fields'
 import { MediaAdder, MediaThumb } from '../components/studio/content/MediaPicker'
 import { ServiceAreasEditor } from '../components/studio/content/ServiceAreasEditor'
+import { DesignsEditor } from '../components/studio/content/DesignsEditor'
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 const move = <T,>(list: T[], i: number, d: number) => {
@@ -24,7 +24,7 @@ const move = <T,>(list: T[], i: number, d: number) => {
 
 /**
  * Studio content admin: a setup to-do list plus editors for contact details,
- * projects (with Cloudinary photos/video), testimonials and budget rates.
+ * design collections, projects (with Cloudinary photos/video), testimonials and budget rates.
  * Edits are saved to Firestore `content/*` (admins only) and go live without a rebuild.
  */
 export default function StudioContent() {
@@ -51,6 +51,7 @@ function ContentAdmin({ user }: { user: User | null }) {
           ['#setup', 'To-do'],
           ['#details', 'Contact details'],
           ['#areas', 'Service areas'],
+          ['#designs', 'Designs'],
           ['#projects', 'Projects'],
           ['#testimonials', 'Reviews'],
           ['#budget', 'Prices'],
@@ -64,7 +65,8 @@ function ContentAdmin({ user }: { user: User | null }) {
       {!canSave && <p className="border border-dashed border-taupe px-5 py-4 text-sm text-ink-soft">Preview only: editors are shown so you can see them, but saving needs the live site and a studio sign-in.</p>}
       <DetailsEditor key={`d-${content.source}`} initial={content.site} canSave={canSave} uid={user?.uid} />
       <ServiceAreasEditor key={`a-${content.source}-${content.site.serviceAreas.length}`} site={content.site} canSave={canSave} uid={user?.uid} />
-      <ProjectsEditor key={`p-${content.source}`} initial={content.projects} canSave={canSave} uid={user?.uid} />
+      <DesignsEditor key={`g-${content.source}`} initial={content.designs} canSave={canSave} uid={user?.uid} />
+      <ProjectsEditor key={`p-${content.source}`} initial={content.projects} designs={content.designs} canSave={canSave} uid={user?.uid} />
       <TestimonialsEditor key={`t-${content.source}`} initial={content.testimonials} canSave={canSave} uid={user?.uid} />
       <BudgetEditor key={`b-${content.source}`} initial={content.budget} canSave={canSave} uid={user?.uid} />
     </div>
@@ -189,7 +191,7 @@ function blankProject(): ProjectContent {
   return { slug: '', title: '', category: 'Residential', type: '', year: String(new Date().getFullYear()), area: '', scope: '', conceptSlug: '', rooms: [], brief: '', gallery: [] }
 }
 
-function ProjectsEditor({ initial, canSave, uid }: { initial: ProjectContent[]; canSave: boolean; uid?: string }) {
+function ProjectsEditor({ initial, designs, canSave, uid }: { initial: ProjectContent[]; designs: DesignContent[]; canSave: boolean; uid?: string }) {
   const [list, setList] = useState(initial)
   const [open, setOpen] = useState<number | null>(null)
   const dirty = !same(list, initial)
@@ -289,7 +291,7 @@ function ProjectsEditor({ initial, canSave, uid }: { initial: ProjectContent[]; 
                 <Field label="Related design collection" hint="Optional. Links the project to one of the curated designs.">
                   <select value={p.conceptSlug} onChange={(e) => set(i, { conceptSlug: e.target.value })} className="field-input">
                     <option value="">None</option>
-                    {concepts.map((c) => (
+                    {designs.map((c) => (
                       <option key={c.slug} value={c.slug}>
                         {c.name}
                       </option>

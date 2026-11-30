@@ -1,3 +1,4 @@
+import { getDesigns } from '../content/designs'
 import { Monogram } from '../components/brand/Logo'
 import { Seo } from '../components/ui/Seo'
 import { MediaView } from '../components/ui/MediaView'
@@ -5,7 +6,6 @@ import { Artwork } from '../components/ui/Artwork'
 import { site } from '../config/site'
 import { useContent } from '../content/store'
 import { processSteps, services } from '../data/services'
-import { concepts } from '../data/concepts'
 
 /**
  * Printable company profile built from live site content. "Download PDF" uses
@@ -45,7 +45,7 @@ export default function CompanyProfile() {
             <p className="mt-6 max-w-xl text-lg text-ink-soft">{m.profileIntro ?? site.description}</p>
           </div>
           <div className="relative aspect-[16/7] overflow-hidden bg-beige">
-            {shown[0]?.cover ? <MediaView media={shown[0].cover.type === 'video' ? { ...shown[0].cover } : shown[0].cover} alt={shown[0].title} priority /> : <Artwork conceptSlug={concepts[0].slug} alt="Interior" zoom={false} className="h-full w-full" />}
+            {shown[0]?.cover ? <MediaView media={shown[0].cover.type === 'video' ? { ...shown[0].cover } : shown[0].cover} alt={shown[0].title} priority /> : <Artwork conceptSlug={getDesigns()[0].slug} alt="Interior" zoom={false} className="h-full w-full" />}
           </div>
         </section>
 
@@ -101,7 +101,7 @@ export default function CompanyProfile() {
             {shown.map((p) => (
               <figure key={p.slug}>
                 <div className="relative aspect-[4/3] overflow-hidden bg-beige">
-                  {p.cover ? <MediaView media={p.cover} alt={p.title} /> : <Artwork conceptSlug={p.conceptSlug || concepts[0].slug} room={p.rooms[0]} alt={p.title} zoom={false} className="h-full w-full" />}
+                  {p.cover ? <MediaView media={p.cover} alt={p.title} /> : <Artwork conceptSlug={p.conceptSlug || getDesigns()[0].slug} room={p.rooms[0]} alt={p.title} zoom={false} className="h-full w-full" />}
                 </div>
                 <figcaption className="mt-3">
                   <span className="font-display text-xl">{p.title}</span>

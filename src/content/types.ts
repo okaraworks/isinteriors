@@ -1,5 +1,6 @@
 import type { Project } from '../data/projects'
 import type { Testimonial } from '../data/testimonials'
+import type { DesignConcept } from '../data/concepts'
 
 /** A photo or video hosted on Cloudinary (or the site itself). */
 export interface Media {
@@ -11,6 +12,7 @@ export interface Media {
 }
 
 export type ProjectContent = Project
+export type DesignContent = DesignConcept
 
 export interface ServiceArea {
   name: string
@@ -68,6 +70,8 @@ export interface MarketingContent {
 export interface Content {
   site: SiteContent
   projects: ProjectContent[]
+  /** Design collections, in the order shown on the site (hidden ones included). */
+  designs: DesignContent[]
   testimonials: Testimonial[]
   budget: BudgetContent
   marketing: MarketingContent
@@ -75,4 +79,4 @@ export interface Content {
   source: 'files' | 'studio'
 }
 
-export type ContentDoc = 'site' | 'projects' | 'testimonials' | 'budget' | 'marketing'
+export type ContentDoc = 'site' | 'projects' | 'designs' | 'testimonials' | 'budget' | 'marketing'

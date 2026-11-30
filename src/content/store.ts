@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react'
 import { firebaseEnabled, getDb } from '../lib/firebase'
 import { defaultContent } from './defaults'
+import { sanitizeDesigns } from './designShape'
 import type { BudgetContent, Content, ContentDoc, MarketingContent, ProjectContent, SiteContent } from './types'
 import type { Testimonial } from '../data/testimonials'
 
@@ -14,8 +15,11 @@ import type { Testimonial } from '../data/testimonials'
  */
 const CACHE_KEY = 'isoe:content:v1'
 const listeners = new Set<() => void>()
-let current: Content = readCache() ?? defaultContent
+// Set from the cache below, once the helpers it uses are defined.
+let current: Content = defaultContent
 let loadPromise: Promise<void> | null = null
+/** True once the studio's saved content has been fetched (or there is nothing to fetch). */
+let ready = !firebaseEnabled
 
 const isStr = (v: unknown): v is string => typeof v === 'string'
 const nonEmpty = (v: unknown): string | null => (isStr(v) && v.trim() ? v.trim() : null)
@@ -48,6 +52,9 @@ export function mergeContent(base: Content, docs: Partial<Record<ContentDoc, Rec
   const p = docs.projects
   const projects = p && Array.isArray(p.items) ? (p.items as ProjectContent[]).filter((x) => x && isStr(x.slug) && isStr(x.title)) : base.projects
 
+  const dz = docs.designs
+  const designs = dz && Array.isArray(dz.items) ? sanitizeDesigns(dz.items) : base.designs
+
   const t = docs.testimonials
   const testimonials = t && Array.isArray(t.items) ? (t.items as Testimonial[]).filter((x) => x && nonEmpty(x.quote) && nonEmpty(x.name)) : base.testimonials
 
@@ -79,7 +86,7 @@ export function mergeContent(base: Content, docs: Partial<Record<ContentDoc, Rec
     : base.marketing
 
   const fromStudio = Object.keys(docs).length > 0
-  return { site, projects, testimonials, budget, marketing, source: fromStudio ? 'studio' : base.source }
+  return { site, projects, designs, testimonials, budget, marketing, source: fromStudio ? 'studio' : base.source }
 }
 
 function readCache(): Content | null {
@@ -92,12 +99,14 @@ function readCache(): Content | null {
   }
 }
 
+current = readCache() ?? defaultContent
+
 function set(next: Content) {
   current = next
   listeners.forEach((l) => l())
 }
 
-/** Loads the studio's saved content once per page load (4 document reads). */
+/** Loads the studio's saved content once per page load (one read per saved document). */
 export function loadContent(force = false): Promise<void> {
   if (!firebaseEnabled) return Promise.resolve()
   if (loadPromise && !force) return loadPromise
@@ -108,7 +117,7 @@ export function loadContent(force = false): Promise<void> {
       const snap = await getDocs(collection(db, 'content'))
       const docs: Partial<Record<ContentDoc, Record<string, unknown>>> = {}
       snap.forEach((d) => {
-        if (['site', 'projects', 'testimonials', 'budget', 'marketing'].includes(d.id)) {
+        if (['site', 'projects', 'designs', 'testimonials', 'budget', 'marketing'].includes(d.id)) {
           const { updatedAt: _u, updatedBy: _b, ...data } = d.data()
           docs[d.id as ContentDoc] = data
         }
@@ -121,6 +130,11 @@ export function loadContent(force = false): Promise<void> {
       set(mergeContent(defaultContent, docs))
     } catch (e) {
       if (import.meta.env.DEV) console.warn('[content] using built-in content', e)
+    } finally {
+      if (!ready) {
+        ready = true
+        listeners.forEach((l) => l())
+      }
     }
   })()
   return loadPromise
@@ -136,6 +150,9 @@ export async function saveContent(id: ContentDoc, data: Record<string, unknown>,
 }
 
 export const getContent = () => current
+
+/** Whether the studio's saved content has loaded yet (for pages that only exist in it, like a new design). */
+export const useContentReady = () => useSyncExternalStore(subscribe, () => ready, () => false)
 
 const subscribe = (l: () => void) => {
   listeners.add(l)

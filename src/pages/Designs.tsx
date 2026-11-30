@@ -3,7 +3,7 @@ import { ConceptCard } from '../components/sections/Collections'
 import { PageHero } from '../components/ui/PageHero'
 import { Reveal } from '../components/ui/Reveal'
 import { Seo } from '../components/ui/Seo'
-import { concepts } from '../data/concepts'
+import { useDesigns } from '../content/designs'
 import { ButtonLink } from '../components/ui/Button'
 
 const spaces = ['All', 'Living spaces', 'Bedrooms', 'Kitchens', 'Hospitality', 'Offices'] as const
@@ -18,10 +18,11 @@ const matches: Record<(typeof spaces)[number], (s: string) => boolean> = {
 
 export default function Designs() {
   const [space, setSpace] = useState<(typeof spaces)[number]>('All')
-  const list = concepts.filter((c) => c.suitedTo.some(matches[space]))
+  const designs = useDesigns()
+  const list = designs.filter((c) => space === 'All' || c.suitedTo.some(matches[space]))
   return (
     <>
-      <Seo title="Design Collections" path="/designs" description="Eight pre-designed interior collections by ISOE Interiors, each with a palette, materials and key pieces, tailored to your space." />
+      <Seo title="Design Collections" path="/designs" description="Pre-designed interior collections by ISOE Interiors, each with a palette, materials and key pieces, tailored to your space." />
       <PageHero
         eyebrow="Curated collections"
         lines={['Explore our']}
@@ -53,6 +54,7 @@ export default function Designs() {
               </Reveal>
             ))}
           </div>
+          {list.length === 0 && <p className="text-ink-soft">No designs for this space yet. Try another filter, or ask us to design one for you.</p>}
           <Reveal className="mt-24 flex flex-col items-start justify-between gap-8 border-t border-line pt-12 md:flex-row md:items-center">
             <p className="max-w-xl font-display text-3xl leading-tight">Not sure which direction is yours? Take the two-minute style finder.</p>
             <ButtonLink to="/#style-finder" variant="outline">

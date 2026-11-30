@@ -1,8 +1,8 @@
+import { useDesigns } from '../../content/designs'
 import { noteQuiz } from '../../lib/taste'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { concepts } from '../../data/concepts'
 import { quiz } from '../../data/styleQuiz'
 import { Artwork } from '../ui/Artwork'
 import { Button, ButtonLink } from '../ui/Button'
@@ -11,6 +11,7 @@ export function StyleFinder() {
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<number[]>([])
   const done = step >= quiz.length
+  const designs = useDesigns()
 
   const results = useMemo(() => {
     const totals: Record<string, number> = {}
@@ -20,10 +21,10 @@ export function StyleFinder() {
       Object.entries(opt.scores).forEach(([slug, s]) => (totals[slug] = (totals[slug] ?? 0) + s))
     })
     const max = Math.max(1, ...Object.values(totals))
-    return concepts
+    return designs
       .map((c) => ({ c, score: totals[c.slug] ?? 0, pct: Math.round(((totals[c.slug] ?? 0) / max) * 100) }))
       .sort((a, b) => b.score - a.score)
-  }, [answers])
+  }, [answers, designs])
 
   const choose = (optIndex: number) => {
     const next = [...answers.slice(0, step), optIndex]
@@ -147,7 +148,7 @@ export function StyleFinder() {
               transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             >
               <Artwork
-                conceptSlug={done ? top.c.slug : results[0].score > 0 ? results[0].c.slug : concepts[step % concepts.length].slug}
+                conceptSlug={done ? top.c.slug : results[0].score > 0 ? results[0].c.slug : designs[step % designs.length].slug}
                 room={done ? undefined : (['living', 'bedroom', 'dining', 'kitchen', 'vignette'] as const)[step % 5]}
                 alt={done ? `${top.c.name} interior` : 'Interior inspiration'}
                 zoom={false}

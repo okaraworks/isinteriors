@@ -1,10 +1,10 @@
+import { useDesigns } from '../../content/designs'
 import { NewsletterSignup } from './NewsletterSignup'
 import { osmLinkFor } from '../map/osm'
 import { useContent } from '../../content/store'
 import { Link } from 'react-router'
 import { PLACEHOLDER, site } from '../../config/site'
 import { services } from '../../data/services'
-import { concepts } from '../../data/concepts'
 import { Monogram } from '../brand/Logo'
 import { ButtonLink } from '../ui/Button'
 
@@ -21,6 +21,7 @@ function Value({ value, placeholder, href }: { value: string | null; placeholder
 
 export function Footer() {
   const c = useContent().site
+  const designs = useDesigns()
   const osmLink = osmLinkFor(c.location)
   return (
     <footer className="bg-espresso text-ivory" aria-labelledby="footer-heading">
@@ -70,7 +71,7 @@ export function Footer() {
           <nav aria-label="Design collections" className="lg:col-span-2">
             <p className="eyebrow text-beige/80">Designs</p>
             <ul className="mt-5 space-y-2.5 text-sm text-ivory/80">
-              {concepts.map((c) => (
+              {designs.map((c) => (
                 <li key={c.slug}>
                   <Link to={`/designs/${c.slug}`} className="link-underline">
                     {c.name}
