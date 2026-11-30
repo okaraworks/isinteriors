@@ -40,7 +40,7 @@ export function MobileActionBar() {
       <div aria-hidden className="h-[4.75rem] bg-espresso lg:hidden" />
       <nav
         aria-label="Quick actions"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-ivory/95 px-3 pt-2.5 backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 glass-bar border-t px-3 pt-2.5 lg:hidden"
         style={{ paddingBottom: 'max(0.625rem, env(safe-area-inset-bottom))' }}
       >
         <div className="mx-auto flex max-w-xl gap-2">

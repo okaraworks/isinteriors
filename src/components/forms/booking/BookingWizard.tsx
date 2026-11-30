@@ -645,7 +645,7 @@ export function BookingWizard({ initialType = 'site-visit', design, moodboard = 
       </AnimatePresence>
 
       {/* Step navigation: pinned to the bottom of the screen on phones (the page adds room for it). */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-ivory/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:static sm:mt-10 sm:border-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 glass-bar border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:static sm:mt-10 sm:border-0 sm:!bg-transparent sm:p-0 sm:![backdrop-filter:none] sm:!shadow-none">
         {step > 0 && (
           <button type="button" onClick={() => goTo(step - 1)} className="flex h-12 items-center gap-2 border border-espresso/25 px-4 text-[0.75rem] font-semibold uppercase tracking-[0.16em] hover:border-espresso">
             <ArrowLeft className="h-4 w-4" strokeWidth={1.6} aria-hidden />

@@ -287,7 +287,7 @@ export function StudioBottomBar({ nav, user, inbox, onSignOut }: { nav: NavGroup
     { to: '/studio/projects', label: 'Projects', icon: BriefcaseBusiness },
   ]
   const inTabs = tabs.some((t) => t.to === pathname || (t.to === '/studio/projects' && pathname.startsWith('/studio/projects/')))
-  const tab = (active: boolean) => `relative flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[0.7rem] font-medium transition-colors ${active ? 'bg-ivory text-espresso' : 'text-ink-soft'}`
+  const tab = (active: boolean) => `relative flex flex-1 flex-col items-center gap-0.5 rounded-full py-2 text-[0.7rem] font-medium transition-colors ${active ? 'bg-beige/80 text-espresso' : 'text-ink-soft'}`
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-40 flex items-end gap-3 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">

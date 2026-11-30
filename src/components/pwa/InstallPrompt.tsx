@@ -66,7 +66,7 @@ export function InstallPrompt() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 24, opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className={`fixed left-4 right-4 z-[35] border border-line bg-ivory p-4 shadow-[0_12px_40px_-12px_rgb(69_56_47/0.35)] print:hidden sm:left-6 sm:right-auto sm:max-w-sm lg:bottom-6 ${
+          className={`fixed left-4 right-4 z-[35] glass-strong rounded-2xl border p-4 print:hidden sm:left-6 sm:right-auto sm:max-w-sm lg:bottom-6 ${
             // Sit above the phone/tablet quick-action bar (hidden on the booking page and on large screens).
             pathname.startsWith('/book-a-site-visit') ? 'bottom-4' : 'bottom-[calc(5.75rem+env(safe-area-inset-bottom))]'
           }`}
