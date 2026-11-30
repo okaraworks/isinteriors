@@ -146,7 +146,7 @@ export function Hero() {
                 <ButtonLink to="/book-a-site-visit" className="!bg-ivory !text-espresso hover:!bg-beige">
                   Book a Site Visit
                 </ButtonLink>
-                <ButtonLink to="/designs" variant="light">
+                <ButtonLink to="/designs" variant="light" className="glass-dark">
                   Explore Our Designs
                 </ButtonLink>
               </div>
@@ -156,7 +156,7 @@ export function Hero() {
 
         {/* Caption + controls */}
         {n > 0 && (
-          <div className="mt-12 flex flex-col gap-5 border-t border-ivory/25 pt-5 sm:flex-row lg:pr-16 sm:items-center sm:justify-between">
+          <div className="glass-dark mt-12 flex flex-col gap-5 rounded-2xl px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:mr-16">
             <div aria-live={playing ? 'off' : 'polite'} className="min-h-10 text-sm">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p key={s.src} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.4 }}>

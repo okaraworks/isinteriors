@@ -228,3 +228,100 @@ html.has-custom-cursor select {
 .marquee:focus-within {
   animation-play-state: paused;
 }
+
+/* ---------- Glass ----------
+   Frosted, translucent surfaces for floating UI (header, bars, menus, dialogs, hero captions).
+   Text on light glass stays espresso on a ≥62% ivory tint, so contrast stays above WCAG AA.
+   Falls back to near-solid surfaces when blur isn't supported or reduced transparency is asked for. */
+@layer components {
+  .glass,
+  .glass-bar,
+  .glass-strong {
+    background-color: rgb(248 246 241 / 0.62);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    border-color: rgb(255 255 255 / 0.6);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.75),
+      0 18px 40px -24px rgb(69 56 47 / 0.45);
+  }
+  .glass-bar {
+    background-color: rgb(248 246 241 / 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+  }
+  .glass-strong {
+    background-color: rgb(248 246 241 / 0.82);
+    -webkit-backdrop-filter: blur(26px) saturate(1.6);
+    backdrop-filter: blur(26px) saturate(1.6);
+  }
+  .glass-dark {
+    background-color: rgb(38 30 24 / 0.34);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    backdrop-filter: blur(14px) saturate(1.3);
+    border: 1px solid rgb(248 246 241 / 0.22);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+  }
+
+  /* A warm, softly lit backdrop so glass cards on a page have something to frost. */
+  .glass-glow {
+    position: relative;
+    isolation: isolate;
+  }
+  .glass-glow::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(34rem 26rem at 12% 8%, rgb(201 173 138 / 0.4), transparent 70%),
+      radial-gradient(30rem 24rem at 88% 30%, rgb(148 119 91 / 0.2), transparent 70%),
+      radial-gradient(36rem 28rem at 30% 85%, rgb(233 223 209 / 0.9), transparent 70%);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass,
+    .glass-bar,
+    .glass-strong {
+      background-color: rgb(248 246 241 / 0.96);
+    }
+    .glass-dark {
+      background-color: rgb(38 30 24 / 0.7);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass,
+    .glass-bar,
+    .glass-strong,
+    .glass-dark,
+    .glass-glow .bg-white {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .glass,
+    .glass-bar,
+    .glass-strong {
+      background-color: rgb(248 246 241 / 0.97);
+    }
+    .glass-dark {
+      background-color: rgb(38 30 24 / 0.75);
+    }
+  }
+}
+
+/* Unlayered so it wins over the bg-white utility: white cards on a glow become frosted glass. */
+.glass-glow .bg-white:not(input, select, textarea) {
+  background-color: rgb(255 255 255 / 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-glow .bg-white:not(input, select, textarea) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgb(255 255 255 / 0.95);
+  }
+}

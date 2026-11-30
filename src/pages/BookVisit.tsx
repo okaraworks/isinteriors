@@ -38,7 +38,7 @@ export default function BookVisit() {
         intro="Five quick steps, about two minutes. Pick your rooms and style, choose a day, and the studio will call to confirm."
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Book a site visit' }]}
       />
-      <section className="pb-28 sm:pb-36">
+      <section className="glass-glow pb-28 sm:pb-36">
         <div className="container-editorial grid grid-cols-1 gap-16 lg:grid-cols-12">
           <div className="min-w-0 space-y-10 sm:space-y-16 lg:col-span-7">
             {(wa || tel) && (
