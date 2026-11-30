@@ -31,16 +31,18 @@ export function Layout() {
   useEffect(() => setManifestFor(location.pathname), [location.pathname])
   // Capture the outlet so the exiting page keeps its own content during the transition.
   const outlet = useOutlet()
+  // The studio admin is its own app: no public header, footer or WhatsApp button.
+  const studio = location.pathname === '/studio' || location.pathname.startsWith('/studio/')
   return (
     <>
       <IntroLoader />
       <ScrollManager />
       <PageviewTracker />
-      <Header />
+      {!studio && <Header />}
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           id="main"
-          key={location.pathname}
+          key={studio ? '/studio' : location.pathname}
           tabIndex={-1}
           className="outline-none"
           initial={{ opacity: 0 }}
@@ -53,9 +55,9 @@ export function Layout() {
           </Suspense>
         </motion.main>
       </AnimatePresence>
-      <Footer />
+      {!studio && <Footer />}
       <MobileActionBar />
-      <WhatsAppWidget />
+      {!studio && <WhatsAppWidget />}
       <InstallPrompt />
       <ConsentBanner />
       <CustomCursor />

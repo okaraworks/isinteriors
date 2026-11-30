@@ -71,7 +71,7 @@ export function Header() {
       </a>
       <motion.header
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 ${
-          scrolled || open ? 'border-b border-line bg-ivory/92 backdrop-blur-md' : 'border-b border-transparent bg-transparent'
+          scrolled || open ? 'border-b glass-bar' : 'border-b border-transparent bg-transparent'
         } ${overHero ? 'text-ivory' : 'text-espresso'}`}
         animate={{ y: hidden ? '-100%' : '0%' }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
@@ -127,7 +127,7 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
-            className="fixed inset-0 z-40 flex flex-col bg-ivory pt-24 lg:hidden"
+            className="glass-strong fixed inset-0 z-40 flex flex-col pt-24 lg:hidden"
             initial={{ clipPath: 'inset(0 0 100% 0)' }}
             animate={{ clipPath: 'inset(0 0 0% 0)' }}
             exit={{ clipPath: 'inset(0 0 100% 0)' }}

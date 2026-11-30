@@ -1,0 +1,96 @@
+/* Studio admin only. */
+
+/* Soften the square editorial cards into app-style rounded cards,
+   so pages built before the dashboard refresh match the new look. */
+.studio-app :is(section, article, details, a, li, div, form).border.bg-white {
+  border-radius: 1.25rem;
+}
+
+/* ---------- Glass ----------
+   A warm, softly lit backdrop with frosted, translucent surfaces on top.
+   Text stays espresso on near-white glass, so contrast stays well above WCAG AA. */
+.studio-app {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-ivory);
+}
+.studio-app::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(38rem 30rem at 8% 6%, rgb(201 173 138 / 0.55), transparent 70%),
+    radial-gradient(34rem 28rem at 92% 18%, rgb(148 119 91 / 0.32), transparent 70%),
+    radial-gradient(40rem 32rem at 70% 96%, rgb(233 223 209 / 0.95), transparent 70%),
+    radial-gradient(30rem 26rem at 18% 88%, rgb(138 106 74 / 0.22), transparent 70%),
+    linear-gradient(160deg, #f6f1e9 0%, #efe6da 55%, #f4eee6 100%);
+}
+
+/* Light glass: cards, panels, sheets and menus. */
+.studio-app :is(.bg-white, .bg-white\/80, .bg-white\/95):not(input, select, textarea, option) {
+  background-color: rgb(255 255 255 / 0.58);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.85),
+    0 10px 30px -14px rgb(69 56 47 / 0.22);
+}
+.studio-app :is(.bg-white, .bg-white\/80, .bg-white\/95).border:not(input, select, textarea) {
+  border-color: rgb(255 255 255 / 0.75);
+}
+/* Small chips sitting on glass get a lighter frosted tint instead of solid ivory. */
+.studio-app :is(.bg-white, .bg-white\/80, .bg-white\/95) .bg-ivory {
+  background-color: rgb(255 255 255 / 0.55);
+}
+/* Sheets and pop-up menus sit over busy content, so they get a little more opacity. */
+.studio-app :is([role='dialog'], [role='menu']).bg-white {
+  background-color: rgb(255 255 255 / 0.78);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+}
+
+/* The phone tab bar floats over text, so it is a little more opaque to keep labels crisp. */
+.studio-app nav.bg-white\/95 {
+  background-color: rgb(255 255 255 / 0.8);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  backdrop-filter: blur(28px) saturate(1.6);
+}
+
+/* Dark glass: the espresso analytics cards and the floating toolbar. */
+.studio-app :is(section, .rounded-full).bg-espresso {
+  background-color: rgb(58 47 40 / 0.86);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  backdrop-filter: blur(20px) saturate(1.3);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 20px 40px -22px rgb(69 56 47 / 0.8);
+}
+
+/* Inputs stay solid for legibility. */
+.studio-app :is(input, select, textarea).bg-white {
+  background-color: rgb(255 255 255 / 0.9);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .studio-app :is(.bg-white, .bg-white\/80, .bg-white\/95, section.bg-espresso) {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .studio-app :is(.bg-white, .bg-white\/80, .bg-white\/95) {
+    background-color: rgb(255 255 255 / 0.96);
+  }
+}
+
+/* Visitors empty state: a soft, warm-toned OpenStreetMap "globe". */
+.studio-globe .leaflet-tile-pane {
+  filter: grayscale(1) sepia(0.3) contrast(0.85) brightness(1.08);
+  opacity: 0.7;
+}
+.studio-globe .leaflet-container {
+  background: transparent;
+}
+.studio-globe .leaflet-control-zoom {
+  display: none;
+}

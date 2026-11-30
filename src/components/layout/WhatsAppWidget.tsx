@@ -57,7 +57,7 @@ export function WhatsAppWidget() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute bottom-16 right-0 w-[min(21rem,calc(100vw-2rem))] overflow-hidden border border-line bg-ivory shadow-[0_24px_60px_-30px_rgba(69,56,47,0.45)]"
+            className="absolute bottom-16 right-0 w-[min(21rem,calc(100vw-2rem))] glass-strong overflow-hidden rounded-2xl border"
           >
             <div className="flex items-start gap-4 bg-espresso p-5 text-ivory">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ivory/10 ring-1 ring-ivory/20">
