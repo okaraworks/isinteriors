@@ -1,5 +1,6 @@
 import { site } from '../config/site'
 import * as budget from '../data/budget'
+import { builtInConcepts } from '../data/concepts'
 import { projects } from '../data/projects'
 import { testimonials } from '../data/testimonials'
 import type { Content } from './types'
@@ -21,6 +22,7 @@ export const defaultContent: Content = {
     currencyConfirmed: false,
   },
   projects: projects.map((p) => ({ ...p, rooms: [...p.rooms] })),
+  designs: builtInConcepts.map((c) => structuredClone(c)),
   testimonials: [...testimonials],
   budget: {
     projectTypes: budget.projectTypes.map((r) => ({ ...r })),

@@ -1,8 +1,8 @@
+import { anyDesign } from '../../../content/designs'
 import { motion, useReducedMotion } from 'framer-motion'
 import { CalendarPlus, MessageCircle, Phone, RotateCcw } from 'lucide-react'
 import { useEffect, useMemo, useRef } from 'react'
 import { useContent } from '../../../content/store'
-import { conceptBySlug } from '../../../data/concepts'
 import { whatsappLink } from '../../../lib/whatsapp'
 import { BRAND_GOLD, Monogram } from '../../brand/Logo'
 import { ButtonLink } from '../../ui/Button'
@@ -72,7 +72,7 @@ export function BookingConfirmation({ draft, estimate, mode, onReset }: { draft:
     ref.current?.closest('[data-booking]')?.scrollIntoView({ block: 'start' })
   }, [])
 
-  const concept = conceptBySlug(draft.design)
+  const concept = anyDesign(draft.design)
   const rooms = draft.rooms.map((r) => roomOptions.find((o) => o.id === r)?.label).filter(Boolean) as string[]
   const first = draft.name.trim().split(/\s+/)[0]
   const when = draft.date ? new Date(`${draft.date}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : 'any day that suits the studio'

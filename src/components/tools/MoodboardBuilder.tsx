@@ -1,7 +1,7 @@
+import { anyDesign, useDesigns } from '../../content/designs'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router'
-import { concepts, conceptBySlug } from '../../data/concepts'
 import { allMoodItems, moodLibrary, type MoodItem } from '../../data/moodboard'
 import { safeStorage } from '../../lib/storage'
 import { MaterialSwatch } from '../art/MaterialSwatch'
@@ -19,7 +19,7 @@ type BoardItem = MoodItem | AiMoodImage
 function itemColour(i: MoodItem) {
   if (i.kind === 'colour') return i.hex
   if (i.kind === 'material') return i.color
-  return conceptBySlug(i.conceptSlug)?.scene.wall ?? '#E9DFD1'
+  return anyDesign(i.conceptSlug)?.scene.wall ?? '#E9DFD1'
 }
 
 function dist(a: string, b: string) {
@@ -41,12 +41,13 @@ export function MoodTile({ item, className = '', label = true }: { item: BoardIt
       </div>
     )
   if (item.kind === 'material') return <MaterialSwatch texture={item.texture} color={item.color} className={className} title={item.label} />
-  const c = conceptBySlug(item.conceptSlug)!
+  const c = anyDesign(item.conceptSlug)!
   return <RoomScene room={item.room} palette={c.scene} seed={c.seed} className={className} title={item.label} />
 }
 
 export function MoodboardBuilder() {
   const [group, setGroup] = useState(0)
+  const designs = useDesigns()
   const [ids, setIds] = useState<string[]>(() => safeStorage.get<string[]>(KEY, ['c-ivory', 'm-travertine', 's-living', 'm-oak', 'c-taupe']))
   const [name, setName] = useState(() => safeStorage.get<string>(`${KEY}:name`, 'My moodboard'))
 
@@ -72,13 +73,13 @@ export function MoodboardBuilder() {
     const real = selected.filter((i): i is MoodItem => i.kind !== 'ai')
     if (!real.length) return null
     const cols = real.map(itemColour)
-    return concepts
+    return designs
       .map((c) => {
         const ref = [...c.palette.map((s) => s.hex), ...c.materials.map((m) => m.color)]
         return { c, d: cols.reduce((sum, col) => sum + Math.min(...ref.map((r) => dist(col, r))), 0) / cols.length }
       })
       .sort((a, b) => a.d - b.d)[0].c
-  }, [selected])
+  }, [selected, designs])
 
   const share = `/book-a-site-visit?type=consultation&moodboard=${encodeURIComponent(ids.join(','))}`
 

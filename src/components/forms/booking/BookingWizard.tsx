@@ -1,9 +1,9 @@
+import { anyDesign, getDesigns } from '../../../content/designs'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, CalendarDays, Camera, Check, Home, MapPin, Palette, Send, Sparkles, User, Wallet, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { z } from 'zod'
 import { useContent } from '../../../content/store'
-import { conceptBySlug, concepts } from '../../../data/concepts'
 import { allMoodItems } from '../../../data/moodboard'
 import type { LatLng } from '../../../lib/geo'
 import { submitInquiry, type InquiryType } from '../../../lib/inquiries'
@@ -71,7 +71,7 @@ export function BookingWizard({ initialType = 'site-visit', design, moodboard = 
   const [d, setD] = useState<Draft>(() => ({
     propertyType: '',
     rooms: [],
-    design: design && conceptBySlug(design) ? design : '',
+    design: design && anyDesign(design) ? design : '',
     scope: 'refresh',
     sqm: 90,
     includeBudget: !estimate,
@@ -83,7 +83,7 @@ export function BookingWizard({ initialType = 'site-visit', design, moodboard = 
     notes: '',
     ...loadDraft(),
     type: initialType,
-    ...(design && conceptBySlug(design) ? { design } : {}),
+    ...(design && anyDesign(design) ? { design } : {}),
   }))
   const set = (patch: Partial<Draft>) => {
     trackFormStart()
@@ -166,7 +166,7 @@ export function BookingWizard({ initialType = 'site-visit', design, moodboard = 
   const scopeLabel = scopeOptions.find((s) => s.id === d.scope)?.label ?? ''
   const estimateText = estimate ?? (d.includeBudget && hint ? `${scopeLabel}, about ${d.sqm} m². Indicative ${fmt.format(hint.low)}–${fmt.format(hint.high)}` : undefined)
 
-  const concept = conceptBySlug(d.design)
+  const concept = anyDesign(d.design)
   const roomLabels = d.rooms.map((r) => roomOptions.find((o) => o.id === r)?.label).filter(Boolean) as string[]
   const moodItems = moodboard.map((m) => allMoodItems.find((i) => i.id === m)).filter(Boolean)
 
@@ -262,7 +262,7 @@ export function BookingWizard({ initialType = 'site-visit', design, moodboard = 
           estimate: estimateText,
           photos: photos.map((p) => p.file),
           pin,
-          likes: taste.saved.map((s) => conceptBySlug(s)?.name).filter((n): n is string => !!n),
+          likes: taste.saved.map((s) => anyDesign(s)?.name).filter((n): n is string => !!n),
         },
         setProgress,
       )
@@ -424,7 +424,7 @@ export function BookingWizard({ initialType = 'site-visit', design, moodboard = 
               <fieldset>
                 <legend className="sr-only">Design collection</legend>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {concepts.map((c) => {
+                  {getDesigns().map((c) => {
                     const on = d.design === c.slug
                     return (
                       <label key={c.slug} className={`group relative block cursor-pointer border bg-white outline-offset-2 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-espresso ${on ? 'border-espresso ring-1 ring-espresso' : 'border-line hover:border-espresso/40'}`}>

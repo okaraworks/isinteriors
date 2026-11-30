@@ -1,5 +1,6 @@
 import type { FloorKind, OpeningKind, RoomKind, ScenePalette } from '../components/art/RoomScene'
 import type { MaterialTexture } from '../components/art/MaterialSwatch'
+import type { Media } from '../content/types'
 
 export interface Swatch {
   name: string
@@ -32,13 +33,21 @@ export interface DesignConcept {
   floor?: FloorKind
   opening?: OpeningKind
   seed: number
+  /** Real photography from the studio. The cover replaces the illustration on cards and the hero. */
+  cover?: Media
+  /** Photos shown on the design page instead of the illustrated rooms. */
+  gallery?: Media[]
+  /** Kept in the studio but not shown on the site. */
+  hidden?: boolean
 }
 
 /**
- * Pre-designed interior collections. These are studio design directions a
- * client can request and have tailored to their space.
+ * Built-in design collections: studio design directions a client can request
+ * and have tailored to their space. The studio can replace, reorder and add to
+ * these in /studio/content; read the live list with useDesigns() from
+ * src/content/designs.ts rather than importing this array.
  */
-export const concepts: DesignConcept[] = [
+export const builtInConcepts: DesignConcept[] = [
   {
     slug: 'quiet-ivory',
     number: '01',
@@ -309,4 +318,3 @@ export const concepts: DesignConcept[] = [
   },
 ]
 
-export const conceptBySlug = (slug: string | undefined) => concepts.find((c) => c.slug === slug)

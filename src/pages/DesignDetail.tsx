@@ -1,4 +1,4 @@
-import { useContent } from '../content/store'
+import { loadContent, useContent, useContentReady } from '../content/store'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 import { noteDwell } from '../lib/taste'
@@ -9,25 +9,18 @@ import { Artwork } from '../components/ui/Artwork'
 import { ButtonLink } from '../components/ui/Button'
 import { Reveal, RevealLines } from '../components/ui/Reveal'
 import { Seo } from '../components/ui/Seo'
-import { conceptBySlug, concepts } from '../data/concepts'
+import { findDesign, useDesigns } from '../content/designs'
+import { roomName } from '../content/designShape'
+import { MediaView } from '../components/ui/MediaView'
 import { isDark } from '../lib/color'
 import { whatsappLink, whatsappMessages } from '../lib/whatsapp'
 import NotFound from './NotFound'
 
-const roomNames: Record<string, string> = {
-  living: 'Living room',
-  bedroom: 'Bedroom',
-  kitchen: 'Kitchen',
-  dining: 'Dining room',
-  lobby: 'Reception',
-  office: 'Workspace',
-  bath: 'Bathroom',
-  vignette: 'Detail',
-}
-
 export default function DesignDetail() {
   const { slug } = useParams()
-  const c = conceptBySlug(slug)
+  const designs = useDesigns()
+  const c = findDesign(designs, slug)
+  const ready = useContentReady()
   const heroRef = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start end', 'end start'] })
@@ -40,11 +33,17 @@ export default function DesignDetail() {
     const t = setTimeout(() => noteDwell(c.slug), 8000)
     return () => clearTimeout(t)
   }, [c])
-  if (!c) return <NotFound />
+  // A design added in the studio only exists once the saved content has loaded.
+  useEffect(() => {
+    if (!c && !ready) void loadContent()
+  }, [c, ready])
+  if (!c) return ready ? <NotFound /> : <div className="min-h-screen" aria-busy="true" />
 
-  const idx = concepts.indexOf(c)
-  const prev = concepts[(idx - 1 + concepts.length) % concepts.length]
-  const next = concepts[(idx + 1) % concepts.length]
+  const idx = designs.indexOf(c)
+  const prev = designs[(idx - 1 + designs.length) % designs.length]
+  const next = designs[(idx + 1) % designs.length]
+  const photos = c.gallery ?? []
+  const roomAlt = (i: number) => `${c.name} ${roomName(c.rooms[i]).toLowerCase()}`
   const requestHref = `/book-a-site-visit?type=consultation&design=${c.slug}`
   const wa = whatsappLink(whatsappMessages.design(c.name), waNumber)
 
@@ -99,7 +98,7 @@ export default function DesignDetail() {
         <div ref={heroRef} className="container-editorial mt-14">
           <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[16/9]">
             <motion.div className="absolute -inset-y-[8%] inset-x-0" style={{ y }}>
-              <Artwork conceptSlug={c.slug} alt={`${c.name} ${roomNames[c.rooms[0]].toLowerCase()}`} priority zoom={false} className="h-full w-full" />
+              {c.cover?.type === 'video' ? <MediaView media={c.cover} alt={c.name} priority /> : <Artwork conceptSlug={c.slug} alt={c.cover?.alt || roomAlt(0)} priority zoom={false} sizes="100vw" className="h-full w-full" />}
             </motion.div>
           </div>
         </div>
@@ -113,18 +112,18 @@ export default function DesignDetail() {
               The design
             </h2>
             <ul className="mt-8 flex flex-wrap gap-2">
-              {c.mood.map((m) => (
-                <li key={m} className="border border-line px-3 py-1.5 text-xs uppercase tracking-[0.18em]">
+              {c.mood.map((m, i) => (
+                <li key={i} className="border border-line px-3 py-1.5 text-xs uppercase tracking-[0.18em]">
                   {m}
                 </li>
               ))}
             </ul>
-            <dl className="mt-10 space-y-4 text-sm">
+            {c.suitedTo.length > 0 && <dl className="mt-10 space-y-4 text-sm">
               <div>
                 <dt className="text-ink-soft">Suited to</dt>
                 <dd className="mt-1">{c.suitedTo.join(', ')}</dd>
               </div>
-            </dl>
+            </dl>}
           </Reveal>
           <div className="space-y-6 lg:col-span-7 lg:col-start-6">
             {c.description.map((p, i) => (
@@ -137,7 +136,7 @@ export default function DesignDetail() {
       </section>
 
       {/* Palette */}
-      <section className="pb-24 sm:pb-32" aria-labelledby="palette">
+      {c.palette.length > 0 && <section className="pb-24 sm:pb-32" aria-labelledby="palette">
         <div className="container-editorial">
           <Reveal className="flex items-end justify-between border-b border-line pb-6">
             <h2 id="palette" className="text-display-sm">
@@ -147,7 +146,7 @@ export default function DesignDetail() {
           </Reveal>
           <ul className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-5">
             {c.palette.map((s, i) => (
-              <Reveal as="li" key={s.hex} delay={i * 0.06}>
+              <Reveal as="li" key={i} delay={i * 0.06}>
                 <div className={`flex aspect-[3/4] flex-col justify-end p-4 sm:aspect-[2/3] ${isDark(s.hex) ? 'text-ivory' : 'text-espresso'}`} style={{ background: s.hex }}>
                   <p className="font-display text-xl leading-tight">{s.name}</p>
                   <p className="mt-1 font-mono text-[0.75rem] uppercase tracking-wider opacity-75">{s.hex}</p>
@@ -156,10 +155,10 @@ export default function DesignDetail() {
             ))}
           </ul>
         </div>
-      </section>
+      </section>}
 
       {/* Materials */}
-      <section className="bg-beige/60 py-24 sm:py-32" aria-labelledby="materials">
+      {c.materials.length > 0 && <section className="bg-beige/60 py-24 sm:py-32" aria-labelledby="materials">
         <div className="container-editorial">
           <Reveal className="flex items-end justify-between border-b border-line pb-6">
             <h2 id="materials" className="text-display-sm">
@@ -169,7 +168,7 @@ export default function DesignDetail() {
           </Reveal>
           <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
             {c.materials.map((m, i) => (
-              <Reveal as="li" key={m.name} delay={i * 0.06}>
+              <Reveal as="li" key={i} delay={i * 0.06}>
                 <MaterialSwatch texture={m.texture} color={m.color} seed={c.seed + i} className="aspect-square w-full" title={`${m.name} sample`} />
                 <h3 className="mt-5 text-2xl leading-tight">{m.name}</h3>
                 <p className="mt-1 text-xs uppercase tracking-[0.18em] text-taupe-ink">{m.finish}</p>
@@ -178,7 +177,7 @@ export default function DesignDetail() {
             ))}
           </ul>
         </div>
-      </section>
+      </section>}
 
       {/* Gallery */}
       <section className="py-24 sm:py-32" aria-labelledby="gallery">
@@ -186,34 +185,63 @@ export default function DesignDetail() {
           <h2 id="gallery" className="sr-only">
             Imagery
           </h2>
-          <div className="grid gap-6 md:grid-cols-12">
-            <Reveal className="group md:col-span-7">
-              <Artwork conceptSlug={c.slug} room={c.rooms[1]} alt={`${c.name} ${roomNames[c.rooms[1]].toLowerCase()}`} seedOffset={1} className="aspect-[5/4]" />
-              <p className="mt-3 text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">{roomNames[c.rooms[1]]}</p>
-            </Reveal>
-            <Reveal delay={0.1} className="group md:col-span-5 md:mt-32">
-              <Artwork conceptSlug={c.slug} room={c.rooms[2]} alt={`${c.name} ${roomNames[c.rooms[2]].toLowerCase()}`} seedOffset={2} className="aspect-[4/5]" />
-              <p className="mt-3 text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">{roomNames[c.rooms[2]]}</p>
-            </Reveal>
-            <Reveal className="md:col-span-5 md:col-start-2 md:-mt-10 lg:-mt-24">
-              <div className="border-t border-line pt-8">
-                <h3 className="eyebrow">Key pieces</h3>
-                <ol className="mt-6 space-y-4">
-                  {c.keyPieces.map((k, i) => (
-                    <li key={k} className="flex gap-5 border-b border-line pb-4 font-display text-2xl">
-                      <span className="font-sans text-xs text-taupe-ink">0{i + 1}</span>
-                      {k}
-                    </li>
-                  ))}
-                </ol>
+          {photos.length > 0 ? (
+            <>
+              <div className="grid gap-6 sm:grid-cols-2">
+                {photos.map((m, i) => (
+                  <Reveal key={m.url + i} delay={(i % 2) * 0.08} className={`relative overflow-hidden bg-beige ${photos.length % 2 === 1 && i === 0 ? 'aspect-[16/9] sm:col-span-2' : 'aspect-[4/5]'}`}>
+                    <MediaView media={m} alt={m.alt || `${c.name}, photo ${i + 1}`} sizes={photos.length % 2 === 1 && i === 0 ? '100vw' : '(min-width: 640px) 50vw, 100vw'} />
+                  </Reveal>
+                ))}
               </div>
-            </Reveal>
-            <Reveal delay={0.1} className="group md:col-span-5 md:col-start-8">
-              <Artwork conceptSlug={c.slug} room={c.rooms[3]} alt={`${c.name} ${roomNames[c.rooms[3]].toLowerCase()}`} seedOffset={3} className="aspect-square" />
-              <p className="mt-3 text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">{roomNames[c.rooms[3]]}</p>
-            </Reveal>
-          </div>
-          <p className="mt-10 text-xs text-ink-soft">Illustrative visualisations. Studio photography to follow.</p>
+              {c.keyPieces.length > 0 && (
+                <Reveal className="mt-16 max-w-2xl border-t border-line pt-8">
+                  <h3 className="eyebrow">Key pieces</h3>
+                  <ol className="mt-6 space-y-4">
+                    {c.keyPieces.map((k, i) => (
+                      <li key={i} className="flex gap-5 border-b border-line pb-4 font-display text-2xl">
+                        <span className="font-sans text-xs text-taupe-ink">{String(i + 1).padStart(2, '0')}</span>
+                        {k}
+                      </li>
+                    ))}
+                  </ol>
+                </Reveal>
+              )}
+            </>
+          ) : (
+            <>
+              <div className="grid gap-6 md:grid-cols-12">
+                <Reveal className="group md:col-span-7">
+                  <Artwork conceptSlug={c.slug} room={c.rooms[1]} alt={roomAlt(1)} seedOffset={1} className="aspect-[5/4]" />
+                  <p className="mt-3 text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">{roomName(c.rooms[1])}</p>
+                </Reveal>
+                <Reveal delay={0.1} className="group md:col-span-5 md:mt-32">
+                  <Artwork conceptSlug={c.slug} room={c.rooms[2]} alt={roomAlt(2)} seedOffset={2} className="aspect-[4/5]" />
+                  <p className="mt-3 text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">{roomName(c.rooms[2])}</p>
+                </Reveal>
+                {c.keyPieces.length > 0 && (
+                  <Reveal className="md:col-span-5 md:col-start-2 md:-mt-10 lg:-mt-24">
+                    <div className="border-t border-line pt-8">
+                      <h3 className="eyebrow">Key pieces</h3>
+                      <ol className="mt-6 space-y-4">
+                        {c.keyPieces.map((k, i) => (
+                          <li key={i} className="flex gap-5 border-b border-line pb-4 font-display text-2xl">
+                            <span className="font-sans text-xs text-taupe-ink">{String(i + 1).padStart(2, '0')}</span>
+                            {k}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  </Reveal>
+                )}
+                <Reveal delay={0.1} className="group md:col-span-5 md:col-start-8">
+                  <Artwork conceptSlug={c.slug} room={c.rooms[3]} alt={roomAlt(3)} seedOffset={3} className="aspect-square" />
+                  <p className="mt-3 text-[0.75rem] uppercase tracking-[0.2em] text-ink-soft">{roomName(c.rooms[3])}</p>
+                </Reveal>
+              </div>
+              <p className="mt-10 text-xs text-ink-soft">Illustrative visualisations. Studio photography to follow.</p>
+            </>
+          )}
         </div>
       </section>
 

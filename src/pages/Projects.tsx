@@ -1,3 +1,4 @@
+import { anyDesign } from '../content/designs'
 import { ProjectTile } from '../components/sections/Portfolio'
 import { BeforeAfter } from '../components/sections/BeforeAfter'
 import { StudioReels } from '../components/sections/StudioReels'
@@ -6,7 +7,6 @@ import { Reveal } from '../components/ui/Reveal'
 import { Seo } from '../components/ui/Seo'
 import { useContent } from '../content/store'
 import { MediaView } from '../components/ui/MediaView'
-import { conceptBySlug } from '../data/concepts'
 import { ButtonLink } from '../components/ui/Button'
 
 export default function Projects() {
@@ -29,7 +29,7 @@ export default function Projects() {
       <section className="pb-28" aria-label="Projects">
         <div className="container-editorial space-y-28">
           {projects.map((p, i) => {
-            const c = conceptBySlug(p.conceptSlug)
+            const c = anyDesign(p.conceptSlug)
             return (
               <article id={p.slug} key={p.slug} className="grid scroll-mt-28 gap-10 lg:grid-cols-12" aria-labelledby={`${p.slug}-t`}>
                 <h2 id={`${p.slug}-t`} className="sr-only">

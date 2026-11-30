@@ -1,5 +1,5 @@
+import { getDesigns } from '../content/designs'
 import { useSyncExternalStore } from 'react'
-import { concepts } from '../data/concepts'
 import { trackLike } from './stats'
 
 /**
@@ -75,7 +75,7 @@ export const useTaste = () => useSyncExternalStore(subscribe, () => current, () 
 
 /** Concepts ordered by the visitor's taste (stable for ties). */
 export function rankConcepts(t: Taste) {
-  return [...concepts].map((c, i) => ({ c, i, s: t.scores[c.slug] ?? 0 })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.c)
+  return [...getDesigns()].map((c, i) => ({ c, i, s: t.scores[c.slug] ?? 0 })).sort((a, b) => b.s - a.s || a.i - b.i).map((x) => x.c)
 }
 
 export const hasTaste = (t: Taste) => Object.values(t.scores).some((s) => s > 0)

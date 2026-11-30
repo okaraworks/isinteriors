@@ -1,7 +1,7 @@
+import { anyDesign, getDesigns } from '../content/designs'
 import { useEffect, useMemo, useState } from 'react'
 import { RankList } from '../components/studio/StatsDashboard'
 import { StudioShell } from '../components/studio/StudioShell'
-import { concepts } from '../data/concepts'
 import { getDb } from '../lib/firebase'
 import { dayList, type Ranked } from '../lib/statsAggregate'
 import { downloadCsv } from '../lib/studioData'
@@ -23,7 +23,7 @@ interface VisitEvent {
 }
 
 const RANGES = [7, 30, 90] as const
-const designName = (s: string) => concepts.find((c) => c.slug === s)?.name ?? s
+const designName = (s: string) => anyDesign(s)?.name ?? s
 
 function rank(list: (string | null | undefined)[], top = 8, label: (k: string) => string = (k) => k): Ranked[] {
   const m = new Map<string, number>()
@@ -50,7 +50,7 @@ function sample(): VisitEvent[] {
     return {
       type: i % 9 === 0 ? 'like' : 'pageview',
       path: pick(['/', '/designs', '/projects', '/book-a-site-visit', '/services'], i),
-      design: i % 9 === 0 ? pick(concepts, i).slug : null,
+      design: i % 9 === 0 ? pick(getDesigns(), i).slug : null,
       device: pick(['mobile', 'mobile', 'desktop', 'tablet'], i),
       referrer: pick([null, 'instagram.com', 'google.com', null, 'wa.me'], i),
       newVisitor: i % 3 === 0,

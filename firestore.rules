@@ -112,6 +112,7 @@ service cloud.firestore {
                 && (!('address' in d) || (d.address is list && d.address.size() <= 6))
                 && (!('currencyConfirmed' in d) || d.currencyConfirmed is bool))
         || (id == 'projects' && d.keys().hasOnly(['items', 'updatedAt', 'updatedBy']) && d.items is list && d.items.size() <= 60)
+        || (id == 'designs' && d.keys().hasOnly(['items', 'updatedAt', 'updatedBy']) && d.items is list && d.items.size() <= 40)
         || (id == 'testimonials' && d.keys().hasOnly(['items', 'updatedAt', 'updatedBy']) && d.items is list && d.items.size() <= 40)
         || (id == 'budget' && d.keys().hasOnly(['projectTypes', 'scopes', 'finishes', 'designFeeShare', 'rangeSpread', 'ratesConfirmed', 'updatedAt', 'updatedBy'])
                 && d.projectTypes is list && d.scopes is list && d.finishes is list && d.rangeSpread is number)
@@ -125,9 +126,9 @@ service cloud.firestore {
     }
 
     match /content/{docId} {
-      allow read: if true; // only the four documents below can ever be written
+      allow read: if true; // only the documents below can ever be written
       allow create, update: if isAdmin()
-        && docId in ['site', 'projects', 'testimonials', 'budget', 'marketing']
+        && docId in ['site', 'projects', 'designs', 'testimonials', 'budget', 'marketing']
         && request.resource.data.updatedBy == request.auth.uid
         && request.resource.data.updatedAt == request.time
         && contentShape(docId, request.resource.data);

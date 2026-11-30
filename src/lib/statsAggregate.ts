@@ -1,4 +1,4 @@
-import { concepts } from '../data/concepts'
+import { anyDesign, getDesigns } from '../content/designs'
 import { seeded } from './color'
 
 export interface StatEvent {
@@ -52,7 +52,7 @@ export function dayList(n: number) {
 const pageLabel = (p: string) => {
   if (p === '/') return 'Home'
   const design = p.match(/^\/designs\/([a-z-]+)/)?.[1]
-  if (design) return `Design · ${concepts.find((c) => c.slug === design)?.name ?? design}`
+  if (design) return `Design · ${anyDesign(design)?.name ?? design}`
   const map: Record<string, string> = {
     '/designs': 'Designs',
     '/services': 'Services',
@@ -119,7 +119,7 @@ export function aggregate(events: StatEvent[], inquiries: InquiryLite[], nDays: 
     formStarts,
     formSubmits,
     topPages: rank(pages, pageLabel, 8),
-    topDesigns: rank(designs, (k) => concepts.find((c) => c.slug === k)?.name ?? k, 8),
+    topDesigns: rank(designs, (k) => anyDesign(k)?.name ?? k, 8),
     devices: rank(devices, (k) => k[0].toUpperCase() + k.slice(1)),
     referrers: rank(referrers, (k) => (k === 'direct' ? 'Direct / none' : k), 8),
     inquiryTypes: ['site-visit', 'consultation'].map((k) => ({ key: k, label: k === 'site-visit' ? 'Site visits' : 'Consultations', value: types.get(k) ?? 0 })),
@@ -132,7 +132,7 @@ export function sampleData(nDays: number): { events: StatEvent[]; inquiries: Inq
   const r = seeded(42)
   const events: StatEvent[] = []
   const inquiries: InquiryLite[] = []
-  const paths = ['/', '/', '/', '/designs', '/services', '/projects', '/book-a-site-visit', ...concepts.map((c) => `/designs/${c.slug}`)]
+  const paths = ['/', '/', '/', '/designs', '/services', '/projects', '/book-a-site-visit', ...getDesigns().map((c) => `/designs/${c.slug}`)]
   const refs = ['direct', 'direct', 'google.com', 'google.com', 'instagram.com', 'pinterest.com', 'houzz.com']
   const devs: StatEvent['device'][] = ['mobile', 'mobile', 'mobile', 'desktop', 'desktop', 'tablet']
   dayList(nDays).forEach((day, i) => {

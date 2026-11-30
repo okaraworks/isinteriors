@@ -1,5 +1,6 @@
 import { RoomScene, type RoomKind, type SceneProps } from '../art/RoomScene'
-import { conceptBySlug, concepts } from '../../data/concepts'
+import { useAnyDesign, useDesigns } from '../../content/designs'
+import { mediaImage } from '../../lib/media'
 import { cloudinaryImage } from '../../lib/cloudinary'
 import { useNearViewport } from '../../lib/useNearViewport'
 
@@ -26,10 +27,13 @@ interface ArtworkProps {
  * until then the matching concept's illustrated scene is rendered.
  */
 export function Artwork({ src: srcProp, srcSet: srcSetProp, cloudinaryId, sizes = '(min-width: 1024px) 50vw, 100vw', alt, conceptSlug, room, state, seedOffset = 0, priority, className = '', zoom = true }: ArtworkProps) {
-  const concept = conceptBySlug(conceptSlug) ?? concepts[0]
+  const designs = useDesigns()
+  const concept = useAnyDesign(conceptSlug) ?? designs[0]
   const cld = cloudinaryId ? cloudinaryImage(cloudinaryId) : null
-  const src = srcProp ?? cld?.src
-  const srcSet = srcSetProp ?? cld?.srcSet
+  // A design's own cover photo stands in for its main illustrated room.
+  const cover = !room && !state && concept.cover?.type === 'image' ? mediaImage(concept.cover) : null
+  const src = srcProp ?? cld?.src ?? cover?.src
+  const srcSet = srcSetProp ?? cld?.srcSet ?? cover?.srcSet
   // Photos and illustrations below the fold wait until they are close, so the first screen loads first.
   const [box, near] = useNearViewport<HTMLDivElement>('600px', !priority)
   const zoomCls = zoom ? 'transition-transform duration-[1600ms] ease-[var(--ease-editorial)] group-hover:scale-[1.045]' : ''

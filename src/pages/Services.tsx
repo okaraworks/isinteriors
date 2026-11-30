@@ -1,13 +1,14 @@
+import { anyDesign, useDesigns } from '../content/designs'
 import { Link } from 'react-router'
 import { Artwork } from '../components/ui/Artwork'
 import { ButtonLink } from '../components/ui/Button'
 import { PageHero } from '../components/ui/PageHero'
 import { Reveal } from '../components/ui/Reveal'
 import { Seo } from '../components/ui/Seo'
-import { conceptBySlug } from '../data/concepts'
 import { processSteps, services } from '../data/services'
 
 export default function Services() {
+  useDesigns() // re-render with the studio's design names once loaded
   return (
     <>
       <Seo
@@ -25,7 +26,7 @@ export default function Services() {
       <section aria-label="Services list" className="pb-24">
         <div className="container-editorial space-y-24 sm:space-y-36">
           {services.map((s, i) => {
-            const c = conceptBySlug(s.conceptSlug)!
+            const c = anyDesign(s.conceptSlug)!
             const flip = i % 2 === 1
             return (
               <article key={s.slug} id={s.slug} className="grid scroll-mt-28 gap-10 lg:grid-cols-12 lg:items-center" aria-labelledby={`${s.slug}-title`}>

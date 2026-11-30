@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router'
-import { concepts } from '../../data/concepts'
+import { useDesigns } from '../../content/designs'
+import { MediaView } from '../ui/MediaView'
 import { hasTaste, rankConcepts, resetTaste, useTaste } from '../../lib/taste'
 import { SaveButton } from '../ui/TasteButtons'
 import { Artwork } from '../ui/Artwork'
@@ -9,11 +10,18 @@ import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 
 export function ConceptCard({ slug, index, priority = false, className = '' }: { slug: string; index: number; priority?: boolean; className?: string }) {
-  const c = concepts.find((x) => x.slug === slug)!
+  const c = useDesigns().find((x) => x.slug === slug)
+  if (!c) return null
   return (
     <Link to={`/designs/${c.slug}`} className={`group block ${className}`} data-cursor="View">
       <div className="relative">
-        <Artwork conceptSlug={c.slug} alt={`${c.name}: ${c.style} interior`} priority={priority} seedOffset={index} className="aspect-[4/5]" />
+        {c.cover?.type === 'video' ? (
+          <div className="relative aspect-[4/5] overflow-hidden bg-beige">
+            <MediaView media={c.cover} alt={`${c.name}: ${c.style} interior`} priority={priority} sizes="(min-width: 1024px) 30vw, 80vw" />
+          </div>
+        ) : (
+          <Artwork conceptSlug={c.slug} alt={`${c.name}: ${c.style} interior`} priority={priority} seedOffset={index} sizes="(min-width: 1024px) 30vw, 80vw" className="aspect-[4/5]" />
+        )}
         <SaveButton slug={c.slug} name={c.name} className="absolute right-3 top-3 z-10" />
         <div className="absolute inset-x-0 bottom-0 flex translate-y-2 gap-1 p-4 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
           {c.palette.map((s) => (
@@ -35,7 +43,8 @@ export function Collections() {
   const rail = useRef<HTMLDivElement>(null)
   const taste = useTaste()
   const personal = hasTaste(taste)
-  const ordered = personal ? rankConcepts(taste) : concepts
+  const designs = useDesigns()
+  const ordered = personal ? rankConcepts(taste) : designs
   const scroll = (dir: number) => {
     const el = rail.current
     if (!el) return
@@ -56,7 +65,7 @@ export function Collections() {
               <em className="text-taupe">tailored to your space.</em>
             </>
           }
-          intro="Eight studio design directions, each with a defined palette, material library and key pieces. Choose one as your starting point and we adapt it to your rooms, light and budget."
+          intro="Studio design directions, each with a defined palette, material library and key pieces. Choose one as your starting point and we adapt it to your rooms, light and budget."
           action={
             <div className="flex items-center gap-3">
               <ButtonLink to="/designs">Explore Our Designs</ButtonLink>
