@@ -6,6 +6,8 @@ import { getContent, loadContent, saveContent, useContent } from '../content/sto
 import type { MarketingContent } from '../content/types'
 import { channels, playbook } from '../data/marketingPlaybook'
 import { firebaseEnabled } from '../lib/firebase'
+import { ShareLinks } from '../components/profile/ProfileShare'
+import { profileUrl } from '../lib/profilePdf'
 import { copyText, downloadCsv, getOne, listAll, recent, removeItem, saveItem, setOne } from '../lib/studioData'
 import { RankList } from '../components/studio/StatsDashboard'
 import { StudioShell } from '../components/studio/StudioShell'
@@ -598,17 +600,29 @@ function ProfileCard({ initial, canSave, uid }: { initial: MarketingContent; can
       title="Company profile"
       intro={
         <>
-          A printable profile built from your site content (projects, services, testimonials, contact). Open{' '}
+          A profile built from your site content (projects, services, testimonials, contact, socials). It downloads as a PDF and shares in one tap. Nothing is sent unless you tap.{' '}
           <Link to="/company-profile" className="link-underline">
-            the company profile
-          </Link>{' '}
-          and choose “Download PDF” to save or send it.
+            Open the profile
+          </Link>
         </>
       }
       onSave={() => saveContent('marketing', { ...getContent().marketing, profileIntro: next.profileIntro, profileHighlights: next.profileHighlights }, uid!)}
       canSave={canSave}
       dirty={dirty}
     >
+      <div className="mb-8 border border-line bg-ivory p-5">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link to="/company-profile?download=1" className="inline-flex items-center gap-2 bg-espresso px-5 py-3 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ivory">
+            Download PDF
+          </Link>
+          <span className="text-xs text-ink-soft">Save your changes first. On a phone, open the profile and tap Share to send the PDF itself.</span>
+        </div>
+        <p className="eyebrow mt-5">Share the profile link</p>
+        <ShareLinks className="mt-3" />
+        <p className="mt-3 text-xs text-ink-soft">
+          Each app gets its own tracked link, so Inquiries shows which one brought a client. A link that starts the download straight away: <code className="break-all">{profileUrl()}?download=1</code>
+        </p>
+      </div>
       <div className="grid gap-8 sm:grid-cols-2">
         <Field label="Introduction" hint="Two or three sentences about the studio. Leave empty for the default.">
           <textarea value={intro} onChange={(e) => setIntro(e.target.value)} rows={5} maxLength={1200} className="field-input resize-y" />

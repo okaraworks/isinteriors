@@ -7,6 +7,7 @@ import { services } from '../../data/services'
 import { concepts } from '../../data/concepts'
 import { Monogram } from '../brand/Logo'
 import { ButtonLink } from '../ui/Button'
+import { socialLinks } from '../../lib/socials'
 
 function Value({ value, placeholder, href }: { value: string | null; placeholder: string; href?: string }) {
   if (!value) return <span className="placeholder-text">{placeholder}</span>
@@ -22,6 +23,7 @@ function Value({ value, placeholder, href }: { value: string | null; placeholder
 export function Footer() {
   const c = useContent().site
   const osmLink = osmLinkFor(c.location)
+  const socials = socialLinks(c)
   return (
     <footer className="bg-espresso text-ivory" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
@@ -100,12 +102,16 @@ export function Footer() {
                 <Value value={c.hours} placeholder={PLACEHOLDER.hours} />
               </li>
               <li className="pt-3">
-                {c.instagram ? (
-                  <a href={`https://instagram.com/${c.instagram}`} target="_blank" rel="noopener noreferrer" className="link-underline">
-                    Instagram ↗
-                  </a>
+                {socials.length ? (
+                  <span className="flex flex-wrap gap-x-5 gap-y-2">
+                    {socials.map((s) => (
+                      <a key={s.id} href={s.href} target="_blank" rel="noopener noreferrer" className="link-underline">
+                        {s.label} ↗
+                      </a>
+                    ))}
+                  </span>
                 ) : (
-                  <span className="placeholder-text">Instagram handle — to be added</span>
+                  <span className="placeholder-text">Social accounts — to be added</span>
                 )}
               </li>
             </ul>

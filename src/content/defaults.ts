@@ -15,6 +15,7 @@ export const defaultContent: Content = {
     instagram: site.social.instagram,
     pinterest: site.social.pinterest,
     linkedin: site.social.linkedin,
+    socials: {},
     location: site.location,
     serviceAreas: [],
     currency: { ...site.currency },

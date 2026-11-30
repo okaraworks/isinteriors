@@ -35,6 +35,10 @@ export function mergeContent(base: Content, docs: Partial<Record<ContentDoc, Rec
     instagram: nonEmpty(s.instagram)?.replace(/^@/, '') ?? base.site.instagram,
     pinterest: nonEmpty(s.pinterest) ?? base.site.pinterest,
     linkedin: nonEmpty(s.linkedin) ?? base.site.linkedin,
+    socials:
+      s.socials && typeof s.socials === 'object'
+        ? Object.fromEntries(Object.entries(s.socials as Record<string, unknown>).flatMap(([k, v]) => (/^[a-z]{1,20}$/.test(k) && nonEmpty(v) ? [[k, (v as string).trim().slice(0, 200)]] : [])))
+        : base.site.socials,
     location: validLoc ?? base.site.location,
     serviceAreas: Array.isArray(s.serviceAreas)
       ? (s.serviceAreas as Record<string, unknown>[])
