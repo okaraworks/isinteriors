@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion
 import { useEffect, useRef } from 'react'
 import { noteDwell } from '../lib/taste'
 import { TastePair } from '../components/ui/TasteButtons'
+import { MaterialReveal, PaletteCompare, PickHeart } from '../components/taste/DetailTaste'
 import { Link, useParams } from 'react-router'
 import { MaterialSwatch } from '../components/art/MaterialSwatch'
 import { Artwork } from '../components/ui/Artwork'
@@ -101,6 +102,7 @@ export default function DesignDetail() {
             <motion.div className="absolute -inset-y-[8%] inset-x-0" style={{ y }}>
               <Artwork conceptSlug={c.slug} alt={`${c.name} ${roomNames[c.rooms[0]].toLowerCase()}`} priority zoom={false} className="h-full w-full" />
             </motion.div>
+            <MaterialReveal concept={c} />
           </div>
         </div>
       </header>
@@ -148,13 +150,15 @@ export default function DesignDetail() {
           <ul className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-5">
             {c.palette.map((s, i) => (
               <Reveal as="li" key={s.hex} delay={i * 0.06}>
-                <div className={`flex aspect-[3/4] flex-col justify-end p-4 sm:aspect-[2/3] ${isDark(s.hex) ? 'text-ivory' : 'text-espresso'}`} style={{ background: s.hex }}>
+                <div className={`relative flex aspect-[3/4] flex-col justify-end p-4 sm:aspect-[2/3] ${isDark(s.hex) ? 'text-ivory' : 'text-espresso'}`} style={{ background: s.hex }}>
+                  <PickHeart pick={{ kind: 'colour', name: s.name, hex: s.hex, slug: c.slug }} onDark={isDark(s.hex)} className="absolute right-2 top-2" />
                   <p className="font-display text-xl leading-tight">{s.name}</p>
                   <p className="mt-1 font-mono text-[0.75rem] uppercase tracking-wider opacity-75">{s.hex}</p>
                 </div>
               </Reveal>
             ))}
           </ul>
+          <PaletteCompare concept={c} />
         </div>
       </section>
 
@@ -170,7 +174,10 @@ export default function DesignDetail() {
           <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-5">
             {c.materials.map((m, i) => (
               <Reveal as="li" key={m.name} delay={i * 0.06}>
-                <MaterialSwatch texture={m.texture} color={m.color} seed={c.seed + i} className="aspect-square w-full" title={`${m.name} sample`} />
+                <div className="relative">
+                  <MaterialSwatch texture={m.texture} color={m.color} seed={c.seed + i} className="aspect-square w-full" title={`${m.name} sample`} />
+                  <PickHeart pick={{ kind: 'material', name: m.name, hex: m.color, slug: c.slug }} onDark={isDark(m.color)} className="absolute right-2 top-2" />
+                </div>
                 <h3 className="mt-5 text-2xl leading-tight">{m.name}</h3>
                 <p className="mt-1 text-xs uppercase tracking-[0.18em] text-taupe-ink">{m.finish}</p>
                 <p className="mt-2 text-sm text-ink-soft">{m.use}</p>
