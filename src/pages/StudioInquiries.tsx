@@ -41,6 +41,18 @@ function InquiryList() {
   const [items, setItems] = useState<Inquiry[]>([])
   const [open, setOpen] = useState<string | null>(null)
   const [photos, setPhotos] = useState<Record<string, string[]>>({})
+  const [aiImgs, setAiImgs] = useState<Record<string, { src: string; prompt: string }[]>>({})
+
+  /** AI images the client generated on the mood board travel as "ai-<moodImages id>". */
+  const loadAiImages = async (inq: Inquiry) => {
+    const ids = (inq.moodboard ?? []).filter((m) => m.startsWith('ai-')).map((m) => m.slice(3))
+    if (aiImgs[inq.id] || !ids.length) return
+    const db = await getDb()
+    const { doc, getDoc } = await import('firebase/firestore')
+    const snaps = await Promise.all(ids.map((id) => getDoc(doc(db, 'moodImages', id)).catch(() => null)))
+    const found = snaps.filter((s) => s?.exists()).map((s) => ({ src: s!.data()!.data as string, prompt: s!.data()!.prompt as string }))
+    setAiImgs((p) => ({ ...p, [inq.id]: found }))
+  }
 
   const load = useCallback(async () => {
     setError(null)
@@ -107,6 +119,7 @@ function InquiryList() {
                     onClick={() => {
                       setOpen(open === i.id ? null : i.id)
                       void loadPhotos(i)
+                      void loadAiImages(i)
                     }}
                   >
                     <span>
@@ -127,7 +140,7 @@ function InquiryList() {
                             ['Property', i.propertyType],
                             ['Preferred date', i.preferredDate || 'Flexible'],
                             ['Design', i.design],
-                            ['Moodboard', i.moodboard?.join(', ')],
+                            ['Moodboard', i.moodboard?.map((m) => (m.startsWith('ai-') ? 'AI image' : m)).join(', ')],
                             ['Estimate', i.estimate],
                             ['Saved designs', i.likes?.join(', ')],
                             ['Came from', i.source],
@@ -169,6 +182,12 @@ function InquiryList() {
                           <a key={k} href={src} target="_blank" rel="noopener noreferrer">
                             <img src={src} alt={`Photo ${k + 1} from ${i.name}`} className="aspect-square w-full object-cover" loading="lazy" />
                           </a>
+                        ))}
+                        {(aiImgs[i.id] ?? []).map((img, k) => (
+                          <figure key={`ai${k}`} className="relative">
+                            <img src={img.src} alt={`AI mood image: ${img.prompt}`} title={img.prompt} className="aspect-square w-full object-cover" loading="lazy" />
+                            <figcaption className="absolute left-1 top-1 bg-ivory/90 px-1.5 py-0.5 text-[0.625rem] uppercase tracking-[0.15em]">AI</figcaption>
+                          </figure>
                         ))}
                       </div>
                     </div>
