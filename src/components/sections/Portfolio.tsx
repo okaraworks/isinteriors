@@ -57,7 +57,7 @@ export function Portfolio() {
   const aspects = ['aspect-[4/5]', 'aspect-[5/4]', 'aspect-[5/4]', 'aspect-[4/5]']
 
   return (
-    <section aria-labelledby="portfolio-title" className="py-28 sm:py-36">
+    <section aria-labelledby="portfolio-title" className="py-20 sm:py-36">
       <div className="container-editorial">
         <SectionHeading
           index="04"
@@ -77,7 +77,7 @@ export function Portfolio() {
           }
         />
 
-        <div role="tablist" aria-label="Filter projects" className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-b border-line">
+        <div role="tablist" aria-label="Filter projects" className="mt-10 sm:mt-14 flex flex-wrap gap-x-8 gap-y-3 border-b border-line">
           {filters.map((f) => (
             <button
               key={f}
@@ -92,7 +92,7 @@ export function Portfolio() {
           ))}
         </div>
 
-        <motion.div layout className="mt-14 grid gap-x-8 gap-y-16 md:grid-cols-2">
+        <motion.div layout className="mt-10 sm:mt-14 grid gap-x-8 gap-y-12 sm:gap-y-16 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {list.map((p, i) => (
               <motion.div

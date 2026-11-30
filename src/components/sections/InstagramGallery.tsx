@@ -18,7 +18,7 @@ export function InstagramGallery() {
   if (!handle) return null
   const href = `https://instagram.com/${handle}`
   return (
-    <section aria-labelledby="ig-title" className="pb-28 sm:pb-36">
+    <section aria-labelledby="ig-title" className="pb-20 sm:pb-36">
       <div className="container-editorial">
         <div className="flex flex-col justify-between gap-6 border-t border-line pt-10 sm:flex-row sm:items-end">
           <div>

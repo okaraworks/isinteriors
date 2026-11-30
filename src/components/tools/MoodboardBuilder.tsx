@@ -8,9 +8,13 @@ import { MaterialSwatch } from '../art/MaterialSwatch'
 import { RoomScene } from '../art/RoomScene'
 import { isDark } from '../../lib/color'
 import { ButtonLink } from '../ui/Button'
+import { type AiMoodImage, loadAiImages, saveAiImages } from '../../lib/aiImages'
+import { AiImagePanel } from './AiImagePanel'
 
 const MAX = 9
 const KEY = 'isoe:moodboard'
+
+type BoardItem = MoodItem | AiMoodImage
 
 function itemColour(i: MoodItem) {
   if (i.kind === 'colour') return i.hex
@@ -24,7 +28,9 @@ function dist(a: string, b: string) {
   return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2])
 }
 
-export function MoodTile({ item, className = '', label = true }: { item: MoodItem; className?: string; label?: boolean }) {
+export function MoodTile({ item, className = '', label = true }: { item: BoardItem; className?: string; label?: boolean }) {
+  if (item.kind === 'ai')
+    return <img src={item.src} alt={`AI concept: ${item.prompt}`} loading="lazy" decoding="async" className={`object-cover ${className}`} />
   if (item.kind === 'colour')
     return (
       <div className={`flex items-end p-3 ${className}`} style={{ background: item.hex }}>
@@ -46,13 +52,26 @@ export function MoodboardBuilder() {
 
   useEffect(() => safeStorage.set(KEY, ids), [ids])
   useEffect(() => safeStorage.set(`${KEY}:name`, name), [name])
+  const [aiItems, setAiItems] = useState<AiMoodImage[]>(loadAiImages)
 
-  const selected = ids.map((id) => allMoodItems.find((i) => i.id === id)).filter(Boolean) as MoodItem[]
+  const library: BoardItem[] = useMemo(() => [...allMoodItems, ...aiItems], [aiItems])
+  const selected = ids.map((id) => library.find((i) => i.id === id)).filter(Boolean) as BoardItem[]
+  const groups = [...moodLibrary.map((g) => g.group), 'AI images']
+  const isAi = group === moodLibrary.length
+  const addAi = (img: AiMoodImage) => {
+    setAiItems((cur) => saveAiImages([img, ...cur]))
+    setIds((cur) => (cur.length >= MAX ? cur : [img.id, ...cur]))
+  }
+  const removeAi = (id: string) => {
+    setAiItems((cur) => saveAiImages(cur.filter((x) => x.id !== id)))
+    setIds((cur) => cur.filter((x) => x !== id))
+  }
   const toggle = (id: string) => setIds((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= MAX ? cur : [...cur, id]))
 
   const match = useMemo(() => {
-    if (!selected.length) return null
-    const cols = selected.map(itemColour)
+    const real = selected.filter((i): i is MoodItem => i.kind !== 'ai')
+    if (!real.length) return null
+    const cols = real.map(itemColour)
     return concepts
       .map((c) => {
         const ref = [...c.palette.map((s) => s.hex), ...c.materials.map((m) => m.color)]
@@ -66,21 +85,32 @@ export function MoodboardBuilder() {
   return (
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="lg:col-span-5">
-        <div role="tablist" aria-label="Moodboard library" className="flex gap-6 border-b border-line">
-          {moodLibrary.map((g, i) => (
+        <div role="tablist" aria-label="Moodboard library" className="flex gap-5 overflow-x-auto border-b border-line sm:gap-6">
+          {groups.map((g, i) => (
             <button
-              key={g.group}
+              key={g}
               role="tab"
               aria-selected={group === i}
               onClick={() => setGroup(i)}
-              className={`relative -mb-px pb-3 text-[0.75rem] font-semibold uppercase tracking-[0.22em] ${group === i ? 'text-espresso' : 'text-ink-soft'}`}
+              className={`relative -mb-px shrink-0 whitespace-nowrap pb-3 text-[0.75rem] font-semibold uppercase tracking-[0.22em] ${group === i ? 'text-espresso' : 'text-ink-soft'}`}
             >
-              {g.group}
+              {g}
               {group === i && <motion.span layoutId="mood-tab" className="absolute inset-x-0 bottom-0 h-px bg-espresso" />}
             </button>
           ))}
         </div>
-        <div role="tabpanel" aria-label={moodLibrary[group].group}>
+        <div role="tabpanel" aria-label={groups[group]}>
+        {isAi ? (
+          <AiImagePanel
+            images={aiItems}
+            selectedIds={ids}
+            full={ids.length >= MAX}
+            palette={selected.filter((i) => i.kind !== 'ai' && i.kind !== 'scene').map((i) => i.label)}
+            onAdd={addAi}
+            onToggle={toggle}
+            onDelete={removeAi}
+          />
+        ) : (
         <ul className="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-4">
           {moodLibrary[group].items.map((item) => {
             const on = ids.includes(item.id)
@@ -105,6 +135,7 @@ export function MoodboardBuilder() {
             )
           })}
         </ul>
+        )}
         </div>
         <p className="mt-5 text-xs text-ink-soft">
           {ids.length} of {MAX} selected. Your board is saved on this device.

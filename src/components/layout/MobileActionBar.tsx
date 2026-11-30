@@ -27,7 +27,9 @@ function PhoneIcon({ className = '' }: { className?: string }) {
 export function MobileActionBar() {
   const { pathname } = useLocation()
   const c = useContent().site
-  if (pathname.startsWith('/book-a-site-visit') || pathname.startsWith('/studio')) return null
+  if (pathname.startsWith('/studio')) return null
+  // The booking page pins its own Back / Continue bar on phones; keep the footer clear of it.
+  if (pathname.startsWith('/book-a-site-visit')) return <div aria-hidden className="h-[4.75rem] bg-espresso sm:hidden" />
   const wa = whatsappLink(whatsappMessages.siteVisit, c.whatsapp)
   const tel = c.phone ? `tel:${c.phone.replace(/[^\d+]/g, '')}` : null
   const iconBtn = 'flex h-12 w-12 shrink-0 items-center justify-center border border-espresso/25 bg-ivory text-espresso active:bg-beige'

@@ -1,3 +1,4 @@
+import { Megaphone, X } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useContent } from '../../content/store'
@@ -29,12 +30,13 @@ export function AnnouncementBar() {
     ) : null
   return (
     <div role="region" aria-label="Announcement" className="relative bg-espresso px-10 py-2 text-center text-xs text-ivory sm:text-[0.8rem]">
+      <Megaphone className="mr-2 inline h-3.5 w-3.5 -translate-y-px text-beige" strokeWidth={1.6} aria-hidden />
       <span>{a.text}</span>
       {link}
       <button
         type="button"
         aria-label="Dismiss announcement"
-        className="absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center text-ivory/70 hover:text-ivory"
+        className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center text-ivory/70 hover:text-ivory"
         onClick={() => {
           setDismissed(a.text)
           try {
@@ -44,7 +46,7 @@ export function AnnouncementBar() {
           }
         }}
       >
-        ×
+        <X className="h-4 w-4" strokeWidth={1.6} aria-hidden />
       </button>
     </div>
   )

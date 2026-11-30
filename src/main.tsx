@@ -8,6 +8,9 @@ import '@fontsource/manrope/latin-500.css'
 import '@fontsource/manrope/latin-600.css'
 import './index.css'
 import App from './App'
+import { initPwa } from './lib/pwa'
+
+initPwa()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

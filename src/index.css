@@ -70,6 +70,10 @@
   svg {
     display: block;
   }
+  /* Fieldsets default to min-width: min-content, which lets a scrolling row inside widen the page on phones. */
+  fieldset {
+    min-width: 0;
+  }
   input,
   textarea,
   select,
@@ -145,7 +149,6 @@
   }
   .placeholder-text {
     border-bottom: 1px dashed currentColor;
-    opacity: 0.85;
   }
 }
 
@@ -210,4 +213,18 @@ html.has-custom-cursor select {
   .profile-doc { background: #fff; }
   .profile-page { break-after: page; break-inside: avoid; }
   .profile-page:last-child { break-after: auto; }
+}
+
+/* Continuous photo ribbon (PhotoMarquee). The list is doubled, so -50% loops seamlessly. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 70s linear infinite;
+}
+.marquee:hover,
+.marquee:focus-within {
+  animation-play-state: paused;
 }

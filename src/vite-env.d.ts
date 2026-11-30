@@ -35,4 +35,6 @@ interface ImportMetaEnv {
   readonly VITE_STUDIO_LNG?: string
   readonly VITE_STUDIO_PHONE?: string
   readonly VITE_STUDIO_EMAIL?: string
+  /** Cloudflare Worker that makes AI mood-board images (workers/mood-images). */
+  readonly VITE_AI_IMAGE_URL?: string
 }

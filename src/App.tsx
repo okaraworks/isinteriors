@@ -1,26 +1,38 @@
 import { MotionConfig } from 'framer-motion'
-import { lazy } from 'react'
+import { lazy, type ComponentType } from 'react'
 import { BrowserRouter, HashRouter, Route, Routes } from 'react-router'
 import { Layout } from './components/layout/Layout'
 import { SmoothScroll } from './components/layout/SmoothScroll'
 import Home from './pages/Home'
+import OfflinePage from './components/pwa/OfflinePage'
 
-// Secondary routes are code-split so the homepage loads first.
-const Designs = lazy(() => import('./pages/Designs'))
-const DesignDetail = lazy(() => import('./pages/DesignDetail'))
-const Services = lazy(() => import('./pages/Services'))
-const Projects = lazy(() => import('./pages/Projects'))
-const BookVisit = lazy(() => import('./pages/BookVisit'))
-const Privacy = lazy(() => import('./pages/Privacy'))
-const StudioInquiries = lazy(() => import('./pages/StudioInquiries'))
-const StudioContent = lazy(() => import('./pages/StudioContent'))
-const StudioMarketing = lazy(() => import('./pages/StudioMarketing'))
-const StudioSuppliers = lazy(() => import('./pages/StudioSuppliers'))
-const StudioVisitors = lazy(() => import('./pages/StudioVisitors'))
-const CompanyProfile = lazy(() => import('./pages/CompanyProfile'))
-const StudioOverview = lazy(() => import('./pages/StudioOverview'))
-const StudioStats = lazy(() => import('./pages/StudioStats'))
-const NotFound = lazy(() => import('./pages/NotFound'))
+// Secondary routes are code-split so the homepage loads first. Offline, a page that
+// was never opened (so isn't saved by the service worker) shows a friendly notice.
+function page(load: () => Promise<{ default: ComponentType }>) {
+  return lazy<ComponentType>(() =>
+    load().catch((err) => {
+      if (typeof navigator !== 'undefined' && !navigator.onLine) return { default: OfflinePage }
+      throw err
+    }),
+  )
+}
+
+const Designs = page(() => import('./pages/Designs'))
+const DesignDetail = page(() => import('./pages/DesignDetail'))
+const Services = page(() => import('./pages/Services'))
+const Projects = page(() => import('./pages/Projects'))
+const BookVisit = page(() => import('./pages/BookVisit'))
+const Privacy = page(() => import('./pages/Privacy'))
+const StudioInquiries = page(() => import('./pages/StudioInquiries'))
+const StudioContent = page(() => import('./pages/StudioContent'))
+const StudioMarketing = page(() => import('./pages/StudioMarketing'))
+const StudioSuppliers = page(() => import('./pages/StudioSuppliers'))
+const StudioVisitors = page(() => import('./pages/StudioVisitors'))
+const CompanyProfile = page(() => import('./pages/CompanyProfile'))
+const StudioOverview = page(() => import('./pages/StudioOverview'))
+const StudioStats = page(() => import('./pages/StudioStats'))
+const StudioMoodImages = page(() => import('./pages/StudioMoodImages'))
+const NotFound = page(() => import('./pages/NotFound'))
 
 const Router = import.meta.env.VITE_ROUTER === 'hash' ? HashRouter : BrowserRouter
 
@@ -45,6 +57,7 @@ export default function App() {
               <Route path="studio/marketing" element={<StudioMarketing />} />
               <Route path="studio/suppliers" element={<StudioSuppliers />} />
               <Route path="studio/visitors" element={<StudioVisitors />} />
+              <Route path="studio/mood-images" element={<StudioMoodImages />} />
               <Route path="company-profile" element={<CompanyProfile />} />
               <Route path="*" element={<NotFound />} />
             </Route>

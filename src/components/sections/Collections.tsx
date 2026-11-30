@@ -43,7 +43,7 @@ export function Collections() {
   }
 
   return (
-    <section id="designs" aria-labelledby="collections-title" className="py-28 sm:py-40">
+    <section id="designs" aria-labelledby="collections-title" className="py-20 sm:py-32 lg:py-40">
       <div className="container-editorial">
         <SectionHeading
           index="03"
@@ -83,7 +83,7 @@ export function Collections() {
       <Reveal>
         <div
           ref={rail}
-          className="no-scrollbar mt-16 flex snap-x snap-mandatory scroll-px-[clamp(1rem,4vw,4rem)] gap-5 overflow-x-auto scroll-smooth px-[clamp(1rem,4vw,4rem)] pb-4 sm:gap-8"
+          className="no-scrollbar mt-10 sm:mt-16 flex snap-x snap-mandatory scroll-px-[clamp(1rem,4vw,4rem)] gap-5 overflow-x-auto scroll-smooth px-[clamp(1rem,4vw,4rem)] pb-4 sm:gap-8"
           role="region"
           aria-label="Design collections"
           tabIndex={0}

@@ -30,7 +30,7 @@ export function IntroLoader() {
     } catch {
       /* ignore */
     }
-    const t = window.setTimeout(() => setShow(false), reduce ? 0 : 1700)
+    const t = window.setTimeout(() => setShow(false), reduce ? 0 : 1100)
     const skip = (e: KeyboardEvent) => e.key === 'Escape' && setShow(false)
     window.addEventListener('keydown', skip)
     return () => {
@@ -48,14 +48,14 @@ export function IntroLoader() {
           className="fixed inset-0 z-[90] flex flex-col items-center justify-center bg-ivory text-[#172446]"
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
           initial={{ clipPath: 'inset(0 0 0% 0)' }}
-          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
         >
-          <motion.div exit={{ y: -40, opacity: 0 }} transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }} className="flex flex-col items-center">
+          <motion.div exit={{ y: -40, opacity: 0 }} transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }} className="flex flex-col items-center">
             <Monogram draw className="h-28 w-24 sm:h-36 sm:w-30" />
             <motion.p
               initial={{ opacity: 0, letterSpacing: '0.6em' }}
               animate={{ opacity: 1, letterSpacing: '0.38em' }}
-              transition={{ duration: 0.8, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="mt-8 text-sm font-semibold"
             >
               ISOE INTERIORS
@@ -63,7 +63,7 @@ export function IntroLoader() {
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 0.7 }}
-              transition={{ duration: 0.7, delay: 0.8 }}
+              transition={{ duration: 0.5, delay: 0.45 }}
               className="mt-3 text-[0.75rem] font-semibold tracking-[0.36em]"
             >
               INTERIOR DESIGN STUDIO

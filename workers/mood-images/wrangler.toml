@@ -1,0 +1,24 @@
+# Cloudflare Worker that turns a mood-board prompt into an interior image with
+# OpenAI's image API. It keeps the OpenAI key off the website (the browser never sees it).
+# Free Cloudflare plan is enough: 100,000 requests/day, KV for the rate limits.
+#
+# Setup (once, from this folder):  see README.md next to this file.
+name = "isoe-mood-images"
+main = "index.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+# Sites allowed to call the worker (comma separated). Add your custom domain here later.
+ALLOWED_ORIGINS = "https://isoeinteriors.web.app,https://isoeinteriors.firebaseapp.com,http://localhost:5173,http://localhost:4173"
+# Cheapest good model; switch to "gpt-image-1" for higher quality at about 4x the price.
+OPENAI_IMAGE_MODEL = "gpt-image-1-mini"
+# "low" | "medium" | "high". Low is ~US$0.005 per image on gpt-image-1-mini.
+IMAGE_QUALITY = "low"
+# Images each visitor (IP address) may make per day, and the whole site's daily cap.
+PER_VISITOR_DAILY = "5"
+SITE_DAILY = "60"
+
+# Create with:  npx wrangler kv namespace create LIMITS   then paste the id below.
+[[kv_namespaces]]
+binding = "LIMITS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

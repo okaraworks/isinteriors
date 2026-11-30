@@ -32,13 +32,13 @@ export default function Projects() {
             const c = conceptBySlug(p.conceptSlug)
             return (
               <article id={p.slug} key={p.slug} className="grid scroll-mt-28 gap-10 lg:grid-cols-12" aria-labelledby={`${p.slug}-t`}>
+                <h2 id={`${p.slug}-t`} className="sr-only">
+                  {p.title}
+                </h2>
                 <Reveal className={`lg:col-span-7 ${i % 2 ? 'lg:order-2 lg:col-start-6' : ''}`}>
                   <ProjectTile p={p} aspect="aspect-[16/11]" priority={i === 0} />
                 </Reveal>
                 <Reveal delay={0.1} className={`lg:col-span-4 ${i % 2 ? 'lg:order-1' : 'lg:col-start-9'} lg:pt-6`}>
-                  <h2 id={`${p.slug}-t`} className="sr-only">
-                    {p.title}
-                  </h2>
                   <dl className="divide-y divide-line border-y border-line text-sm">
                     {[
                       ['Category', p.category],
@@ -65,7 +65,7 @@ export default function Projects() {
                     <ul className="flex snap-x gap-4 overflow-x-auto pb-2" aria-label={`${p.title} gallery`}>
                       {p.gallery.map((m, k) => (
                         <li key={m.url} className="relative aspect-[4/5] w-[min(70vw,20rem)] shrink-0 snap-start overflow-hidden bg-beige">
-                          <MediaView media={m} alt={`${p.title}, image ${k + 1}`} sizes="20rem" controls={m.type === 'video'} />
+                          <MediaView media={m} alt={`${p.title}, image ${k + 1}`} sizes="20rem" priority={i === 0 && k === 0} controls={m.type === 'video'} />
                         </li>
                       ))}
                     </ul>

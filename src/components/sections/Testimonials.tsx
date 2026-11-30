@@ -15,12 +15,12 @@ export function Testimonials() {
   if (!testimonials.length) return null
 
   return (
-    <section aria-labelledby="testimonials-title" className="py-28 sm:py-40">
+    <section aria-labelledby="testimonials-title" className="py-20 sm:py-32 lg:py-40">
       <div className="container-editorial">
         <div className="grid gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-3">
             <p className="eyebrow flex items-center gap-4">
-              <span className="font-display text-sm tracking-normal">10</span>
+              <span className="font-display text-sm tracking-normal">09</span>
               <span className="h-px w-10 bg-current opacity-60" aria-hidden />
               Client words
             </p>

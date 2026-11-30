@@ -9,6 +9,11 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="ISOE" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ISOE Interiors" />
     <meta property="og:title" content="ISOE Interiors — Interior Architecture &amp; Design Studio" />
@@ -19,7 +24,13 @@
     <noscript>
       <p style="font-family:Georgia,serif;padding:2rem;color:#45382F;background:#F8F6F1">ISOE Interiors — interior architecture and design studio. Please enable JavaScript to view the full site.</p>
     </noscript>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown for the moment it takes the site's script to load; React replaces it. -->
+      <div style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F8F6F1;color:#172446;font-family:system-ui,sans-serif;text-align:center">
+        <p style="margin:0;font-size:0.875rem;font-weight:600;letter-spacing:0.38em">ISOE INTERIORS</p>
+        <p style="margin:0.75rem 0 0;font-size:0.75rem;font-weight:600;letter-spacing:0.36em;opacity:0.7">INTERIOR DESIGN STUDIO</p>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

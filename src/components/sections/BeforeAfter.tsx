@@ -17,10 +17,10 @@ export function BeforeAfter() {
   const inputId = useId()
 
   return (
-    <section aria-labelledby="ba-title" className="bg-espresso py-28 text-ivory sm:py-36">
+    <section aria-labelledby="ba-title" className="bg-espresso py-20 text-ivory sm:py-36">
       <div className="container-editorial">
         <SectionHeading
-          index="05"
+          index="06"
           eyebrow="Transformation"
           id="ba-title"
           tone="light"
