@@ -10,6 +10,7 @@ import { StudioReels } from '../components/sections/StudioReels'
 import { ServicesIndex } from '../components/sections/ServicesIndex'
 import { Testimonials } from '../components/sections/Testimonials'
 import { Tools } from '../components/sections/Tools'
+import { ThisOrThat } from '../components/taste/ThisOrThat'
 import { Seo, studioJsonLd } from '../components/ui/Seo'
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <PhotoMarquee />
       <ServicesIndex />
       <Collections />
+      <ThisOrThat />
       <Portfolio />
       <StudioReels index="05" />
       <BeforeAfter />

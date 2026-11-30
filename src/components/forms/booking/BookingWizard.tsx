@@ -8,7 +8,7 @@ import { allMoodItems } from '../../../data/moodboard'
 import type { LatLng } from '../../../lib/geo'
 import { submitInquiry, type InquiryType } from '../../../lib/inquiries'
 import { trackFormStart, trackFormSubmit } from '../../../lib/stats'
-import { rankConcepts, useTaste } from '../../../lib/taste'
+import { rankConcepts, tasteLikes, useTaste } from '../../../lib/taste'
 import { Artwork } from '../../ui/Artwork'
 import { ButtonLink } from '../../ui/Button'
 import { LocationPicker } from '../LocationPicker'
@@ -262,7 +262,7 @@ export function BookingWizard({ initialType = 'site-visit', design, moodboard = 
           estimate: estimateText,
           photos: photos.map((p) => p.file),
           pin,
-          likes: taste.saved.map((s) => conceptBySlug(s)?.name).filter((n): n is string => !!n),
+          likes: tasteLikes(taste),
         },
         setProgress,
       )

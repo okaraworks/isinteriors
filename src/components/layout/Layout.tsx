@@ -14,6 +14,7 @@ import { ScrollManager } from './ScrollManager'
 import { WhatsAppWidget } from './WhatsAppWidget'
 import { InstallPrompt } from '../pwa/InstallPrompt'
 import { setManifestFor } from '../../lib/pwa'
+import { TasteDrawer } from '../taste/TasteDrawer'
 
 function PageFallback() {
   return <div className="min-h-[100svh]" aria-busy="true" />
@@ -59,6 +60,7 @@ export function Layout() {
       <InstallPrompt />
       <ConsentBanner />
       <CustomCursor />
+      <TasteDrawer />
     </>
   )
 }

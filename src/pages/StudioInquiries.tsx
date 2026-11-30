@@ -142,7 +142,7 @@ function InquiryList() {
                             ['Design', i.design],
                             ['Moodboard', i.moodboard?.map((m) => (m.startsWith('ai-') ? 'AI image' : m)).join(', ')],
                             ['Estimate', i.estimate],
-                            ['Saved designs', i.likes?.join(', ')],
+                            ['Taste & saved designs', i.likes?.join(', ')],
                             ['Came from', i.source],
                           ] as const
                         )
