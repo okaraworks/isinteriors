@@ -1,0 +1,17 @@
+/* Studio admin only: soften the square editorial cards into app-style rounded cards,
+   so pages built before the dashboard refresh match the new look. */
+.studio-app :is(section, article, details, a, li, div, form).border.bg-white {
+  border-radius: 1.25rem;
+}
+
+/* Visitors empty state: a soft, warm-toned OpenStreetMap "globe". */
+.studio-globe .leaflet-tile-pane {
+  filter: grayscale(1) sepia(0.3) contrast(0.85) brightness(1.08);
+  opacity: 0.7;
+}
+.studio-globe .leaflet-container {
+  background: transparent;
+}
+.studio-globe .leaflet-control-zoom {
+  display: none;
+}

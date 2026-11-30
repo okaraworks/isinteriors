@@ -1,11 +1,13 @@
 import type { User } from 'firebase/auth'
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link } from 'react-router'
 import { useStudioAuth } from '../../hooks/useStudioAuth'
 import { firebaseEnabled } from '../../lib/firebase'
 import { copyText } from '../../lib/studioData'
 import { Seo } from '../ui/Seo'
-import { StudioInstallButton } from '../pwa/InstallPrompt'
+import { Monogram } from '../brand/Logo'
+import { DesktopActions, StudioBottomBar, StudioMobileTop, StudioSidebar, useNewInquiryCount } from './StudioChrome'
+import './studio.css'
 
 /** Studio navigation, grouped the way the studio thinks about its work. */
 export const STUDIO_NAV: { group: string; items: { to: string; label: string; hint: string }[] }[] = [
@@ -77,24 +79,54 @@ export function StudioShell({ title, intro, preview, children }: { title: string
     }
   }
 
-  const link = ({ isActive }: { isActive: boolean }) =>
-    `block shrink-0 whitespace-nowrap px-3 py-2 text-sm transition-colors lg:whitespace-normal ${isActive ? 'bg-espresso text-ivory' : 'text-ink hover:bg-beige/60'}`
   const showApp = (user && isAdmin) || !firebaseEnabled
+  const inbox = useNewInquiryCount(!!showApp)
+  const out = () => void signOut()
+
+  if (showApp)
+    return (
+      <div className="studio-app min-h-[100svh] bg-ivory lg:flex">
+        <Seo title={title} path="/studio" noindex />
+        <StudioSidebar nav={STUDIO_NAV} user={user} inbox={inbox} onSignOut={out} />
+        <div className="min-w-0 flex-1 px-4 pb-32 pt-[max(1rem,env(safe-area-inset-top))] sm:px-6 lg:px-10 lg:pb-16 lg:pt-8 xl:px-12">
+          <div className="mx-auto max-w-[1400px]">
+            <StudioMobileTop user={user} />
+            <header className="mt-5 flex flex-wrap items-end justify-between gap-4 lg:mt-0">
+              <div className="min-w-0">
+                <h1 className="font-display text-4xl leading-tight sm:text-5xl">{title}</h1>
+                {intro && <div className="mt-1 max-w-2xl text-sm text-ink-soft">{intro}</div>}
+              </div>
+              <DesktopActions inbox={inbox} />
+            </header>
+            {!firebaseEnabled && (
+              <>
+                <p className="mt-6 max-w-2xl rounded-2xl border border-dashed border-taupe px-5 py-3 text-sm text-ink-soft">
+                  Preview: this build isn’t connected to Firebase, so nothing is saved.{preview ? ' Sample data is shown so you can see the layout.' : ''}
+                </p>
+                {preview && <div className="mt-6">{preview}</div>}
+              </>
+            )}
+            {user && isAdmin && <div className="mt-6 lg:mt-8">{children(user)}</div>}
+          </div>
+        </div>
+        <StudioBottomBar nav={STUDIO_NAV} user={user} inbox={inbox} onSignOut={out} />
+      </div>
+    )
 
   return (
-    <section className="min-h-[80vh] pt-28 pb-24">
+    <section className="min-h-[100svh] px-4 pb-24 pt-10">
       <Seo title={title} path="/studio" noindex />
-      <div className="container-editorial">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
-          <div className="flex items-center gap-4">
-            <p className="eyebrow">ISOE Studio</p>
-            {showApp && <StudioInstallButton />}
-          </div>
+      <div className="mx-auto max-w-[1400px]">
+        <div className="flex items-center justify-between gap-4 border-b border-line pb-4">
+          <Link to="/" className="flex items-center gap-3">
+            <Monogram className="h-8 w-8 text-espresso" />
+            <span className="eyebrow">ISOE Studio</span>
+          </Link>
           {user && (
             <div className="flex items-center gap-3 text-sm">
               {user.photoURL && <img src={user.photoURL} alt="" width={28} height={28} referrerPolicy="no-referrer" className="size-7 rounded-full" />}
               <span className="hidden text-ink-soft sm:inline">{user.displayName || user.email}</span>
-              <button className="link-underline" onClick={() => void signOut()}>
+              <button className="link-underline" onClick={out}>
                 Sign out
               </button>
             </div>
@@ -152,42 +184,6 @@ export function StudioShell({ title, intro, preview, children }: { title: string
           </div>
         )}
 
-        {showApp && (
-          <div className="mt-6 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
-            <nav aria-label="Studio" className="overflow-x-auto lg:overflow-visible">
-              <div className="flex gap-1 pb-3 lg:sticky lg:top-28 lg:block lg:space-y-6 lg:pb-0">
-                {STUDIO_NAV.map((g) => (
-                  <div key={g.group || 'home'} className="flex gap-1 lg:block lg:space-y-1">
-                    {g.group && <p className="hidden px-3 pb-1 text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-taupe lg:block">{g.group}</p>}
-                    {g.items.map((i) => (
-                      <NavLink key={i.to} to={i.to} end title={i.hint} className={link}>
-                        {i.label}
-                      </NavLink>
-                    ))}
-                  </div>
-                ))}
-                <div className="hidden border-t border-line pt-4 lg:block">
-                  <Link to="/" className="block px-3 py-1 text-xs text-ink-soft hover:text-espresso">
-                    ← View the website
-                  </Link>
-                </div>
-              </div>
-            </nav>
-            <div className="min-w-0">
-              <h1 className="mt-4 font-display text-4xl leading-tight sm:text-5xl lg:mt-0">{title}</h1>
-              {intro && <div className="mt-2 max-w-2xl text-sm text-ink-soft">{intro}</div>}
-              {!firebaseEnabled && (
-                <>
-                  <p className="mt-8 max-w-2xl border border-dashed border-taupe px-5 py-4 text-sm text-ink-soft">
-                    Preview: this build isn’t connected to Firebase, so nothing is saved.{preview ? ' Sample data is shown so you can see the layout.' : ''}
-                  </p>
-                  {preview && <div className="mt-8">{preview}</div>}
-                </>
-              )}
-              {user && isAdmin && <div className="mt-8">{children(user)}</div>}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   )

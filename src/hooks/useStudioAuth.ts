@@ -7,10 +7,14 @@ import { firebaseEnabled, getAuthInstance, getDb } from '../lib/firebase'
  * Anyone can sign in with Google, but only accounts listed in /admins/{uid}
  * get `isAdmin` (and the Firestore rules enforce the same list).
  */
+// Remember the last answer for this tab, so moving between studio pages doesn't
+// flash "Checking sign-in…" while Firebase re-confirms it.
+let lastKnown: { user: User | null; isAdmin: boolean } | null = null
+
 export function useStudioAuth() {
-  const [user, setUser] = useState<User | null>(null)
-  const [isAdmin, setIsAdmin] = useState(false)
-  const [ready, setReady] = useState(!firebaseEnabled)
+  const [user, setUser] = useState<User | null>(lastKnown?.user ?? null)
+  const [isAdmin, setIsAdmin] = useState(lastKnown?.isAdmin ?? false)
+  const [ready, setReady] = useState(!firebaseEnabled || lastKnown !== null)
 
   useEffect(() => {
     if (!firebaseEnabled) return
@@ -27,6 +31,7 @@ export function useStudioAuth() {
             admin = false
           }
         }
+        lastKnown = { user: u, isAdmin: admin }
         setUser(u)
         setIsAdmin(admin)
         setReady(true)
