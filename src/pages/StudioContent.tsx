@@ -8,6 +8,7 @@ import type { BudgetContent, ProjectContent, SiteContent } from '../content/type
 import type { Testimonial } from '../data/testimonials'
 import { concepts } from '../data/concepts'
 import { firebaseEnabled } from '../lib/firebase'
+import { SOCIAL_NETWORKS, socialUrl } from '../lib/socials'
 import { StudioShell } from '../components/studio/StudioShell'
 import { EditorCard, Field, NumberInput, smallBtn, TextInput } from '../components/studio/content/fields'
 import { MediaAdder, MediaThumb } from '../components/studio/content/MediaPicker'
@@ -148,9 +149,30 @@ function DetailsEditor({ initial, canSave, uid }: { initial: SiteContent; canSav
             right-click the studio → &ldquo;Show address&rdquo; and copy the two numbers.
           </span>
         </div>
-        <Field label="Instagram handle" hint="Without the @">
-          <TextInput value={d.instagram ?? ''} onChange={(v) => up('instagram', v.replace(/^@/, '') || null)} />
-        </Field>
+        <fieldset className="sm:col-span-2">
+          <legend className="eyebrow">Social accounts</legend>
+          <p className="mt-1 text-xs text-ink-soft">Type the handle (with or without @) or paste the full profile link. They show in the footer and on the company profile. Leave empty to hide.</p>
+          <div className="mt-4 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+            {SOCIAL_NETWORKS.map((n) => {
+              const legacy = n.id === 'instagram' || n.id === 'pinterest' || n.id === 'linkedin'
+              const value = legacy ? (d[n.id] ?? '') : (d.socials[n.id] ?? '')
+              const ok = !value.trim() || !!socialUrl(n.id, value)
+              const set = (v: string) => {
+                const clean = n.id === 'instagram' ? v.replace(/^@/, '') : v
+                if (legacy) up(n.id, clean.trim() ? clean : null)
+                else {
+                  const rest = Object.fromEntries(Object.entries(d.socials).filter(([k]) => k !== n.id))
+                  up('socials', clean.trim() ? { ...rest, [n.id]: clean } : rest)
+                }
+              }
+              return (
+                <Field key={n.id} label={n.label} hint={ok ? undefined : <span className="text-[#9a3b2e]">That link doesn’t look right.</span>}>
+                  <TextInput value={value} onChange={set} placeholder={n.example} />
+                </Field>
+              )
+            })}
+          </div>
+        </fieldset>
         <Field label="Currency" hint="Used by the budget estimator.">
           <select
             value={d.currency.code}

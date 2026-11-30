@@ -1,4 +1,8 @@
+import { useRef } from 'react'
+import { useSearchParams } from 'react-router'
 import { Monogram } from '../components/brand/Logo'
+import { ProfileShare } from '../components/profile/ProfileShare'
+import { socialLinks } from '../lib/socials'
 import { Seo } from '../components/ui/Seo'
 import { MediaView } from '../components/ui/MediaView'
 import { Artwork } from '../components/ui/Artwork'
@@ -8,25 +12,30 @@ import { processSteps, services } from '../data/services'
 import { concepts } from '../data/concepts'
 
 /**
- * Printable company profile built from live site content. "Download PDF" uses
- * the browser's print dialog (Save as PDF), so it stays free and always current.
+ * Company profile built from live site content. "Download PDF" makes a real A4 PDF in
+ * the browser and "Share" sends the PDF (or its link) in one tap; both stay free and current.
+ * /company-profile?download=1 starts the download on open (a link the studio can send).
  * The intro and highlights are edited in /studio/marketing.
  */
 export default function CompanyProfile() {
-  const { site: c, projects, testimonials, marketing: m } = useContent()
+  const content = useContent()
+  const { site: c, projects, testimonials, marketing: m } = content
+  const docRef = useRef<HTMLElement>(null)
+  const [params] = useSearchParams()
   const real = projects.filter((p) => !p.sample)
   const shown = (real.length ? real : projects).slice(0, 4)
-  const contact = [c.phone && ['Phone', c.phone], c.email && ['Email', c.email], c.whatsapp && ['WhatsApp', `+${c.whatsapp}`], c.address.length && ['Studio', c.address.join(', ')], ['Website', site.url.replace(/^https:\/\//, '')], c.instagram && ['Instagram', `@${c.instagram}`]].filter(Boolean) as [string, string][]
+  const contact = [c.phone && ['Phone', c.phone], c.email && ['Email', c.email], c.whatsapp && ['WhatsApp', `+${c.whatsapp}`], c.address.length && ['Studio', c.address.join(', ')], ['Website', site.url.replace(/^https:\/\//, '')], ...socialLinks(c).map((x) => [x.label, x.value])].filter(Boolean) as [string, string][]
 
   return (
-    <article className="profile-doc bg-ivory pb-24 pt-28 print:p-0">
+    <article ref={docRef} className="profile-doc bg-ivory pb-24 pt-28 print:p-0">
       <Seo title="Company profile" path="/company-profile" description={`${site.name} company profile: services, approach, selected projects and contacts.`} />
       <div className="container-editorial max-w-5xl print:max-w-none print:px-0">
-        <div className="flex flex-wrap items-center justify-between gap-4 print:hidden">
-          <p className="eyebrow">Company profile</p>
-          <button type="button" onClick={() => window.print()} className="bg-espresso px-6 py-3.5 text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-ivory">
-            Download PDF / Print
-          </button>
+        <div className="flex flex-col gap-5 print:hidden" data-html2canvas-ignore>
+          <div>
+            <p className="eyebrow">Company profile</p>
+            <p className="mt-2 max-w-sm text-sm text-ink-soft">Download it as a PDF or share it in one tap.</p>
+          </div>
+          <ProfileShare docRef={docRef} contentKey={content} autoDownload={params.has('download')} />
         </div>
 
         {/* Cover */}

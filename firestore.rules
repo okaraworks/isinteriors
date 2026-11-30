@@ -106,10 +106,11 @@ service cloud.firestore {
     // Site content edited in /studio/content: anyone may read, only admins may write.
     // Each document has a fixed set of fields; Firestore's 1 MB document limit caps size.
     function contentShape(id, d) {
-      return (id == 'site' && d.keys().hasOnly(['phone', 'email', 'whatsapp', 'address', 'hours', 'instagram', 'pinterest', 'linkedin',
+      return (id == 'site' && d.keys().hasOnly(['phone', 'email', 'whatsapp', 'address', 'hours', 'instagram', 'pinterest', 'linkedin', 'socials',
                                                  'location', 'serviceAreas', 'currency', 'currencyConfirmed', 'updatedAt', 'updatedBy'])
                 && (!('serviceAreas' in d) || (d.serviceAreas is list && d.serviceAreas.size() <= 30))
                 && (!('address' in d) || (d.address is list && d.address.size() <= 6))
+                && (!('socials' in d) || (d.socials is map && d.socials.size() <= 12))
                 && (!('currencyConfirmed' in d) || d.currencyConfirmed is bool))
         || (id == 'projects' && d.keys().hasOnly(['items', 'updatedAt', 'updatedBy']) && d.items is list && d.items.size() <= 60)
         || (id == 'testimonials' && d.keys().hasOnly(['items', 'updatedAt', 'updatedBy']) && d.items is list && d.items.size() <= 40)

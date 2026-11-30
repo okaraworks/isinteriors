@@ -28,6 +28,8 @@ export interface SiteContent {
   instagram: string | null
   pinterest: string | null
   linkedin: string | null
+  /** Other social accounts (Facebook, TikTok, YouTube…), keyed by network id from lib/socials. Handle or full link. */
+  socials: Record<string, string>
   location: { lat: number; lng: number } | null
   /** Areas the studio covers, drawn as circles on the map. */
   serviceAreas: ServiceArea[]

@@ -26,7 +26,7 @@ export function setupChecklist(c: Content): ChecklistItem[] {
     { id: 'address', group: 'Studio details', label: 'Studio address', done: s.address.length > 0, how: 'Shown in the footer and above the map.', href: '#details' },
     { id: 'map', group: 'Studio details', label: 'Map pin', done: !!s.location, how: 'Latitude and longitude for the OpenStreetMap map.', href: '#details' },
     { id: 'hours', group: 'Studio details', label: 'Opening hours', done: !!s.hours, how: 'One line, e.g. "Mon–Fri 9am–6pm".', href: '#details', optional: true },
-    { id: 'instagram', group: 'Studio details', label: 'Instagram handle', done: !!s.instagram, how: 'Links the Instagram section and footer.', href: '#details', optional: true },
+    { id: 'instagram', group: 'Studio details', label: 'Instagram and other socials', done: !!s.instagram, how: 'Links the Instagram section, footer and company profile. Add Facebook, TikTok and others in the same place.', href: '#details', optional: true },
     { id: 'currency', group: 'Pricing', label: 'Currency', done: s.currencyConfirmed, how: `Currently ${s.currency.code}. Pick yours and save.`, href: '#details' },
     { id: 'rates', group: 'Pricing', label: 'Budget estimator rates', done: c.budget.ratesConfirmed, how: 'Replace the placeholder rates with your own, then tick "These are our real rates".', href: '#budget' },
     { id: 'projects', group: 'Portfolio', label: 'Your real projects', done: real.length > 0, how: real.length ? `${real.length} added.` : 'Add at least one completed project and remove the samples.', href: '#projects' },
