@@ -169,6 +169,21 @@ service cloud.firestore {
       allow read, write: if isAdmin() && docId in ['marketing'];
     }
 
+    // AI mood-board images (src/lib/aiImages.ts): visitors may create, only admins may read or remove.
+    // Each is a ≤768 px JPEG data URL made by the image worker and shrunk in the browser.
+    match /moodImages/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['prompt', 'palette', 'data', 'width', 'height', 'createdAt'])
+        && str(request.resource.data.prompt, 4, 300)
+        && request.resource.data.palette is list && request.resource.data.palette.size() <= 8
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 400000
+        && request.resource.data.data.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$')
+        && request.resource.data.width is int && request.resource.data.width <= 1024
+        && request.resource.data.height is int && request.resource.data.height <= 1024
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+
     // Admin allow-list: readable only by the admin themself, never writable from the client.
     match /admins/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;

@@ -20,6 +20,7 @@ const StudioVisitors = lazy(() => import('./pages/StudioVisitors'))
 const CompanyProfile = lazy(() => import('./pages/CompanyProfile'))
 const StudioOverview = lazy(() => import('./pages/StudioOverview'))
 const StudioStats = lazy(() => import('./pages/StudioStats'))
+const StudioMoodImages = lazy(() => import('./pages/StudioMoodImages'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const Router = import.meta.env.VITE_ROUTER === 'hash' ? HashRouter : BrowserRouter
@@ -45,6 +46,7 @@ export default function App() {
               <Route path="studio/marketing" element={<StudioMarketing />} />
               <Route path="studio/suppliers" element={<StudioSuppliers />} />
               <Route path="studio/visitors" element={<StudioVisitors />} />
+              <Route path="studio/mood-images" element={<StudioMoodImages />} />
               <Route path="company-profile" element={<CompanyProfile />} />
               <Route path="*" element={<NotFound />} />
             </Route>

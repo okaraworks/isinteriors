@@ -72,6 +72,7 @@ export default function Privacy() {
             <li>GeoJS (approximate location, only with consent)</li>
             <li>OpenStreetMap (map images, only when you open a map)</li>
             <li>WhatsApp (if you choose to message us there)</li>
+            <li>OpenAI, through our own Cloudflare Worker (only the room description you type into the mood board’s AI images tab, to create the image; the studio keeps a copy of the image and description)</li>
           </ul>
 
           <h2>How long we keep it</h2>
